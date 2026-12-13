@@ -701,3 +701,11 @@ td select.search-box{min-width:170px;padding-top:8px;padding-bottom:8px}
 @media(max-width:1100px){.nav-toggle{display:inline-flex}}
 .nav-drop-btn .ic{width:15px;height:15px;vertical-align:-2px}
 .sidebar a .ic-side{width:19px;height:19px}
+
+/* Final polish: dashboard tables fit, modal close visible */
+.dash-main table{min-width:0;width:100%;font-size:.85rem}
+.dash-main th,.dash-main td{padding:8px 8px;overflow-wrap:anywhere}
+.dash-main .row-thumb{width:38px;height:38px;border-radius:10px}
+.dash-main td .btn{padding:5px 10px;font-size:.8rem;white-space:normal}
+.modal-close{color:#fff;font-size:1.15rem;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.modal-close::before{content:"✕";font-weight:700}

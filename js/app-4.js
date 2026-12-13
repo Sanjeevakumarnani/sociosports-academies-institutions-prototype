@@ -98,14 +98,14 @@ function enquireModal(orgId,kind,programTitle){
   const o=orgById(orgId),me=athleteById(ME);
   const progs=orgPrograms(orgId).map(p=>p.title);
   openModal(kind+" — "+o.name,`
-    <p class="muted small">Linked to athlete <strong>${esc(me.name)}</strong> · USID <span class="badge badge-blue">${esc(me.usid)}</span> · Source: Prototype</p>`+
+    <p class="muted small">Linked to athlete <strong>${esc(me.name)}</strong> · USID <span class="badge badge-blue">${esc(me.usid)}</span> · Source: Learn — Website</p>`+
     formGrid(field("program","Program of Interest","select",programTitle||progs[0]||"General Enquiry",{required:true,options:progs.length?progs:["General Enquiry"]})+
       field("branch","Branch / Campus","text",orgBranches(orgId)[0]?.name||o.area)+
       field("mobile","Mobile Number","tel",me.mobile,{required:true})+
       (kind==="Request a Callback"?field("callback","Preferred Callback Time","text","Today after 6 PM",{required:true,placeholder:"Today after 6 PM"}):""))+
     field("message","Message","textarea","I am interested in this program. Please share batch timings, fees and admission process.",{placeholder:"Write your enquiry…"}),
     "Submit Enquiry",data=>{
-      DB.enquiries.unshift({id:nextId("e"),org:orgId,athlete:ME,program:data.program,branch:data.branch,action:kind,source:"Prototype",date:"13/12/2026",status:"New",notes:"",message:data.message||kind});
+      DB.enquiries.unshift({id:nextId("e"),org:orgId,athlete:ME,program:data.program,branch:data.branch,action:kind,source:"Learn — Website",date:"13/12/2026",status:"New",notes:"",message:data.message||kind});
       notify("","Enquiry submitted",kind+" sent to "+o.name+" for "+data.program+".");
       closeModal();toast("Enquiry submitted to "+o.name+". It now appears in the organisation enquiry inbox.");refresh();
     });

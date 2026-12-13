@@ -5,7 +5,7 @@ function viewWizard(type,step){
   let body;
   if(step<6){
     body=`<form id="wizardForm" novalidate>${wizardFields(type,step,d)}
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+      <div class="wizard-foot">
         ${step>1?`<a class="btn btn-outline" href="#/register/${type}/${step-1}">← Back</a>`:""}
         <button type="button" class="btn btn-ghost" data-action="wizard-draft" data-type="${type}">Save Draft</button>
         <button type="submit" class="btn btn-primary">Save &amp; Continue →</button>
@@ -17,11 +17,11 @@ function viewWizard(type,step){
       ["Sample session",(d.sessionType||"—")+" · "+(d.sessionFee||"Free")]];
     body=`<div class="banner photo-banner" style="background-image:linear-gradient(110deg,rgba(6,22,48,.94),rgba(154,52,18,.48)),url(${isAcad?PHOTOS.Badminton:PHOTOS.campus})"><p class="eyebrow">Public Preview</p>
       <h2>${esc(d.name||"Your "+unit)}</h2><p>${icon("pin")} ${esc(d.city||"City")}, ${esc(d.state||"State")} · ${esc(d.sports||"Sports")}</p></div>
-      <dl class="kv" style="margin-top:20px">${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
+      <dl class="kv" style="margin-top:14px">${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
       <form id="wizardForm" novalidate>
         <div class="field"><label class="check-line"><input type="checkbox" name="decl1" data-required="1"> I confirm the information provided is correct. *</label><span class="error">Please tick this declaration.</span></div>
         <div class="field"><label class="check-line"><input type="checkbox" name="decl2" data-required="1"> I agree to SocioSports verification and publishing policies. *</label><span class="error">Please tick this declaration.</span></div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <div class="wizard-foot">
           <a class="btn btn-outline" href="#/register/${type}/5">← Back</a>
           <button type="button" class="btn btn-ghost" data-action="wizard-draft" data-type="${type}">Save Draft</button>
           <button type="submit" class="btn btn-primary">Submit for Verification</button>
@@ -33,7 +33,7 @@ function viewWizard(type,step){
       <p>Register, get verified by Super Admin, then publish ${isAcad?"training programs and trials":"certificate &amp; degree programs"} to athletes in Learn.</p>
       <div class="auth-steps">${WIZARD_STEPS.map((s,i)=>`<span class="${step===i+1?"on":w.done.includes(i+1)?"done":""}">${i+1}. ${s}</span>`).join("")}</div></div></div>
     <div class="auth-form">
-    <p class="eyebrow">Register ${unit} · Step ${step} of 6</p><h1 style="font-size:2rem">${unit} Registration</h1>
+    <p class="eyebrow">Register ${unit} · Step ${step} of 6</p><h1 style="font-size:1.7rem">${unit} Registration</h1>
     <div class="wizard-progress"><div style="width:${Math.round(step/6*100)}%"></div></div>
     <div class="stepper">${WIZARD_STEPS.map((s,i)=>`<a class="step-btn ${step===i+1?"active":w.done.includes(i+1)?"done":""}" href="#/register/${type}/${i+1}">${i+1}. ${s}</a>`).join("")}</div>
     <h3>${WIZARD_STEPS[step-1]}</h3>${body}

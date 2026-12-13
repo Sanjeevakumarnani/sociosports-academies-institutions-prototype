@@ -118,26 +118,44 @@ function applyFilters(items,kind){
     return 0;
   });
 }
-function filterBar(){
+function filterBar(countLabel=""){
   const f=state.filters;const cities=[...new Set(publicOrgs().map(o=>o.city))];
   const cats=[...new Set([...ACADEMY_CATEGORIES,...INSTITUTION_CATEGORIES])];
   const dates=[...new Set(publicSessions().map(s=>s.date))];
-  const sel=(name,label,opts,val)=>`<div class="field" style="margin:0"><label>${label}</label><select data-filter="${name}"><option value="">All</option>${opts.map(o=>`<option value="${esc(o.v??o)}" ${(o.v??o)===val?"selected":""}>${esc(o.l??o)}</option>`).join("")}</select></div>`;
-  return `<div class="filters"><div class="filters-grid">
-    <div class="field" style="margin:0"><label>Search organisation / program</label><input data-filter="q" value="${esc(f.q)}" placeholder="Search by name, sport, city"></div>
+  const sel=(name,label,opts,val)=>`<label class="f-field"><span>${label}</span><select data-filter="${name}" aria-label="${label}"><option value="">All ${label}</option>${opts.map(o=>`<option value="${esc(o.v??o)}" ${(o.v??o)===val?"selected":""}>${esc(o.l??o)}</option>`).join("")}</select></label>`;
+  const feeLabel={free:"Free",under20000:"Up to \u20B920,000","20000to60000":"\u20B920,001\u2013\u20B960,000",above60000:"Above \u20B960,000"};
+  const chipDefs=[["q","Search",f.q],["sport","Sport",f.sport],["location","Location",f.location],
+    ["type","Type",f.type?f.type[0].toUpperCase()+f.type.slice(1):""],["category","Category",f.category],
+    ["age","Age",f.age],["eligibility","Eligibility",f.eligibility],["fee","Fee",feeLabel[f.fee]||""],
+    ["freePaid","Session",f.freePaid?f.freePaid[0].toUpperCase()+f.freePaid.slice(1):""],
+    ["residential","Stay",f.residential],["sessionDate","Date",f.sessionDate],
+    ["sort","Sort",f.sort!=="recommended"?{ "fee-low":"Fee low\u2013high","fee-high":"Fee high\u2013low",name:"Name A\u2013Z"}[f.sort]:""]];
+  const chips=chipDefs.filter(c=>c[2]);
+  const advCount=["category","age","eligibility","fee","freePaid","residential","sessionDate"].filter(k=>f[k]).length;
+  return `<div class="filters ${state.filtersBarOpen?"bar-open":""}">
+  <div class="filter-bar">
+    <button type="button" class="btn btn-navy btn-sm filter-mobile-btn" data-action="toggle-filter-bar" aria-expanded="${!!state.filtersBarOpen}">${icon("sliders")} Filters${chips.length?` (${chips.length})`:""}</button>
+    <label class="f-field f-search"><span>Search</span><span class="f-search-wrap">${icon("search")}<input data-filter="q" value="${esc(f.q)}" placeholder="Name, sport or city" aria-label="Search organisation or program"></span></label>
     ${sel("sport","Sport",SPORTS,f.sport)}
     ${sel("location","Location",cities,f.location)}
-    ${sel("type","Organisation Type",[{v:"academy",l:"Academy"},{v:"institution",l:"Institution"}],f.type)}
+    ${sel("type","Type",[{v:"academy",l:"Academy"},{v:"institution",l:"Institution"}],f.type)}
+    <label class="f-field f-sort"><span>Sort</span><select data-filter="sort" aria-label="Sort by">${[{v:"recommended",l:"Recommended"},{v:"fee-low",l:"Fee: Low to High"},{v:"fee-high",l:"Fee: High to Low"},{v:"name",l:"Name A\u2013Z"}].map(o=>`<option value="${o.v}" ${o.v===f.sort?"selected":""}>${o.l}</option>`).join("")}</select></label>
+    <button type="button" class="btn ${state.filtersOpen?"btn-primary":"btn-ghost"} btn-sm" data-action="toggle-filters" aria-expanded="${!!state.filtersOpen}">${icon("sliders")} More Filters${advCount?` (${advCount})`:""} ${icon("chev")}</button>
+    ${chips.length?`<button type="button" class="btn btn-outline btn-sm" data-action="clear-filters">Clear All</button>`:""}
+  </div>
+  ${state.filtersOpen?`<div class="filters-advanced">
     ${sel("category","Program Category",cats,f.category)}
-    <div class="field" style="margin:0"><label>Age Group contains</label><input data-filter="age" value="${esc(f.age)}" placeholder="e.g. 12 or 18+"></div>
-    <div class="field" style="margin:0"><label>Eligibility contains</label><input data-filter="eligibility" value="${esc(f.eligibility)}" placeholder="e.g. 10+2, beginners"></div>
-    ${sel("fee","Fee Range",[{v:"free",l:"Free"},{v:"under20000",l:"Up to ₹20,000"},{v:"20000to60000",l:"₹20,001–₹60,000"},{v:"above60000",l:"Above ₹60,000"}],f.fee)}
+    <label class="f-field"><span>Age Group</span><input data-filter="age" value="${esc(f.age)}" placeholder="e.g. 12 or 18+" aria-label="Age group contains"></label>
+    <label class="f-field"><span>Eligibility</span><input data-filter="eligibility" value="${esc(f.eligibility)}" placeholder="e.g. 10+2, beginners" aria-label="Eligibility contains"></label>
+    ${sel("fee","Fee Range",[{v:"free",l:"Free"},{v:"under20000",l:"Up to \u20B920,000"},{v:"20000to60000",l:"\u20B920,001\u2013\u20B960,000"},{v:"above60000",l:"Above \u20B960,000"}],f.fee)}
     ${sel("freePaid","Session Free / Paid",[{v:"free",l:"Free sessions"},{v:"paid",l:"Paid sessions"}],f.freePaid)}
     ${sel("residential","Residential",[{v:"residential",l:"Residential"},{v:"non-residential",l:"Non-residential"}],f.residential)}
     ${sel("sessionDate","Session Date",dates,f.sessionDate)}
-    ${sel("sort","Sort By",[{v:"recommended",l:"Recommended"},{v:"fee-low",l:"Fee: Low to High"},{v:"fee-high",l:"Fee: High to Low"},{v:"name",l:"Name A–Z"}],f.sort)}
-  </div><div class="toolbar" style="margin-bottom:0"><span class="muted small">Filters apply instantly to prototype data below.</span>
-  <button class="btn btn-outline btn-sm" data-action="clear-filters">Clear All Filters</button></div></div>`;
+  </div>`:""}
+  <div class="filter-meta">
+    <span class="result-count">${countLabel}</span>
+    ${chips.length?`<span class="active-chips">${chips.map(c=>`<button type="button" class="active-chip" data-action="remove-filter" data-filter-key="${c[0]}" title="Remove filter">${c[1]}: ${esc(c[2])} ${icon("x")}</button>`).join("")}</span>`:`<span class="muted small">Verified &amp; Published only \u00B7 filters apply instantly</span>`}
+  </div></div>`;
 }
 function viewDiscover(tab){
   const _tabChanged=state.discoverTab!==(tab||"all");
@@ -146,19 +164,19 @@ function viewDiscover(tab){
   if(tab==="institutions")state.filters.type="institution";
   if(_tabChanged&&(tab==="all"||tab==="sessions"||tab==="orgs"||!tab))state.filters.type="";
   const tabs=[["all","All Learn"],["academies","Training Programs"],["institutions","Certificate Programs"],["sessions","Sample Sessions"],["orgs","Organisations"]];
-  let body="";
+  let body="",countLabel="";
   if(state.discoverTab==="sessions"){
     const items=applyFilters(publicSessions(),"session");
-    body=`<p class="result-count"><strong>${items.length}</strong> sample session${items.length===1?"":"s"} found</p><div class="grid grid-3">${items.map(sessionCard).join("")}</div>${items.length?"":emptyState("","No sessions match","Try clearing filters.",'<button class="btn btn-primary btn-sm" data-action="clear-filters">Clear Filters</button>')}`;
+    countLabel=`<strong>${items.length}</strong> sample session${items.length===1?"":"s"} found`;body=`<div class="grid grid-3">${items.map(sessionCard).join("")}</div>${items.length?"":emptyState("","No sessions match","Try clearing filters.",'<button class="btn btn-primary btn-sm" data-action="clear-filters">Clear Filters</button>')}`;
   }else if(state.discoverTab==="orgs"){
     const items=applyFilters(publicOrgs(),"org");
-    body=`<p class="result-count"><strong>${items.length}</strong> verified organisation${items.length===1?"":"s"} found</p><div class="grid grid-3">${items.map(orgCard).join("")}</div>${items.length?"":emptyState("","No organisations match","Try clearing filters.",'<button class="btn btn-primary btn-sm" data-action="clear-filters">Clear Filters</button>')}`;
+    countLabel=`<strong>${items.length}</strong> verified organisation${items.length===1?"":"s"} found`;body=`<div class="grid grid-3">${items.map(orgCard).join("")}</div>${items.length?"":emptyState("","No organisations match","Try clearing filters.",'<button class="btn btn-primary btn-sm" data-action="clear-filters">Clear Filters</button>')}`;
   }else{
     const items=applyFilters(publicPrograms(),"program");
     const sess=applyFilters(publicSessions(),"session");
-    body=`<p class="result-count"><strong>${items.length}</strong> program${items.length===1?"":"s"} found</p><div class="grid grid-3">${items.map(programCard).join("")}</div>
+    countLabel=`<strong>${items.length}</strong> programs \u00B7 <strong>${sess.length}</strong> sample sessions`;body=`<div class="grid grid-3">${items.map(programCard).join("")}</div>
     ${items.length?"":emptyState("","No programs match","Try clearing filters.",'<button class="btn btn-primary btn-sm" data-action="clear-filters">Clear Filters</button>')}
-    <h3 style="margin-top:34px">Upcoming Sample Sessions &amp; Trials (${sess.length})</h3>
+    <h3 style="margin-top:26px">Upcoming Sample Sessions &amp; Trials (${sess.length})</h3>
     <div class="grid grid-3">${sess.map(sessionCard).join("")}</div>
     ${sess.length?"":emptyState("","No sessions match","Try clearing filters.")}`;
   }
@@ -167,7 +185,7 @@ function viewDiscover(tab){
     <p class="lead" style="max-width:780px">Training Programs from academies and Certificate Programs from institutions, published from the organisation dashboard and visible here only when the organisation is Verified and Published.</p>
     <div class="chip-row hero-tabs">${tabs.map(t=>`<a class="chip ${state.discoverTab===t[0]?"active":""}" href="#/discover${t[0]==="all"?"":"/"+t[0]}">${t[1]}</a>`).join("")}</div>
   </div></section>
-  <section class="section" style="padding-top:26px"><div class="wrap">${filterBar()}${body}</div></section>`;
+  <section class="section discover-section"><div class="wrap">${filterBar(countLabel)}${body}</div></section>`;
 }
 
 function enquireButtons(orgId,programTitle=""){
@@ -183,7 +201,7 @@ function viewOrg(id,tab="overview"){
         gallery=DB.gallery.filter(g=>g.org===id);
   const unit=o.type==="academy"?"Branches":"Campuses",people=o.type==="academy"?"Coaches & Trainers":"Faculty & Coaches";
   const tabs=[["overview","Overview"],["programs","Programs"],["sessions","Sample Sessions"],["people",people],["facilities","Facilities & Gallery"],["reviews","Reviews"],["contact","Contact"]];
-  let body="";
+  let body="",countLabel="";
   if(tab==="overview")body=`<div class="card"><h3>About</h3><p>${esc(o.desc)}</p>
     <dl class="kv"><dt>Organisation type</dt><dd>${o.type==="academy"?"Sports Academy":"Institution"}</dd>
     <dt>Established</dt><dd>${o.year}</dd><dt>Location</dt><dd>${esc(o.area)}, ${esc(o.city)}, ${esc(o.state)}</dd>
@@ -346,7 +364,7 @@ function viewPlans(){
     {name:"Pro",price:"Pricing TBD",featured:true,features:["Multiple programs and batches","Advanced enquiry management","Application management","Sample session management","Advanced analytics","Featured profile / program options"],cta:"Choose Pro (Prototype)"},
     {name:"Enterprise",price:"Pricing TBD",features:["Multiple branches / campuses","Multiple staff accounts","Advanced reports","Bulk management","Custom integrations"],cta:"Choose Enterprise (Prototype)"}
   ];
-  return `<section class="section" style="padding-top:34px"><div class="wrap">
+  return `<section class="section" style="padding-top:30px"><div class="wrap">
     <div class="section-head"><p class="eyebrow">Subscription &amp; Monetisation · SOW §12</p><h1>Plans for Academies &amp; Institutions</h1>
     <p style="max-width:760px;margin:0 auto">Plan structure and limits follow the SOW. Pricing, plan limits and payment integration are to be finalised separately — no prices are invented in this prototype.</p></div>
     <div class="grid grid-3">${plans.map(p=>`<div class="card price-card ${p.featured?"featured":""}">

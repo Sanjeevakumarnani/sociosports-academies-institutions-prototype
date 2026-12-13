@@ -280,6 +280,9 @@ document.addEventListener("click",e=>{
   else if(a==="modal-backdrop"&&e.target===el)closeModal();
   else if(a==="scroll-features"){e.preventDefault();const f=document.getElementById("features");if(f)f.scrollIntoView({behavior:"smooth"});}
   else if(a==="clear-filters"){state.filters={q:"",sport:"",location:"",type:"",category:"",age:"",eligibility:"",fee:"",freePaid:"",residential:"",sessionDate:"",sort:"recommended"};toast("Filters cleared.");refresh();}
+  else if(a==="toggle-filters"){state.filtersOpen=!state.filtersOpen;refresh();}
+  else if(a==="toggle-filter-bar"){state.filtersBarOpen=!state.filtersBarOpen;refresh();}
+  else if(a==="remove-filter"){const k=el.dataset.filterKey;state.filters[k]=k==="sort"?"recommended":"";refresh();}
   else if(a==="enquire")enquireModal(el.dataset.org,el.dataset.kind,el.dataset.program||"");
   else if(a==="apply")applyModal(id);
   else if(a==="register-session")registerSessionModal(id);

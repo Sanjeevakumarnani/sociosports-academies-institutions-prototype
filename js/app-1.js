@@ -66,6 +66,7 @@ send:'M22 2L11 13 M22 2l-7 20-4-9-9-4z',
 x:'M6 6l12 12 M18 6L6 18',
 menu:'M4 7h16 M4 12h16 M4 17h16',
 chev:'M6 9l6 6 6-6',
+sliders:'M4 7h9 M17 7h3 M4 17h3 M11 17h9 M15 4v6 M9 14v6',
 trophy:'M7 4h10v5a5 5 0 0 1-10 0z M7 5H4a3 3 0 0 0 3.2 4 M17 5h3a3 3 0 0 1-3.2 4 M12 14v4 M8.5 21h7 M12 18c-1.8 0-3 1.2-3.5 3h7C15 19.2 13.8 18 12 18z'};
 const icon=(n,cls="")=>`<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON_PATHS[n]||ICON_PATHS.star}"/></svg>`;
 const thumb=(src,alt="")=>`<img class="row-thumb" src="${src}" alt="${esc(alt)}" loading="lazy">`;
@@ -193,7 +194,7 @@ analytics:{apex:{profileViews:1240,programViews:3860,sessionViews:1520},geethanj
 /* ---------- State ---------- */
 const ME="a1"; /* signed-in athlete in prototype */
 const state={
-  discoverTab:"all",
+  discoverTab:"all",filtersOpen:false,filtersBarOpen:false,
   filters:{q:"",sport:"",location:"",type:"",category:"",age:"",eligibility:"",fee:"",freePaid:"",residential:"",sessionDate:"",sort:"recommended"},
   dashBranch:{academy:"All",institution:"All"},
   regSession:"s1",

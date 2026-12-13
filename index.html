@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocioSports - India's Sports Ecosystem</title>
+<meta name="description" content="Demo prototype for the SocioSports Academies & Institutions module (SOW v1.0). Prototype only — mock data, no backend.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#/" aria-label="SocioSports home">
+    <img src="assets/logo.svg" alt="" width="38" height="38">
+    <span class="brand-word"><strong>Socio</strong>Sports</span>
+    <span class="proto-badge">Prototype</span>
+  </a>
+  <button class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+    <a href="#/" data-nav="home">🏠 Home</a>
+    <a href="#/champions" data-nav="champions">🏆 ChampionsBoard</a>
+    <div class="nav-drop">
+      <button type="button" class="nav-drop-btn" aria-haspopup="true">🧭 Discover ▾</button>
+      <div class="nav-drop-menu">
+        <a href="#/info/jobs">💼 Apply Jobs</a>
+        <a href="#/info/events">🏟️ Participate Events</a>
+        <a href="#/info/expert-sessions">🎤 Attend Expert Sessions</a>
+        <a href="#/discover/academies">🏟️ Academies</a>
+        <a href="#/discover/institutions">🏛️ Institutions</a>
+        <a href="#/discover">🎓 Programs &amp; Trials</a>
+      </div>
+    </div>
+    <div class="nav-drop">
+      <button type="button" class="nav-drop-btn" aria-haspopup="true">🎓 Academies &amp; Institutions ▾</button>
+      <div class="nav-drop-menu">
+        <a href="#/discover/academies">🏟️ Find an Academy</a>
+        <a href="#/discover/institutions">🏛️ Find an Institution</a>
+        <a href="#/discover/academies">🏃 Training Programs</a>
+        <a href="#/discover/institutions">📜 Certificate Programs</a>
+        <a href="#/discover/sessions">⏱️ Sample Sessions &amp; Trials</a>
+        <a href="#/info/list-organisation">➕ List Your Organisation</a>
+      </div>
+    </div>
+    <div class="nav-drop">
+      <button type="button" class="nav-drop-btn" aria-haspopup="true">🏢 Business Center ▾</button>
+      <div class="nav-drop-menu">
+        <a href="#/info/post-job">💼 Post Job</a>
+        <a href="#/info/create-event">📅 Create Event</a>
+        <a href="#/info/create-tournament">🏆 Create Tournament</a>
+        <a href="#/info/create-campaign">📣 Create Campaign</a>
+        <a href="#/register/academy/1">🏟️ List Your Academy</a>
+        <a href="#/register/institution/1">🏛️ List Your Institution</a>
+        <a href="#/login">📊 Organisation Dashboard</a>
+        <a href="#/admin">🛡️ Super Admin</a>
+      </div>
+    </div>
+  </nav>
+  <div class="header-actions">
+    <form class="header-search" id="headerSearch" role="search">
+      <input type="search" id="headerSearchInput" placeholder="Search Name or USID" aria-label="Search by Name or USID">
+      <button type="submit" aria-label="Search">🔍</button>
+    </form>
+    <a class="icon-btn" href="#/notifications" aria-label="Notifications">🔔<span class="bell-count" id="bellCount">0</span></a>
+    <a class="btn btn-primary btn-sm" href="#/login">Login</a>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="brand brand-light"><img src="assets/logo.svg" alt="" width="34" height="34"><span class="brand-word"><strong>Socio</strong>Sports</span></div>
+      <p>India's sports ecosystem platform. Connecting athletes, coaches, academies, institutions and organizers to build a stronger sports community.</p>
+      <p>2nd Floor, Hawaii Building, Plot 38, SP Nagar, Beside JNTU Metro, Hyderabad, Telangana - 500085</p>
+      <p><a href="mailto:info@sociosports.com">info@sociosports.com</a><br><a href="tel:+917842983839">+91 7842983839</a></p>
+      <p class="footer-social"><a href="https://www.instagram.com/sociosports.in" target="_blank" rel="noopener" aria-label="Instagram">📷 Instagram</a> <a href="https://www.linkedin.com/company/sociosports/" target="_blank" rel="noopener" aria-label="LinkedIn">💼 LinkedIn</a></p>
+      <p><button type="button" class="store-btn" data-action="app-store" data-store="Google Play">▶ Get it on Google Play</button> <button type="button" class="store-btn" data-action="app-store" data-store="App Store">🍎 Download on the App Store</button></p>
+      <p class="footer-note">Demo prototype of the Academies &amp; Institutions module integrated into SocioSports. Mock data only — no backend.</p>
+    </div>
+    <div><h4>Platform</h4><a href="#/info/athletes">Athletes</a><a href="#/info/coaches">Coaches</a><a href="#/info/events">Tournaments</a><a href="#/info/market">Market</a><a href="#/info/community">Community</a><a href="#/info/resources">Resources</a><a href="#/discover/academies">Academies</a><a href="#/discover/institutions">Institutions</a></div>
+    <div><h4>Company</h4><a href="#/info/about">About Us</a><a href="#/info/careers">Careers</a><a href="#/info/blog">Blog</a><a href="#/info/partners">Partners</a></div>
+    <div><h4>Support</h4><a href="#/info/contact">Contact Us</a><a href="#/info/job-guidelines">Job posting guidelines</a><a href="#/info/privacy">Privacy Policy</a><a href="#/info/terms">Terms of Service</a><a href="#/info/child-safety">Child Safety</a></div>
+    <div><h4>Academies &amp; Institutions</h4><a href="#/discover">Learn — Programs &amp; Trials</a><a href="#/register/academy/1">Register Your Academy</a><a href="#/register/institution/1">Register Your Institution</a><a href="#/login">Organisation Dashboard</a><a href="#/admin">Super Admin</a><a href="#/plans">Subscription Plans (Pricing TBD)</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 SocioSports. All rights reserved. · <a href="#/info/privacy">Privacy Policy</a> · <a href="#/info/terms">Terms of Service</a> · <a href="#/info/child-safety">Child Safety</a> · <a href="#/info/job-guidelines">Job posting guidelines</a></div>
+</footer>
+
+<div id="modalRoot"></div>
+<div id="toastRoot" aria-live="polite"></div>
+<script src="js/app-1.js"></script>
+<script src="js/app-2.js"></script>
+<script src="js/app-3.js"></script>
+<script src="js/app-4.js"></script>
+<script src="js/app-5.js"></script>
+</body>
+</html>

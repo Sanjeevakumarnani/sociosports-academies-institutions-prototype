@@ -1,0 +1,448 @@
+"use strict";
+/* SocioSports Academies & Institutions — demo prototype (SOW v1.0)
+   Prototype only: mock data + client-side state. No backend, no real auth/payment. */
+
+/* ---------- Mock dataset (internally consistent; counts computed from arrays) ---------- */
+const SPORTS=["Badminton","Cricket","Football","Athletics","Swimming","Basketball","Tennis","Kabaddi"];
+const SPORT_EMOJI={Badminton:"🏸",Cricket:"🏏",Football:"⚽",Athletics:"🏃",Swimming:"🏊",Basketball:"🏀",Tennis:"🎾",Kabaddi:"🤼"};
+const ACADEMY_CATEGORIES=["Sports Training","Coaching Programs","Sports Admissions","Sports Quota Admissions","Summer Camps","Residential Training","Coaching Certifications","Other"];
+const INSTITUTION_CATEGORIES=["Sports Quota Admissions","Degree Programs","Diploma Programs","Sports Certifications","Coaching Certifications","Talent Development Programs","Other"];
+const SESSION_TYPES=["Trial Training","Demonstration Session","Course Orientation","Admission Trial","Workshop Session"];
+const PROGRAM_STATUSES=["Draft","Published","Applications Open","Applications Closed","Full","Completed","Archived"];
+const ORG_STATUSES=["Draft","Submitted for Verification","Under Review","Verified","Rejected","Suspended"];
+const ENQUIRY_STATUSES=["New","Contacted","Follow-up Required","Interested","Not Interested","Converted to Application","Closed"];
+const APPLICATION_STATUSES=["Submitted","Under Review","Shortlisted","Trial/Interview Scheduled","Offered","Admission Confirmed","Rejected","Withdrawn"];
+const GRADS=["grad-academy","grad-institution","grad-green","grad-purple","grad-teal","grad-navy"];
+
+const DB={
+orgs:[
+ {id:"apex",type:"academy",name:"Apex Badminton Academy",city:"Hyderabad",state:"Telangana",area:"Gachibowli",sports:["Badminton","Athletics"],status:"Verified",published:true,plan:"Pro",year:2016,rating:4.8,grad:"grad-academy",email:"hello@apexbadminton.example",mobile:"+91 98765 43210",website:"apexbadminton.example",desc:"High-performance badminton academy with BWF-standard indoor courts, certified coaches and structured athlete pathways from foundation to national level.",facilities:["BWF Championship Indoor Hall","Athletic Conditioning & Physio Lab","Video Analysis Room"]},
+ {id:"strike",type:"academy",name:"Strike Football Academy",city:"Bengaluru",state:"Karnataka",area:"Whitefield",sports:["Football"],status:"Verified",published:true,plan:"Free",year:2019,rating:4.6,grad:"grad-green",email:"team@strikefootball.example",mobile:"+91 98765 43211",website:"strikefootball.example",desc:"Grassroots-to-elite football academy with age-group squads, residential camps and school partnerships.",facilities:["FIFA-size Turf Ground","Strength Studio","Classroom & Analysis Room"]},
+ {id:"sprint",type:"academy",name:"Sprint Athletics Centre",city:"Pune",state:"Maharashtra",area:"Balewadi",sports:["Athletics","Swimming"],status:"Verified",published:true,plan:"Pro",year:2014,rating:4.7,grad:"grad-purple",email:"info@sprintathletics.example",mobile:"+91 98765 43212",website:"sprintathletics.example",desc:"Track, field and aquatics centre coaching sprint, jumps, throws and competitive swimming.",facilities:["400m Synthetic Track","Olympic Pool","Recovery Zone"]},
+ {id:"geethanjali",type:"institution",name:"Geethanjali Sports Institute",city:"Hyderabad",state:"Telangana",area:"Keesara",sports:["Cricket","Badminton","Athletics"],status:"Verified",published:true,plan:"Enterprise",year:2008,rating:4.9,grad:"grad-institution",email:"admissions@geethanjali.example",mobile:"+91 98765 43213",website:"geethanjali.example",desc:"Institution offering sports degree, diploma and certification programs with campus training facilities and sports-quota admissions.",facilities:["Cricket Oval","Indoor Sports Complex","Sports Science Lab","Hostel & Mess"]},
+ {id:"cityuni",type:"institution",name:"City University — School of Sports",city:"Chennai",state:"Tamil Nadu",area:"Guindy",sports:["Basketball","Tennis","Swimming"],status:"Verified",published:true,plan:"Pro",year:2005,rating:4.5,grad:"grad-teal",email:"sports@cityuniversity.example",mobile:"+91 98765 43214",website:"cityuniversity.example",desc:"University school of sports with degree programs, coaching certifications and talent development pathways.",facilities:["Basketball Arena","Tennis Courts","Aquatic Centre"]},
+ {id:"newstar",type:"academy",name:"New Star Cricket Academy",city:"Vijayawada",state:"Andhra Pradesh",area:"Benz Circle",sports:["Cricket"],status:"Submitted for Verification",published:false,plan:"Free",year:2024,rating:0,grad:"grad-navy",email:"newstar@example.com",mobile:"+91 98765 43215",website:"",desc:"New cricket academy awaiting verification.",facilities:["Turf Nets"]},
+ {id:"valley",type:"institution",name:"Valley College of Physical Education",city:"Kochi",state:"Kerala",area:"Kakkanad",sports:["Football","Kabaddi"],status:"Under Review",published:false,plan:"Free",year:2012,rating:0,grad:"grad-green",email:"valley@example.com",mobile:"+91 98765 43216",website:"",desc:"Physical education college under verification review.",facilities:["Football Ground","Kabaddi Mat Hall"]}
+],
+branches:[
+ {id:"b1",org:"apex",name:"Gachibowli Main Branch",address:"Gachibowli, Hyderabad 500032",contact:"+91 98765 43210",sports:"Badminton, Athletics",facilities:"Indoor hall, physio lab",staff:8,schedule:"Mon–Sat, 6 AM – 9 PM",status:"Active"},
+ {id:"b2",org:"apex",name:"Madhapur Branch",address:"Madhapur, Hyderabad 500081",contact:"+91 98765 43217",sports:"Badminton",facilities:"6 courts",staff:5,schedule:"Mon–Sat, 6 AM – 8 PM",status:"Active"},
+ {id:"b3",org:"apex",name:"Kukatpally Branch",address:"Kukatpally, Hyderabad 500072",contact:"+91 98765 43218",sports:"Badminton, Athletics",facilities:"4 courts, gym",staff:3,schedule:"Mon–Fri, 7 AM – 8 PM",status:"Active"},
+ {id:"c1",org:"geethanjali",name:"Keesara Main Campus",address:"Keesara, Hyderabad 501301",contact:"+91 98765 43213",sports:"Cricket, Badminton, Athletics",facilities:"Oval, indoor complex, hostel",staff:24,schedule:"Mon–Sat, 8 AM – 6 PM",status:"Active"},
+ {id:"c2",org:"geethanjali",name:"City Campus",address:"Secunderabad, Hyderabad 500003",contact:"+91 98765 43219",sports:"Badminton, Athletics",facilities:"Indoor hall, classrooms",staff:11,schedule:"Mon–Sat, 9 AM – 5 PM",status:"Active"}
+],
+coaches:[
+ {id:"co1",org:"apex",name:"Ramesh Kumar",sport:"Badminton",role:"Head Coach",exp:"14 years",branch:"Gachibowli Main Branch",contact:"+91 90000 10001"},
+ {id:"co2",org:"apex",name:"Priya Sharma",sport:"Badminton",role:"Senior Coach",exp:"9 years",branch:"Madhapur Branch",contact:"+91 90000 10002"},
+ {id:"co3",org:"apex",name:"Arun Verma",sport:"Athletics",role:"Conditioning Coach",exp:"8 years",branch:"Gachibowli Main Branch",contact:"+91 90000 10003"},
+ {id:"co4",org:"apex",name:"Sneha Reddy",sport:"Badminton",role:"Foundation Coach",exp:"6 years",branch:"Kukatpally Branch",contact:"+91 90000 10004"},
+ {id:"f1",org:"geethanjali",name:"Dr. Kavitha Rao",sport:"Cricket",role:"Professor & Head of Sports Science",exp:"18 years",branch:"Keesara Main Campus",contact:"+91 90000 20001"},
+ {id:"f2",org:"geethanjali",name:"Mohammed Imran",sport:"Badminton",role:"Associate Professor",exp:"12 years",branch:"Keesara Main Campus",contact:"+91 90000 20002"},
+ {id:"f3",org:"geethanjali",name:"Divya Nair",sport:"Athletics",role:"Assistant Professor",exp:"7 years",branch:"City Campus",contact:"+91 90000 20003"}
+],
+programs:[
+ {id:"p1",org:"apex",title:"Elite Badminton Training Program",category:"Sports Training",sport:"Badminton",fee:45000,feeNote:"per year",seats:40,filled:31,deadline:"15/01/2027",start:"01/02/2027",end:"31/01/2028",duration:"12 months",age:"12–18 years",eligibility:"State-level participation preferred",qualification:"Class 6 or above",residential:true,status:"Applications Open",branch:"Gachibowli Main Branch",desc:"Structured elite pathway with daily on-court training, conditioning, video analysis and tournament exposure.",scholarship:"Merit scholarships up to 50%",docs:"Aadhaar, school ID, sports certificates, medical fitness certificate",contact:"+91 98765 43210"},
+ {id:"p2",org:"apex",title:"Foundation Badminton Coaching",category:"Coaching Programs",sport:"Badminton",fee:18000,feeNote:"per year",seats:60,filled:44,deadline:"20/01/2027",start:"01/02/2027",end:"31/01/2028",duration:"12 months",age:"7–12 years",eligibility:"Open to beginners",qualification:"None",residential:false,status:"Published",branch:"Madhapur Branch",desc:"Foundation coaching focused on grip, footwork, rally skills and match play for young athletes.",scholarship:"Sibling discount 10%",docs:"Aadhaar, school ID",contact:"+91 98765 43217"},
+ {id:"p3",org:"strike",title:"Residential Football Development Program",category:"Residential Training",sport:"Football",fee:120000,feeNote:"per year incl. hostel",seats:30,filled:22,deadline:"10/01/2027",start:"15/01/2027",end:"15/12/2027",duration:"11 months",age:"13–17 years",eligibility:"Trial selection required",qualification:"Class 7 or above",residential:true,status:"Applications Open",branch:"Whitefield",desc:"Residential football development with schooling support, nutrition and league exposure.",scholarship:"Need-based support available",docs:"Aadhaar, school records, medical certificate",contact:"+91 98765 43211"},
+ {id:"p4",org:"sprint",title:"Summer Athletics Camp 2027",category:"Summer Camps",sport:"Athletics",fee:8000,feeNote:"per camp",seats:80,filled:80,deadline:"01/04/2027",start:"15/04/2027",end:"15/05/2027",duration:"4 weeks",age:"10–16 years",eligibility:"Open",qualification:"None",residential:false,status:"Full",branch:"Balewadi",desc:"Four-week summer camp covering sprint mechanics, jumps and throws.",scholarship:"Early-bird discount 15%",docs:"Aadhaar, parental consent",contact:"+91 98765 43212"},
+ {id:"p5",org:"geethanjali",title:"B.Sc Sports Science (Degree Program)",category:"Degree Programs",sport:"Athletics",fee:85000,feeNote:"per year",seats:60,filled:38,deadline:"30/06/2027",start:"01/08/2027",end:"31/05/2030",duration:"3 years",age:"17+ years",eligibility:"10+2 with 50% marks",qualification:"10+2 pass",residential:true,status:"Applications Open",branch:"Keesara Main Campus",desc:"Degree program in sports science with labs, internships and athlete performance training.",scholarship:"Sports-quota scholarships available",docs:"10+2 marks memo, TC, Aadhaar, sports certificates",contact:"+91 98765 43213"},
+ {id:"p6",org:"geethanjali",title:"Diploma in Cricket Coaching",category:"Diploma Programs",sport:"Cricket",fee:55000,feeNote:"per year",seats:40,filled:19,deadline:"15/07/2027",start:"01/08/2027",end:"31/05/2028",duration:"1 year",age:"18+ years",eligibility:"Playing experience preferred",qualification:"10+2 pass",residential:false,status:"Published",branch:"Keesara Main Campus",desc:"One-year diploma preparing certified cricket coaches with practical coaching hours.",scholarship:"Merit discount 20%",docs:"10+2 marks memo, Aadhaar, playing certificates",contact:"+91 98765 43213"},
+ {id:"p7",org:"cityuni",title:"Coaching Certification — Basketball",category:"Coaching Certifications",sport:"Basketball",fee:35000,feeNote:"per course",seats:35,filled:12,deadline:"01/03/2027",start:"15/03/2027",end:"15/09/2027",duration:"6 months",age:"18+ years",eligibility:"Graduate or playing background",qualification:"Degree preferred",residential:false,status:"Applications Open",branch:"Guindy Campus",desc:"Certification course for basketball coaches covering tactics, conditioning and officiating basics.",scholarship:"Alumni discount 10%",docs:"Degree certificate, Aadhaar",contact:"+91 98765 43214"},
+ {id:"p8",org:"apex",title:"Sports Quota Admissions Guidance",category:"Sports Quota Admissions",sport:"Badminton",fee:0,feeNote:"free guidance",seats:100,filled:57,deadline:"31/03/2027",start:"01/04/2027",end:"30/06/2027",duration:"3 months",age:"15–20 years",eligibility:"Recognised sports achievements",qualification:"Class 10 or above",residential:false,status:"Published",branch:"Gachibowli Main Branch",desc:"Guidance for athletes applying through sports-quota admissions in colleges and institutions.",scholarship:"Not applicable",docs:"Sports certificates, marks memos",contact:"+91 98765 43210"}
+],
+batches:[
+ {id:"ba1",org:"apex",name:"Elite Morning Batch",program:"Elite Badminton Training Program",start:"01/02/2027",end:"31/01/2028",days:"Mon–Sat",timing:"6:00–9:00 AM",coach:"Ramesh Kumar",capacity:20,location:"Gachibowli Main Branch",status:"Active"},
+ {id:"ba2",org:"apex",name:"Foundation Evening Batch",program:"Foundation Badminton Coaching",start:"01/02/2027",end:"31/01/2028",days:"Mon, Wed, Fri",timing:"5:00–7:00 PM",coach:"Priya Sharma",capacity:24,location:"Madhapur Branch",status:"Active"},
+ {id:"ba3",org:"geethanjali",name:"B.Sc Sports Science — Batch 2027",program:"B.Sc Sports Science (Degree Program)",start:"01/08/2027",end:"31/05/2030",days:"Mon–Fri",timing:"9:00 AM–4:00 PM",coach:"Dr. Kavitha Rao",capacity:60,location:"Keesara Main Campus",status:"Upcoming"}
+],
+sessions:[
+ {id:"s1",org:"apex",title:"Badminton Trial Training — U16",type:"Trial Training",sport:"Badminton",date:"20/12/2026",start:"7:00 AM",end:"9:00 AM",coach:"Ramesh Kumar",branch:"Gachibowli Main Branch",capacity:30,deadline:"19/12/2026",eligibility:"District-level players",age:"13–16 years",fee:0,requirements:"Own racket, sports shoes, water bottle",contact:"Ramesh Kumar · +91 90000 10001",desc:"Trial training session with skill assessment, match play and coach feedback for U16 athletes.",status:"Published"},
+ {id:"s2",org:"apex",title:"Foundation Demonstration Session",type:"Demonstration Session",sport:"Badminton",date:"21/12/2026",start:"5:00 PM",end:"6:30 PM",coach:"Sneha Reddy",branch:"Kukatpally Branch",capacity:40,deadline:"20/12/2026",eligibility:"Open to beginners",age:"7–12 years",fee:299,requirements:"Sports shoes",contact:"Sneha Reddy · +91 90000 10004",desc:"Watch foundation coaching in action and try basic drills with our coaches.",status:"Published"},
+ {id:"s3",org:"geethanjali",title:"Sports Science Course Orientation",type:"Course Orientation",sport:"Athletics",date:"22/12/2026",start:"10:00 AM",end:"12:00 PM",coach:"Dr. Kavitha Rao",branch:"Keesara Main Campus",capacity:80,deadline:"21/12/2026",eligibility:"10+2 students and parents",age:"16+ years",fee:0,requirements:"Photo ID",contact:"Admissions · +91 98765 43213",desc:"Orientation for degree and diploma programs: curriculum, labs, scholarships and admissions.",status:"Published"},
+ {id:"s4",org:"strike",title:"Football Admission Trial — U15",type:"Admission Trial",sport:"Football",date:"27/12/2026",start:"8:00 AM",end:"11:00 AM",coach:"Head Coach, Strike FA",branch:"Whitefield",capacity:50,deadline:"26/12/2026",eligibility:"School/club players",age:"13–15 years",fee:499,requirements:"Football boots, shin guards, ID proof",contact:"Strike FA · +91 98765 43211",desc:"Admission trial for the residential football development program.",status:"Published"},
+ {id:"s5",org:"cityuni",title:"Basketball Coaching Workshop",type:"Workshop Session",sport:"Basketball",date:"28/12/2026",start:"9:00 AM",end:"1:00 PM",coach:"City University Faculty",branch:"Guindy Campus",capacity:35,deadline:"27/12/2026",eligibility:"Coaches and PE teachers",age:"18+ years",fee:999,requirements:"Notebook, sports shoes",contact:"City University · +91 98765 43214",desc:"Half-day workshop on modern basketball coaching methods.",status:"Published"},
+ {id:"s6",org:"apex",title:"Elite Squad Internal Assessment",type:"Trial Training",sport:"Badminton",date:"05/01/2027",start:"6:00 AM",end:"9:00 AM",coach:"Ramesh Kumar",branch:"Gachibowli Main Branch",capacity:20,deadline:"04/01/2027",eligibility:"Enrolled elite athletes",age:"12–18 years",fee:0,requirements:"Academy kit",contact:"Ramesh Kumar",desc:"Internal assessment for enrolled elite athletes. Draft — not public.",status:"Draft"}
+],
+athletes:[
+ {id:"a1",name:"Diya Patel",usid:"SAA100231",age:15,sport:"Badminton",city:"Hyderabad",mobile:"+91 90001 11001",achievements:"State U15 semi-finalist"},
+ {id:"a2",name:"Kiran Reddy",usid:"SAA100245",age:16,sport:"Badminton",city:"Hyderabad",mobile:"+91 90001 11002",achievements:"District champion U16"},
+ {id:"a3",name:"Ananya Iyer",usid:"SAA100260",age:14,sport:"Badminton",city:"Secunderabad",mobile:"+91 90001 11003",achievements:"School games gold"},
+ {id:"a4",name:"Rohan Mehta",usid:"SAA100271",age:15,sport:"Football",city:"Bengaluru",mobile:"+91 90001 11004",achievements:"CBSE cluster player"},
+ {id:"a5",name:"Sana Khan",usid:"SAA100288",age:17,sport:"Athletics",city:"Hyderabad",mobile:"+91 90001 11005",achievements:"State 400m finalist"},
+ {id:"a6",name:"Vikram Singh",usid:"SAA100301",age:18,sport:"Cricket",city:"Hyderabad",mobile:"+91 90001 11006",achievements:"U19 district squad"},
+ {id:"a7",name:"Meera Nair",usid:"SAA100315",age:16,sport:"Swimming",city:"Kochi",mobile:"+91 90001 11007",achievements:"State swimming bronze"},
+ {id:"a8",name:"Arjun Das",usid:"SAA100330",age:14,sport:"Badminton",city:"Hyderabad",mobile:"+91 90001 11008",achievements:"Inter-school champion"}
+],
+registrations:[
+ {id:"r1",session:"s1",athlete:"a1",status:"Confirmed",attendance:"Present",followup:"Interested"},
+ {id:"r2",session:"s1",athlete:"a2",status:"Confirmed",attendance:"Present",followup:"Invited to Apply"},
+ {id:"r3",session:"s1",athlete:"a3",status:"Pending",attendance:"Not Marked",followup:"Not Contacted"},
+ {id:"r4",session:"s1",athlete:"a8",status:"Waitlisted",attendance:"Not Marked",followup:"Not Contacted"},
+ {id:"r5",session:"s2",athlete:"a3",status:"Confirmed",attendance:"Absent",followup:"Follow-up Required"},
+ {id:"r6",session:"s3",athlete:"a5",status:"Confirmed",attendance:"Present",followup:"Interested"},
+ {id:"r7",session:"s4",athlete:"a4",status:"Confirmed",attendance:"Not Marked",followup:"Not Contacted"},
+ {id:"r8",session:"s1",athlete:"a6",status:"Cancelled",attendance:"Cancelled",followup:"Closed"}
+],
+enquiries:[
+ {id:"e1",org:"apex",athlete:"a1",program:"Elite Badminton Training Program",branch:"Gachibowli Main Branch",action:"Enquire Now",source:"Program Detail",date:"10/12/2026",status:"New",notes:"",message:"Please share fee and hostel details."},
+ {id:"e2",org:"apex",athlete:"a2",program:"Elite Badminton Training Program",branch:"Gachibowli Main Branch",action:"Request a Callback",source:"Organisation Profile",date:"09/12/2026",status:"Contacted",notes:"Called parent; trial booked.",message:"Requesting callback after 6 PM."},
+ {id:"e3",org:"apex",athlete:"a8",program:"Foundation Badminton Coaching",branch:"Kukatpally Branch",action:"I'm Interested",source:"Discovery",date:"08/12/2026",status:"Follow-up Required",notes:"Follow up on batch timing.",message:"Interested in evening batch."},
+ {id:"e4",org:"apex",athlete:"a3",program:"Foundation Badminton Coaching",branch:"Madhapur Branch",action:"Request Admission Information",source:"Session Detail",date:"07/12/2026",status:"Interested",notes:"Shared admission brochure.",message:"Need admission information."},
+ {id:"e5",org:"geethanjali",athlete:"a5",program:"B.Sc Sports Science (Degree Program)",branch:"Keesara Main Campus",action:"Enquire Now",source:"Program Detail",date:"10/12/2026",status:"New",notes:"",message:"Asking about sports-quota scholarship."},
+ {id:"e6",org:"geethanjali",athlete:"a6",program:"Diploma in Cricket Coaching",branch:"Keesara Main Campus",action:"I'm Interested",source:"Discovery",date:"06/12/2026",status:"Converted to Application",notes:"Converted to application ap2.",message:"Interested in diploma."}
+],
+applications:[
+ {id:"ap1",org:"apex",athlete:"a2",program:"Elite Badminton Training Program",branch:"Gachibowli Main Branch",status:"Shortlisted",date:"05/12/2026",academic:"Class 10, 82%",docs:"Marks memo, sports certificates",notes:"Strong trial performance.",schedule:""},
+ {id:"ap2",org:"geethanjali",athlete:"a6",program:"Diploma in Cricket Coaching",branch:"Keesara Main Campus",status:"Under Review",date:"06/12/2026",academic:"10+2, 71%",docs:"10+2 memo, playing certificates",notes:"Verify playing certificates.",schedule:""},
+ {id:"ap3",org:"apex",athlete:"a1",program:"Elite Badminton Training Program",branch:"Gachibowli Main Branch",status:"Trial/Interview Scheduled",date:"04/12/2026",academic:"Class 9, 88%",docs:"School ID, certificates",notes:"Parent meeting after trial.",schedule:"20/12/2026, 7:00 AM, Gachibowli"},
+ {id:"ap4",org:"geethanjali",athlete:"a5",program:"B.Sc Sports Science (Degree Program)",branch:"Keesara Main Campus",status:"Submitted",date:"11/12/2026",academic:"10+2, 79%",docs:"10+2 memo, TC",notes:"",schedule:""},
+ {id:"ap5",org:"apex",athlete:"a8",program:"Foundation Badminton Coaching",branch:"Kukatpally Branch",status:"Admission Confirmed",date:"01/12/2026",academic:"Class 8, 85%",docs:"School ID",notes:"Fee receipt shared (prototype).",schedule:""}
+],
+reviews:[
+ {id:"rv1",org:"apex",athlete:"a2",rating:5,text:"Coaches give personal attention and clear feedback after every session.",status:"Published",response:"Thank you, Kiran! Keep working hard."},
+ {id:"rv2",org:"apex",athlete:"a1",rating:5,text:"Trial session was well organised. Courts and conditioning support are excellent.",status:"Published",response:""},
+ {id:"rv3",org:"apex",athlete:"a3",rating:4,text:"Good foundation coaching. Evening batch gets busy on weekends.",status:"Pending Moderation",response:""},
+ {id:"rv4",org:"geethanjali",athlete:"a5",rating:5,text:"Orientation explained degree, labs and scholarships very clearly.",status:"Published",response:"Welcome to Geethanjali!"}
+],
+notifications:[
+ {id:"n1",icon:"✅",title:"Organisation verified",body:"Apex Badminton Academy is Verified and published in discovery.",date:"12/12/2026",read:false},
+ {id:"n2",icon:"🎟️",title:"Session registration confirmed",body:"Diya Patel (SAA100231) confirmed for Badminton Trial Training — U16.",date:"12/12/2026",read:false},
+ {id:"n3",icon:"📝",title:"Application status updated",body:"Kiran Reddy moved to Shortlisted for Elite Badminton Training Program.",date:"11/12/2026",read:false},
+ {id:"n4",icon:"📅",title:"Trial scheduled",body:"Diya Patel trial/interview on 20/12/2026, 7:00 AM at Gachibowli.",date:"11/12/2026",read:true},
+ {id:"n5",icon:"💬",title:"New enquiry received",body:"Enquire Now from Diya Patel for Elite Badminton Training Program.",date:"10/12/2026",read:true}
+],
+staff:[
+ {id:"st1",org:"apex",name:"Lakshmi Prasad",role:"Organisation Admin",branch:"All Branches",email:"lakshmi@apex.example",perms:{Profile:true,Programs:true,Sessions:true,Enquiries:true,Applications:true,Attendance:true,Reports:true,Delete:false}},
+ {id:"st2",org:"apex",name:"Nikhil Rao",role:"Branch Staff",branch:"Madhapur Branch",email:"nikhil@apex.example",perms:{Profile:false,Programs:false,Sessions:true,Enquiries:true,Applications:false,Attendance:true,Reports:false,Delete:false}},
+ {id:"st3",org:"geethanjali",name:"Farah Ali",role:"Admissions Officer",branch:"Keesara Main Campus",email:"farah@geethanjali.example",perms:{Profile:false,Programs:true,Sessions:true,Enquiries:true,Applications:true,Attendance:false,Reports:true,Delete:false}}
+],
+events:[
+ {id:"ev1",org:"apex",title:"U16 Badminton Selection Trial",date:"20/12/2026",venue:"Gachibowli Main Branch",type:"Admission Trial",status:"Registration Open"},
+ {id:"ev2",org:"apex",title:"Foundation Demo Day",date:"21/12/2026",venue:"Kukatpally Branch",type:"Demonstration Session",status:"Registration Open"},
+ {id:"ev3",org:"geethanjali",title:"Campus Open Day & Orientation",date:"22/12/2026",venue:"Keesara Main Campus",type:"Course Orientation",status:"Registration Open"}
+],
+gallery:[
+ {org:"apex",label:"Indoor Championship Hall",emoji:"🏸",grad:"grad-academy",kind:"Photo"},
+ {org:"apex",label:"Conditioning & Physio Lab",emoji:"💪",grad:"grad-green",kind:"Photo"},
+ {org:"apex",label:"Elite Squad Training",emoji:"🎥",grad:"grad-purple",kind:"Video"},
+ {org:"apex",label:"Video Analysis Room",emoji:"📹",grad:"grad-navy",kind:"Photo"},
+ {org:"geethanjali",label:"Cricket Oval",emoji:"🏏",grad:"grad-green",kind:"Photo"},
+ {org:"geethanjali",label:"Sports Science Lab",emoji:"🔬",grad:"grad-institution",kind:"Photo"},
+ {org:"geethanjali",label:"Indoor Sports Complex",emoji:"🏟️",grad:"grad-teal",kind:"Video"}
+],
+analytics:{apex:{profileViews:1240,programViews:3860,sessionViews:1520},geethanjali:{profileViews:980,programViews:2740,sessionViews:860}}
+};
+
+/* ---------- State ---------- */
+const ME="a1"; /* signed-in athlete in prototype */
+const state={
+  discoverTab:"all",
+  filters:{q:"",sport:"",location:"",type:"",category:"",age:"",eligibility:"",fee:"",freePaid:"",residential:"",sessionDate:"",sort:"recommended"},
+  dashBranch:{academy:"All",institution:"All"},
+  regSession:"s1",
+  notifPrefs:{push:true,email:true,inapp:true},
+  wizard:{academy:{step:1,data:{},done:[]},institution:{step:1,data:{},done:[]}},
+  searchQ:"",
+  heroSlide:0,
+  storyIdx:0
+};
+let uid=1000; const nextId=p=>p+(++uid);
+
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const orgById=id=>DB.orgs.find(o=>o.id===id);
+const athleteById=id=>DB.athletes.find(a=>a.id===id);
+const programById=id=>DB.programs.find(p=>p.id===id);
+const sessionById=id=>DB.sessions.find(s=>s.id===id);
+const inr=n=>n===0?"Free":"₹"+Number(n).toLocaleString("en-IN");
+const isPublicOrg=o=>o.status==="Verified"&&o.published;
+const publicOrgs=()=>DB.orgs.filter(isPublicOrg);
+const publicPrograms=()=>DB.programs.filter(p=>["Published","Applications Open","Full"].includes(p.status)&&isPublicOrg(orgById(p.org)));
+const publicSessions=()=>DB.sessions.filter(s=>s.status==="Published"&&isPublicOrg(orgById(s.org)));
+const orgPrograms=id=>DB.programs.filter(p=>p.org===id);
+const orgSessions=id=>DB.sessions.filter(s=>s.org===id);
+const orgBranches=id=>DB.branches.filter(b=>b.org===id);
+const orgCoaches=id=>DB.coaches.filter(c=>c.org===id);
+const sessionRegs=id=>DB.registrations.filter(r=>r.session===id);
+function statusBadge(s){
+  const map={"Verified":"badge-green","Published":"badge-green","Applications Open":"badge-green","Confirmed":"badge-green","Present":"badge-green","Admission Confirmed":"badge-green","Active":"badge-green","Registration Open":"badge-green","Shortlisted":"badge-blue","Under Review":"badge-blue","Submitted for Verification":"badge-orange","Pending":"badge-orange","Waitlisted":"badge-orange","Follow-up Required":"badge-orange","Trial/Interview Scheduled":"badge-blue","Offered":"badge-gold","Full":"badge-gold","Rejected":"badge-red","Suspended":"badge-red","Cancelled":"badge-red","Absent":"badge-red","Draft":"badge-grey","Archived":"badge-grey","Completed":"badge-grey","Applications Closed":"badge-grey","Closed":"badge-grey","New":"badge-blue","Interested":"badge-green","Contacted":"badge-blue","Not Interested":"badge-grey","Converted to Application":"badge-green","Submitted":"badge-blue","Withdrawn":"badge-grey","Not Marked":"badge-grey","Pending Moderation":"badge-orange","Upcoming":"badge-blue"};
+  return `<span class="badge ${map[s]||""}">${esc(s)}</span>`;
+}
+function toast(msg,kind="success"){
+  const t=document.createElement("div");t.className="toast "+kind;t.textContent=msg;
+  $("#toastRoot").appendChild(t);setTimeout(()=>t.remove(),4200);
+}
+function notify(icon,title,body){
+  DB.notifications.unshift({id:nextId("n"),icon,title,body,date:"13/12/2026",read:false});updateBell();
+}
+function updateBell(){const c=DB.notifications.filter(n=>!n.read).length;const el=$("#bellCount");if(el){el.textContent=c;el.style.display=c?"inline-flex":"none";}}
+function emptyState(icon,title,msg,cta=""){return `<div class="card empty"><span class="big">${icon}</span><h3>${esc(title)}</h3><p>${esc(msg)}</p>${cta}</div>`;}
+function stars(r){if(!r)return "No rating yet";const f=Math.round(r);return "★".repeat(f)+"☆".repeat(5-f)+` ${r.toFixed(1)}`;}
+
+/* Modal form builder — every form in the prototype goes through this */
+let modalSubmit=null;
+function openModal(title,bodyHtml,submitLabel,onSubmit){
+  modalSubmit=onSubmit;
+  $("#modalRoot").innerHTML=`<div class="modal-backdrop" data-action="modal-backdrop"><div class="modal" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+    <div class="modal-head"><div><p class="eyebrow">SocioSports Prototype</p><h3 style="font-size:1.35rem">${esc(title)}</h3></div>
+    <button class="modal-close" data-action="modal-close" aria-label="Close">✕</button></div>
+    <form id="modalForm" novalidate>${bodyHtml}
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+      <button type="submit" class="btn btn-primary">${esc(submitLabel)}</button>
+      <button type="button" class="btn btn-outline" data-action="modal-close">Cancel</button>
+    </div></form></div></div>`;
+  $("#modalForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const form=e.target;let valid=true;const data={};
+    form.querySelectorAll("[name]").forEach(el=>{
+      const wrap=el.closest(".field");
+      if(el.type==="checkbox"){data[el.name]=el.checked;if(el.dataset.required&&!el.checked){valid=false;if(wrap)wrap.classList.add("invalid");}else if(wrap)wrap.classList.remove("invalid");return;}
+      data[el.name]=el.value.trim();
+      if(el.dataset.required&&!data[el.name]){valid=false;if(wrap)wrap.classList.add("invalid");}
+      else if(wrap)wrap.classList.remove("invalid");
+    });
+    if(!valid){toast("Please fill the highlighted required fields.","error");return;}
+    if(modalSubmit)modalSubmit(data);
+  });
+  const first=$("#modalForm input,#modalForm select,#modalForm textarea");if(first)first.focus();
+}
+function closeModal(){$("#modalRoot").innerHTML="";modalSubmit=null;}
+function field(name,label,type="text",value="",opts={}){
+  const req=opts.required?" data-required='1'":"";
+  const star=opts.required?" *":"";
+  let control;
+  if(type==="select")control=`<select name="${name}"${req}>${(opts.options||[]).map(o=>`<option ${o===value?"selected":""}>${esc(o)}</option>`).join("")}</select>`;
+  else if(type==="textarea")control=`<textarea name="${name}" rows="3" placeholder="${esc(opts.placeholder||"")}"${req}>${esc(value)}</textarea>`;
+  else if(type==="file")control=`<input type="file" name="${name}"${req}>`;
+  else control=`<input type="${type}" name="${name}" value="${esc(value)}" placeholder="${esc(opts.placeholder||"")}"${req}>`;
+  return `<div class="field"><label>${esc(label)}${star}</label>${control}<span class="error">${esc(label)} is required.</span></div>`;
+}
+function formGrid(inner){return `<div class="form-grid">${inner}</div>`;}
+function downloadCSV(filename,rows){
+  const csv=rows.map(r=>r.map(c=>`"${String(c??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=filename;a.click();URL.revokeObjectURL(a.href);
+}
+
+/* ---------- Cards ---------- */
+function orgCard(o){
+  const progs=orgPrograms(o.id).filter(p=>["Published","Applications Open","Full"].includes(p.status)).length;
+  const sess=orgSessions(o.id).filter(s=>s.status==="Published").length;
+  return `<article class="card listing-card card-hover">
+    <div class="listing-banner ${o.grad}"><span class="sport-emoji">${SPORT_EMOJI[o.sports[0]]||"🏅"}</span>
+      <div>${statusBadge("Verified")} <span class="badge badge-gold">${o.type==="academy"?"Academy":"Institution"}</span></div></div>
+    <div class="listing-body"><h3>${esc(o.name)}</h3>
+      <div class="meta"><span>📍 ${esc(o.area)}, ${esc(o.city)}</span><span>⭐ ${stars(o.rating)}</span></div>
+      <div class="chip-row">${o.sports.map(s=>`<span class="chip">${SPORT_EMOJI[s]||""} ${esc(s)}</span>`).join("")}</div>
+      <p class="muted small">${progs} published program${progs===1?"":"s"} · ${sess} upcoming sample session${sess===1?"":"s"} · Since ${o.year}</p>
+      <div class="listing-foot"><a class="btn btn-primary btn-sm" href="#/org/${o.id}">View Profile</a>
+      <button class="btn btn-ghost btn-sm" data-action="enquire" data-org="${o.id}" data-kind="I'm Interested">I'm Interested</button></div>
+    </div></article>`;
+}
+function programCard(p){
+  const o=orgById(p.org);const left=p.seats-p.filled;
+  return `<article class="card listing-card card-hover">
+    <div class="listing-banner ${o.grad}"><span class="sport-emoji">${SPORT_EMOJI[p.sport]||"🏅"}</span>
+      <div>${statusBadge(p.status)} <span class="badge">${esc(p.category)}</span></div></div>
+    <div class="listing-body"><p class="eyebrow">${esc(o.name)}</p><h3>${esc(p.title)}</h3>
+      <div class="meta"><span>📍 ${esc(p.branch)}, ${esc(o.city)}</span><span>👥 ${esc(p.age)}</span><span>⏳ ${esc(p.duration)}</span></div>
+      <p class="muted small">${p.residential?"🏠 Residential":"🚶 Non-residential"} · ${left>0?left+" seats left":"Seats full"} · Apply by ${esc(p.deadline)}</p>
+      <div class="listing-foot"><span class="fee">${inr(p.fee)} <small>${esc(p.feeNote)}</small></span>
+      <a class="btn btn-primary btn-sm" href="#/program/${p.id}">View Program</a></div>
+    </div></article>`;
+}
+function sessionCard(s){
+  const o=orgById(s.org);const regs=sessionRegs(s.id).filter(r=>r.status==="Confirmed").length;
+  const left=Math.max(0,s.capacity-regs);
+  return `<article class="card listing-card card-hover">
+    <div class="listing-banner ${o.grad}"><span class="sport-emoji">${SPORT_EMOJI[s.sport]||"🏅"}</span>
+      <div><span class="badge badge-gold">${esc(s.type)}</span> ${s.fee===0?'<span class="badge badge-green">Free</span>':'<span class="badge badge-orange">Paid</span>'}</div></div>
+    <div class="listing-body"><p class="eyebrow">${esc(o.name)}</p><h3>${esc(s.title)}</h3>
+      <div class="meta"><span>📅 ${esc(s.date)}</span><span>🕐 ${esc(s.start)}–${esc(s.end)}</span><span>📍 ${esc(s.branch)}</span></div>
+      <p class="muted small">👥 ${esc(s.age)} · Coach: ${esc(s.coach)} · ${left} of ${s.capacity} seats available</p>
+      <div class="listing-foot"><span class="fee">${inr(s.fee)}</span>
+      <a class="btn btn-primary btn-sm" href="#/session/${s.id}">View &amp; Register</a></div>
+    </div></article>`;
+}
+
+/* ---------- Public views ---------- */
+function viewHome(){
+  const orgs=publicOrgs(),progs=publicPrograms(),sess=publicSessions();
+  const acadOrgs=orgs.filter(o=>o.type==="academy"),instOrgs=orgs.filter(o=>o.type==="institution");
+  const trainProgs=progs.filter(p=>orgById(p.org).type==="academy"),certProgs=progs.filter(p=>orgById(p.org).type==="institution");
+  const slides=[
+    {emoji:"🏸",label:"Badminton · Academies & Trials"},
+    {emoji:"⚽",label:"Football · Training Programs"},
+    {emoji:"🏏",label:"Cricket · Institutions & Certificates"},
+    {emoji:"🏃",label:"Athletics · Sample Sessions"},
+    {emoji:"🏀",label:"Basketball · Admissions"}
+  ];
+  const slide=slides[(state.heroSlide||0)%slides.length];
+  const audiences=[
+    ["🏅","For Sports People","Athletes & Coaches — build your verified identity, find academies, trials, jobs and opportunities.","#/info/athletes"],
+    ["🏟️","For Academies","Streamline operations, attract athletes, and build a strong digital presence.","#/academies"],
+    ["🏛️","For Institutions","Track programmes, manage teams, and modernise sports infrastructure.","#/institutions"],
+    ["📅","For Organisers","Create events and tournaments, manage registrations and fixtures.","#/info/create-event"],
+    ["📣","For Brands","Reach athletes, academies and institutions through campaigns.","#/info/create-campaign"],
+    ["🏢","For Companies","Hire verified sports talent and run employee sports programs.","#/info/post-job"],
+    ["🤝","For Sponsors & CSR","Support grassroots athletes, academies and community sport.","#/info/partners"],
+    ["🌍","For Everyone","Discover sports, communities, stories and opportunities near you.","#/discover"]
+  ];
+  const stories=DB.athletes.slice(0,4);
+  const story=stories[(state.storyIdx||0)%stories.length];
+  const principles=["Every Athlete Matters","Sports Beyond Medals","Employment Through Sports","Grassroots First","Digital Identity & Transparency","Health Through Participation","Inclusivity Across Ages","Community Before Competition"];
+  const press=["Eenadu","Sakshi","Namaste Telangana","Vaartha","Disha","Nava Telangana"];
+  return `
+  <section class="hero hero-home"><div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Welcome to SocioSports</p>
+      <h1><span class="tri-saffron">India's</span> Emerging Digital Sports Ecosystem</h1>
+      <p class="hero-sub"><em>Connecting Athletes, Academies, Institutions, Brands &amp; Opportunities</em></p>
+      <p class="lead">One platform where sports communities, organisations and businesses connect, collaborate and grow.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" data-action="join-socio">Join SocioSports</button>
+        <a class="btn btn-glass" href="#/explore-sports">Explore Sports →</a>
+      </div>
+      <div class="hero-slide" aria-label="Featured sport"><span class="hero-slide-emoji">${slide.emoji}</span><span>${esc(slide.label)}</span></div>
+      <div class="carousel-dots" role="tablist" aria-label="Hero slides">${slides.map((s,i)=>`<button type="button" class="dot ${(state.heroSlide||0)%slides.length===i?"active":""}" data-action="hero-slide" data-index="${i}" aria-label="Show slide ${i+1}: ${esc(s.label)}"></button>`).join("")}</div>
+    </div>
+    <aside class="champions-card" aria-label="Elite Champions Board">
+      <span class="badge badge-gold">NEW</span>
+      <h2>🏆 Elite Champions Board</h2>
+      <div class="champions-stats">
+        <div><b>9.5k+</b><span>Athletes</span></div>
+        <div><b>38</b><span>Sports</span></div>
+        <div><b>354</b><span>Medals</span></div>
+        <div><b>127</b><span>Records</span></div>
+        <div><b>2000–26</b><span>Years</span></div>
+      </div>
+      <a class="btn btn-gold" href="#/champions">Explore Champions Board →</a>
+      <p class="small champions-note">Champions Board figures as shown on sociosports.com. Academies &amp; Institutions data below is prototype mock data.</p>
+    </aside>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <p class="eyebrow">Ecosystem Capabilities</p>
+    <h2>Built for Every Player in the Sports Ecosystem</h2>
+    <div class="grid grid-4">${audiences.map(a=>`<article class="card card-hover audience-card"><span class="icon-tile">${a[0]}</span><h3>${a[1]}</h3><p class="muted">${a[2]}</p><a class="btn btn-ghost btn-sm" href="${a[3]}">Explore →</a></article>`).join("")}</div>
+  </div></section>
+
+  <section class="section section-white" id="academies-institutions"><div class="wrap">
+    <p class="eyebrow">New on SocioSports · Learn</p>
+    <h2>Academies &amp; Institutions</h2>
+    <p class="lead-dark">Discover verified academies and institutions, join sample sessions and trials, enquire, apply and track admissions — integrated into SocioSports with your athlete USID.</p>
+    <div class="grid grid-3">
+      <div class="banner grad-academy"><p class="eyebrow">Academies</p><h2>Training Programs</h2><p>${trainProgs.length} published training programs from ${acadOrgs.length} verified academies in this prototype.</p><a class="btn btn-outline" href="#/discover/academies">Explore Training Programs →</a></div>
+      <div class="banner grad-institution"><p class="eyebrow">Institutions</p><h2>Certificate Programs</h2><p>${certProgs.length} published certificate &amp; degree programs from ${instOrgs.length} verified institutions in this prototype.</p><a class="btn btn-outline" href="#/discover/institutions">Explore Certificate Programs →</a></div>
+      <div class="banner grad-green"><p class="eyebrow">Try Before You Join</p><h2>Sample Sessions &amp; Trials</h2><p>${sess.length} upcoming sample sessions, orientations, workshops and admission trials.</p><a class="btn btn-outline" href="#/discover/sessions">View Sample Sessions →</a></div>
+    </div>
+    <div class="toolbar"><h3 style="margin:0">Featured programs</h3><a class="btn btn-ghost btn-sm" href="#/discover">View all in Learn →</a></div>
+    <div class="grid grid-3">${progs.slice(0,3).map(programCard).join("")}</div>
+    <div class="toolbar"><h3 style="margin:0">Upcoming sample sessions &amp; trials</h3><a class="btn btn-ghost btn-sm" href="#/discover/sessions">All sessions →</a></div>
+    <div class="grid grid-3">${sess.slice(0,3).map(sessionCard).join("")}</div>
+    <div class="toolbar"><h3 style="margin:0">Verified academies &amp; institutions</h3><a class="btn btn-ghost btn-sm" href="#/discover/orgs">All organisations →</a></div>
+    <div class="grid grid-3">${orgs.slice(0,3).map(orgCard).join("")}</div>
+    <div class="grid grid-2" style="margin-top:26px">
+      <div class="card"><span class="icon-tile">🏟️</span><h3>Grow Your Academy</h3><p class="muted">Publish training programs and trials, manage registrations, attendance, enquiries and admissions from the Business Center dashboard.</p><a class="btn btn-primary btn-sm" href="#/register/academy/1">Register Your Academy</a> <a class="btn btn-outline btn-sm" href="#/academies">Explore Academy Features</a></div>
+      <div class="card"><span class="icon-tile">🏛️</span><h3>Empower Your Institution</h3><p class="muted">Publish certificate and degree programs, run orientations, and manage applications, admissions and analytics across campuses.</p><a class="btn btn-primary btn-sm" href="#/register/institution/1">Register Your Institution</a> <a class="btn btn-outline btn-sm" href="#/institutions">Explore Institution Features</a></div>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <p class="eyebrow">Verified Athlete Registry</p>
+    <h2>Unique Sports ID (USID)</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Build Your Athlete Identity <span class="badge badge-green">Free Forever</span></h3>
+        <p class="muted">Your verified digital sports identity for academies, institutions, sponsors, recruiters and colleges. Prototype OTP flow — no real SMS is sent.</p>
+        <form id="usidForm" novalidate>
+          ${formGrid(field("name","Full Name","text","",{required:true,placeholder:"Your full name"})+field("email","Email","email","",{required:true,placeholder:"you@example.com"})+field("mobile","Mobile Number","tel","",{required:true,placeholder:"+91 98765 43210"})+field("profession","Profession","select","Athlete",{required:true,options:["Athlete","Coach / Trainer","Student","Working Professional","Other"]}))}
+          <div class="field"><label>Profile Image (optional)</label><input type="file" name="photo" accept="image/*"></div>
+          <button type="submit" class="btn btn-primary">Get OTP &amp; Create Sports Identity</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Find a Sports Profile</h3>
+        <p class="muted">Search verified athlete and trainer profiles by name or USID. Try <strong>SAA100231</strong> or an athlete name from the prototype.</p>
+        <form id="findProfileForm" novalidate>
+          <div class="field"><label>Name or USID *</label><input type="search" name="q" placeholder="Search by Name or USID" required><span class="error">Enter a name or USID.</span></div>
+          <button type="submit" class="btn btn-navy">Find Profile</button>
+          <a class="btn btn-outline" href="#/champions">View ChampionsBoard</a>
+        </form>
+        <blockquote class="quote">“Your career is defined by what you can prove — verified identity, achievements, trials and admissions in one place.”</blockquote>
+        <ul class="check-list"><li>Verified athlete identity (USID)</li><li>Use the same profile for trials, enquiries and applications</li><li>Academies and institutions see your sporting achievements</li></ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="section section-white"><div class="wrap">
+    <p class="eyebrow">Our Mission</p><h2>Why SocioSports?</h2>
+    <div class="grid grid-2">
+      <div class="card"><span class="icon-tile">🏅</span><h3>Problems Athletes Face</h3><ul class="check-list"><li>Lack of visibility and recognition</li><li>Finding genuine trainers, academies and institutions</li><li>Missing trials, admissions and opportunities</li><li>No verified identity for sponsors and jobs</li><li>Weak networking and career guidance</li></ul><a class="btn btn-primary btn-sm" href="#/discover">Find Academies &amp; Trials</a></div>
+      <div class="card"><span class="icon-tile">🧑‍🏫</span><h3>Problems Trainers &amp; Coaches Face</h3><ul class="check-list"><li>No digital presence or verified profile</li><li>Limited reach to athletes and institutions</li><li>Branding and income challenges</li><li>Organising camps, sessions and events</li><li>Recognition for athlete outcomes</li></ul><a class="btn btn-outline btn-sm" href="#/info/coaches">For Coaches &amp; Trainers</a></div>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <p class="eyebrow">Success Stories · Prototype Examples</p>
+    <h2>Athletes Who Secured Opportunities Through SocioSports</h2>
+    <div class="card story-card">
+      <span class="avatar story-avatar">${esc(story.name[0])}</span>
+      <div><h3>${esc(story.name)} <span class="badge badge-blue">${esc(story.usid)}</span></h3>
+      <p class="muted">${SPORT_EMOJI[story.sport]||"🏅"} ${esc(story.sport)} · ${esc(story.city)} · ${esc(story.achievements)}</p>
+      <p>“Prototype story: discovered a verified academy trial on SocioSports, attended the sample session, applied with my USID profile and tracked admission status in the app.”</p>
+      <div class="chip-row"><button type="button" class="btn btn-outline btn-sm" data-action="story-nav" data-dir="-1">← Previous</button><span class="badge">${((state.storyIdx||0)%stories.length)+1} / ${stories.length}</span><button type="button" class="btn btn-outline btn-sm" data-action="story-nav" data-dir="1">Next →</button><a class="btn btn-ghost btn-sm" href="#/champions">ChampionsBoard</a></div></div>
+    </div>
+    <div class="impact-strip"><strong>SocioSports Impact</strong><span>${orgs.length} verified organisations in prototype</span><span>${progs.length} published programs</span><span>${sess.length} upcoming trials</span><span>${DB.athletes.length} prototype athlete profiles</span></div>
+  </div></section>
+
+  <section class="section section-navy"><div class="wrap app-grid">
+    <div>
+      <p class="eyebrow">Available Now</p>
+      <h2 class="light-h">Ready to Build Your Sports Career?<br>Your Sports In Your Pocket.</h2>
+      <p class="lead">Discover academies and institutions, register for trials, enquire, apply and receive smart alerts in the SocioSports mobile app.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" data-action="app-store" data-store="Google Play">▶ Get it on Google Play</button>
+        <button type="button" class="btn btn-glass" data-action="app-store" data-store="App Store">🍎 Download on the App Store</button>
+      </div>
+    </div>
+    <div class="grid grid-2 app-features">
+      ${[["👤","Create Profile","Verified USID sports identity"],["🔎","Discover & Connect","Academies, institutions, coaches"],["🎟️","Book & Participate","Trials, sessions and events"],["📈","Grow & Earn","Jobs, admissions and opportunities"]].map(f=>`<div class="card app-feature"><span class="icon-tile">${f[0]}</span><h3>${f[1]}</h3><p class="muted">${f[2]}</p></div>`).join("")}
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <p class="eyebrow">Simple Process</p><h2>How It Works</h2>
+    <div class="grid grid-4">
+      ${[["01","Professional History","Build your verified USID profile with achievements and training history."],["02","Connect Each Other","Connect with athletes, coaches, academies and institutions."],["03","Book & Participate","Register for sample sessions, trials, events and programs."],["04","Jobs & Income Opportunities","Apply for sports jobs, admissions and career opportunities."]].map(s=>`<div class="card"><span class="badge badge-orange">${s[0]}</span><h3 style="margin-top:10px">${s[1]}</h3><p class="muted">${s[2]}</p></div>`).join("")}
+    </div>
+    <div class="card" style="margin-top:22px"><h3>🎓 Academies &amp; Institutions Journey</h3>
+      <div class="journey">${["Discover in Learn","View Profile & Programs","Join Sample Session / Trial","Enquire or Apply with USID","Track Admission"].map((s,i)=>`<span class="journey-step"><b>${i+1}</b>${s}</span>${i<4?'<span class="journey-arrow">→</span>':""}`).join("")}</div>
+      <a class="btn btn-primary btn-sm" href="#/discover">Start in Learn</a> <a class="btn btn-outline btn-sm" href="#/my-applications">My Applications</a> <a class="btn btn-outline btn-sm" href="#/my-registrations">My Registrations</a>
+    </div>
+  </div></section>
+
+  <section class="section section-white"><div class="wrap">
+    <p class="eyebrow">Three Pillars</p><h2>The Sports Ecosystem</h2>
+    <div class="grid grid-3">
+      <div class="card card-hover"><span class="icon-tile">🌐</span><h3>Sports Networking</h3><p class="muted">Communities for athletes, schools, colleges, coaches and local teams.</p><a class="btn btn-ghost btn-sm" href="#/info/community">Explore Community →</a></div>
+      <div class="card card-hover"><span class="icon-tile">🧑‍🏫</span><h3>Trainer Ecosystem</h3><p class="muted">Certified coaches and trainers linked to academies and institutions.</p><a class="btn btn-ghost btn-sm" href="#/info/coaches">Find Coaches →</a></div>
+      <div class="card card-hover"><span class="icon-tile">🏅</span><h3>Athlete Ecosystem</h3><p class="muted">Verified USID profiles, ChampionsBoard, trials and admissions.</p><a class="btn btn-ghost btn-sm" href="#/info/athletes">For Athletes →</a></div>
+    </div>
+    <div class="grid grid-4" style="margin-top:20px">
+      ${[["⚡","Connect Instantly"],["🎯","Achieve Goals"],["📈","Grow Faster"],["🔎","Get Discovered"]].map(m=>`<div class="card center"><span class="icon-tile">${m[0]}</span><h3>${m[1]}</h3></div>`).join("")}
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <p class="eyebrow">Built on Core Principles</p><h2>Our Principles</h2>
+    <div class="grid grid-4">${principles.map((p,i)=>`<div class="card principle-card"><span class="badge badge-gold">${i+1}</span><h3 style="margin-top:10px">${p}</h3></div>`).join("")}</div>
+  </div></section>
+
+  <section class="section section-white"><div class="wrap">
+    <p class="eyebrow">Press &amp; Media</p><h2>As Seen In</h2>
+    <div class="grid grid-3 press-grid">${press.map(p=>`<div class="card press-card">${esc(p)}</div>`).join("")}</div>
+    <div class="banner grad-navy" style="margin-top:28px"><p class="eyebrow">Academies &amp; Institutions</p><h2>List Your Organisation on SocioSports</h2><p>Register, get verified by Super Admin, publish programs and sample sessions, and receive athlete enquiries and applications. Subscription plans structured per SOW — Pricing TBD.</p><a class="btn btn-primary" href="#/register/academy/1">Register Your Academy</a> <a class="btn btn-outline" href="#/register/institution/1">Register Your Institution</a> <a class="btn btn-glass" href="#/plans">View Plans</a></div>
+  </div></section>`;
+}
+

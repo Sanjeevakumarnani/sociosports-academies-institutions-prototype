@@ -929,3 +929,14 @@ textarea{min-height:72px}
  .modal-head{padding:14px 16px}
  .footer-grid{padding:34px 20px 20px;gap:18px}
 }
+
+/* Final spacing fixes from live check */
+.discover-hero{padding:26px 0 22px}
+.discover-hero h1{font-size:clamp(1.7rem,3.4vw,2.4rem);margin:.1em 0 .25em}
+.hero-home{min-height:440px}
+.dash-main table{font-size:.83rem}
+.dash-main th,.dash-main td{padding:8px 7px;overflow-wrap:normal;word-break:normal;hyphens:none}
+.dash-main td .badge{white-space:nowrap}
+.dash-main .row-actions{display:flex;flex-wrap:wrap;gap:5px;max-width:240px}
+.dash-main td select{max-width:170px}
+.kpi{min-height:0}

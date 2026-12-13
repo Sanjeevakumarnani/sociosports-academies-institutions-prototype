@@ -65,4 +65,5 @@ document.getElementById("navToggle").addEventListener("click",()=>{
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.querySelector(".site-header")?.classList.add("nav-closed");document.activeElement?.blur();}});
 window.addEventListener("scroll",()=>{document.querySelector(".site-header")?.classList.add("nav-closed");},{passive:true});
 document.querySelectorAll(".nav-drop").forEach(d=>{d.addEventListener("mouseenter",()=>{document.querySelector(".site-header")?.classList.remove("nav-closed");});d.addEventListener("click",e=>{if(e.target.closest(".nav-drop-menu a"))document.querySelector(".site-header")?.classList.add("nav-closed");});});
+document.addEventListener("error",e=>{if(e.target&&e.target.tagName==="IMG"){e.target.classList.add("img-fallback");e.target.removeAttribute("src");}},true);
 route(true);

@@ -15,8 +15,8 @@ function viewWizard(type,step){
       ["Location",[d.address,d.city,d.state,d.pin].filter(Boolean).join(", ")||"—"],["Sports",d.sports||"—"],["Facilities",d.facilities||"—"],
       ["Registration",d.regDetails||"—"],["Categories",(d.categories||[]).join(", ")||"—"],["First program",d.firstProgram||"—"],
       ["Sample session",(d.sessionType||"—")+" · "+(d.sessionFee||"Free")]];
-    body=`<div class="banner photo-banner" style="background-image:linear-gradient(110deg,rgba(6,22,48,.94),rgba(154,52,18,.72)),url(${isAcad?PHOTOS.Badminton:PHOTOS.campus})"><p class="eyebrow">Public Preview</p>
-      <h2>${esc(d.name||"Your "+unit)}</h2><p>📍 ${esc(d.city||"City")}, ${esc(d.state||"State")} · ${esc(d.sports||"Sports")}</p></div>
+    body=`<div class="banner photo-banner" style="background-image:linear-gradient(110deg,rgba(6,22,48,.94),rgba(154,52,18,.48)),url(${isAcad?PHOTOS.Badminton:PHOTOS.campus})"><p class="eyebrow">Public Preview</p>
+      <h2>${esc(d.name||"Your "+unit)}</h2><p>${icon("pin")} ${esc(d.city||"City")}, ${esc(d.state||"State")} · ${esc(d.sports||"Sports")}</p></div>
       <dl class="kv" style="margin-top:20px">${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
       <form id="wizardForm" novalidate>
         <div class="field"><label class="check-line"><input type="checkbox" name="decl1" data-required="1"> I confirm the information provided is correct. *</label><span class="error">Please tick this declaration.</span></div>
@@ -41,8 +41,8 @@ function viewWizard(type,step){
 }
 function viewSubmitted(type){
   const isAcad=type==="academy";const d=state.wizard[type].data;
-  return `<section class="section"><div class="wrap"><div class="card wizard-card center">
-    <div class="success-icon">✓</div>
+  return `<section class="section auth-section"><div class="wrap"><div class="card wizard-card center submitted-card">
+    <div class="submitted-photo" style="background-image:linear-gradient(180deg,rgba(6,22,48,.15),rgba(6,22,48,.88)),url(${isAcad?PHOTOS.Badminton:PHOTOS.campus})"><span class="success-icon">${icon("check")}</span></div>
     <p class="eyebrow">Submitted for Verification</p>
     <h1 style="font-size:2rem">${esc(d.name||(isAcad?"Your Academy":"Your Institution"))}</h1>
     <p class="muted">Your ${isAcad?"academy":"institution"} profile has been submitted for verification in this prototype.
@@ -60,7 +60,7 @@ function viewAdmin(){
   const queue=DB.orgs.filter(o=>["Submitted for Verification","Under Review"].includes(o.status));
   const all=DB.orgs;
   return `<section class="section" style="padding-top:34px"><div class="wrap">
-    <div class="banner photo-banner detail-banner" style="background-image:linear-gradient(100deg,rgba(6,22,48,.96),rgba(10,31,68,.82) 55%,rgba(154,52,18,.58)),url(${PHOTOS.students})"><p class="eyebrow">Super Admin · SocioSports</p><h1>Verification Queue</h1><p>Approve academies and institutions to publish them in athlete discovery.</p></div>
+    <div class="banner photo-banner detail-banner" style="background-image:linear-gradient(100deg,rgba(6,22,48,.96),rgba(10,31,68,.82) 55%,rgba(154,52,18,.36)),url(${PHOTOS.students})"><p class="eyebrow">Super Admin · SocioSports</p><h1>Verification Queue</h1><p>Approve academies and institutions to publish them in athlete discovery.</p></div>
     <div class="kpi-grid">
       <div class="kpi"><b>${all.length}</b><span>Total organisations</span></div>
       <div class="kpi"><b>${queue.length}</b><span>Awaiting verification</span></div>
@@ -69,7 +69,7 @@ function viewAdmin(){
     </div>
     <h3>Awaiting Review (${queue.length})</h3>
     ${queue.length?`<div class="table-wrap"><table><thead><tr><th>Organisation</th><th>Type</th><th>Location</th><th>Sports</th><th>Status</th><th>Actions</th></tr></thead><tbody>
-      ${queue.map(o=>`<tr><td><strong>${esc(o.name)}</strong><br><span class="muted small">${esc(o.email)} · ${esc(o.mobile)}</span></td>
+      ${queue.map(o=>`<tr><td><span class="cell-flex">${thumb(orgPhoto(o),o.name)}<span><strong>${esc(o.name)}</strong><br><span class="muted small">${esc(o.email)} · ${esc(o.mobile)}</span></span></span></td>
         <td>${o.type==="academy"?"Academy":"Institution"}</td><td>${esc(o.area)}, ${esc(o.city)}</td><td>${esc(o.sports.join(", "))}</td><td>${statusBadge(o.status)}</td>
         <td><div class="row-actions">
           <button class="btn btn-ghost btn-xs" data-action="admin-review" data-id="${o.id}">Review Documents</button>
@@ -79,7 +79,7 @@ function viewAdmin(){
       :emptyState("✅","Queue clear","No organisations are awaiting verification.")}
     <h3 style="margin-top:32px">All Organisations (${all.length})</h3>
     <div class="table-wrap"><table><thead><tr><th>Organisation</th><th>Type</th><th>Plan</th><th>Status</th><th>Published</th><th>Actions</th></tr></thead><tbody>
-      ${all.map(o=>`<tr><td><strong>${esc(o.name)}</strong><br><span class="muted small">${esc(o.city)}, ${esc(o.state)}</span></td>
+      ${all.map(o=>`<tr><td><span class="cell-flex">${thumb(orgPhoto(o),o.name)}<span><strong>${esc(o.name)}</strong><br><span class="muted small">${esc(o.city)}, ${esc(o.state)}</span></span></span></td>
         <td>${o.type==="academy"?"Academy":"Institution"}</td><td><span class="badge badge-gold">${esc(o.plan)}</span></td>
         <td>${statusBadge(o.status)}</td><td>${o.published?'<span class="badge badge-green">Published</span>':'<span class="badge badge-grey">Not published</span>'}</td>
         <td><div class="row-actions">
@@ -108,13 +108,14 @@ function dashSections(type){
   ["staff","🔐 Staff & Permissions"],["notifications","🔔 Notifications"],["verification","🛡️ Verification & Publishing"],
   ["events","📅 Upcoming Events & Trials"],["subscription","💳 Subscription & Plan"],["settings","⚙️ Settings"]];
 }
+const DASH_ICONS={overview:"trophy",profile:"home",branches:"pin",coaches:"users",facilities:"home",programs:"check",batches:"cal",sessions:"clock",registrations:"users",attendance:"check",followup:"bell",enquiries:"bell",applications:"cal",analytics:"trophy",reviews:"star",staff:"users",notifications:"bell",verification:"check",events:"cal",subscription:"star",settings:"home"};
 function dashShell(type,section,title,content){
   const org=orgById(DASH_ORG[type]);const t=dashTerms(type);
   return `<section><div class="wrap"><div class="dash-layout">
     <aside class="sidebar"><div class="sidebar-org"><img src="${orgPhoto(org)}" alt="${esc(org.name)}"><div><strong>${esc(org.name)}</strong><span>${t.orgLabel} Dashboard</span></div></div><h3><span class="badge badge-gold">${esc(org.plan)} Plan</span> ${statusBadge(org.status)}</h3>
-      ${dashSections(type).map(s=>`<a class="${section===s[0]?"active":""}" href="#/dashboard/${type}/${s[0]}">${s[1]}</a>`).join("")}
-      <a href="#/org/${org.id}">🌐 Public Profile Preview</a>
-      <a href="#/discover">🎓 Athlete Learn View</a>
+      ${dashSections(type).map(s=>`<a class="${section===s[0]?"active":""}" href="#/dashboard/${type}/${s[0]}">${icon(DASH_ICONS[s[0]]||"star","ic-side")}<span>${s[1].replace(/^\S+\s/,"")}</span></a>`).join("")}
+      <a href="#/org/${org.id}">${icon("search","ic-side")}<span>Public Profile Preview</span></a>
+      <a href="#/discover">${icon("trophy","ic-side")}<span>Athlete Learn View</span></a>
     </aside>
     <div class="dash-main">
       <div class="dash-head"><div><p class="eyebrow">${t.orgLabel} Management Dashboard · Prototype</p>
@@ -193,9 +194,9 @@ function dashProfile(type,org,t){
       <button class="btn btn-primary" type="submit">Save Profile</button>
       <a class="btn btn-outline" href="#/org/${org.id}">Public Profile Preview</a>
     </form></div>
-    <div><div class="banner photo-banner" style="background-image:linear-gradient(110deg,rgba(6,22,48,.94),rgba(154,52,18,.70)),url(${orgPhoto(org)})"><p class="eyebrow">Public Preview</p><h2>${esc(org.name)}</h2>
-      <p>📍 ${esc(org.area)}, ${esc(org.city)} · ⭐ ${stars(org.rating)} · ${statusBadge(org.status)}</p>
-      <div class="chip-row">${org.sports.map(s=>`<span class="badge">${SPORT_EMOJI[s]} ${esc(s)}</span>`).join("")}</div></div>
+    <div><div class="banner photo-banner" style="background-image:linear-gradient(110deg,rgba(6,22,48,.94),rgba(154,52,18,.48)),url(${orgPhoto(org)})"><p class="eyebrow">Public Preview</p><h2>${esc(org.name)}</h2>
+      <p>${icon("pin")} ${esc(org.area)}, ${esc(org.city)} · <span class="stars">${icon("star")} ${stars(org.rating)}</span> · ${statusBadge(org.status)}</p>
+      <div class="chip-row">${org.sports.map(s=>`<span class="badge">${esc(s)}</span>`).join("")}</div></div>
       <div class="card" style="margin-top:18px"><h3>Profile completeness</h3>
       ${[["Basic details",100],["Sports & facilities",100],["Programs published",orgPrograms(org.id).length?100:0],["Sample sessions",orgSessions(org.id).length?100:0],["Gallery",DB.gallery.some(g=>g.org===org.id)?100:0]]
         .map(r=>`<div class="bar-row"><span>${r[0]}</span><div class="bar-track"><div class="bar-fill" style="width:${r[1]}%"></div></div><strong>${r[1]}%</strong></div>`).join("")}
@@ -211,7 +212,7 @@ function dashBranches(type,org,t){
   <div class="toolbar"><span class="left">${tableSearch("branchTable","Search "+t.units.toLowerCase()+"…")}</span>
     <span class="right"><button class="btn btn-primary btn-sm" data-action="add-branch" data-type="${type}">+ Add New ${t.unit}</button></span></div>
   ${rows.length?`<div class="table-wrap"><table id="branchTable"><thead><tr><th>${t.unit}</th><th>Address</th><th>Contact</th><th>Sports / Programs</th><th>Facilities</th><th>Staff</th><th>Schedule</th><th>Status</th><th>Actions</th></tr></thead><tbody>
-    ${rows.map(b=>`<tr><td><strong>${esc(b.name)}</strong></td><td>${esc(b.address)}</td><td>${esc(b.contact)}</td><td>${esc(b.sports)}</td><td>${esc(b.facilities)}</td><td>${b.staff}</td><td>${esc(b.schedule)}</td><td>${statusBadge(b.status)}</td>
+    ${rows.map(b=>`<tr><td><span class="cell-flex">${thumb(PHOTOS.stadium,b.name)}<strong>${esc(b.name)}</strong></span></td><td>${esc(b.address)}</td><td>${esc(b.contact)}</td><td>${esc(b.sports)}</td><td>${esc(b.facilities)}</td><td>${b.staff}</td><td>${esc(b.schedule)}</td><td>${statusBadge(b.status)}</td>
     <td><div class="row-actions"><button class="btn btn-ghost btn-xs" data-action="edit-branch" data-type="${type}" data-id="${b.id}">Edit</button>
     <button class="btn btn-danger btn-xs" data-action="delete-branch" data-type="${type}" data-id="${b.id}">Delete</button></div></td></tr>`).join("")}
     </tbody></table></div>`:emptyState("📍","No "+t.units.toLowerCase()+" yet","Add your first "+t.unit.toLowerCase()+" to get started.",`<button class="btn btn-primary btn-sm" data-action="add-branch" data-type="${type}">+ Add ${t.unit}</button>`)}`;
@@ -224,7 +225,7 @@ function dashCoaches(type,org,t){
     <button class="btn btn-primary btn-sm" data-action="add-coach" data-type="${type}">+ Add ${t.person}</button></span></div>
   ${rows.length?`<div class="table-wrap"><table id="coachTable"><thead><tr><th>Name</th><th>Sport</th><th>Role</th><th>Experience</th><th>${t.unit}</th><th>Contact</th><th>Actions</th></tr></thead><tbody>
     ${rows.map(c=>`<tr><td><span class="avatar" style="width:34px;height:34px;font-size:.8rem">${esc(c.name[0])}</span> <strong>${esc(c.name)}</strong></td>
-    <td>${SPORT_EMOJI[c.sport]||""} ${esc(c.sport)}</td><td>${esc(c.role)}</td><td>${esc(c.exp)}</td><td>${esc(c.branch)}</td><td>${esc(c.contact)}</td>
+    <td>${esc(c.sport)}</td><td>${esc(c.role)}</td><td>${esc(c.exp)}</td><td>${esc(c.branch)}</td><td>${esc(c.contact)}</td>
     <td><div class="row-actions"><button class="btn btn-ghost btn-xs" data-action="edit-coach" data-type="${type}" data-id="${c.id}">Edit</button>
     <button class="btn btn-danger btn-xs" data-action="delete-coach" data-type="${type}" data-id="${c.id}">Delete</button></div></td></tr>`).join("")}
     </tbody></table></div>`:emptyState("👥","No "+t.people.toLowerCase()+" yet","Add profiles so athletes can see who will coach them.",`<button class="btn btn-primary btn-sm" data-action="add-coach" data-type="${type}">+ Add ${t.person}</button>`)}`;
@@ -237,7 +238,7 @@ function dashFacilities(type,org,t){
     </div><p class="muted small">Click a sport to add/remove it from the public profile.</p></div>
   <div class="toolbar"><h3 style="margin:0">Facilities (${org.facilities.length})</h3>
     <button class="btn btn-primary btn-sm" data-action="add-facility" data-type="${type}">+ Add Facility</button></div>
-  <div class="grid grid-3">${org.facilities.map((f,i)=>`<div class="card photo-card"><div class="photo-head"><img src="${[PHOTOS.stadium,PHOTOS.gym,PHOTOS.training,PHOTOS.campus][i%4]}" alt="${esc(f)}" loading="lazy"></div><div class="photo-body"><h3>${esc(f)}</h3>
+  <div class="grid grid-3">${org.facilities.map((f,i)=>`<div class="card photo-card"><div class="photo-head"><img src="${[PHOTOS.stadium,PHOTOS.gym,PHOTOS.training,PHOTOS.campus,PHOTOS.track,PHOTOS.team][i%6]}" alt="${esc(f)}" loading="lazy"></div><div class="photo-body"><h3>${esc(f)}</h3>
     <p class="muted">${esc(org.name)}</p><button class="btn btn-danger btn-xs" data-action="delete-facility" data-type="${type}" data-index="${i}">Remove</button></div></div>`).join("")}</div>
   <div class="toolbar"><h3 style="margin:0">Gallery (${gallery.filter(g=>g.kind==="Photo").length} Photos · ${gallery.filter(g=>g.kind==="Video").length} Videos)</h3>
     <button class="btn btn-primary btn-sm" data-action="add-media" data-type="${type}">+ Add Photo / Video</button></div>
@@ -253,8 +254,8 @@ function dashPrograms(type,org,t){
     <span class="right"><button class="btn btn-primary btn-sm" data-action="add-program" data-type="${type}">+ Create ${type==="academy"?"Training Program":"Certificate/Degree Program"}</button></span></div>
   <p class="muted"><strong id="programCount">${rows.length}</strong> program(s) for ${esc(org.name)}</p>
   ${rows.length?`<div class="table-wrap"><table id="programTable"><thead><tr><th>Program</th><th>Category</th><th>Sport</th><th>Fee</th><th>Seats</th><th>Deadline</th><th>Status</th><th>Actions</th></tr></thead><tbody>
-    ${rows.map(p=>`<tr data-category="${esc(p.category)}" data-status="${esc(p.status)}"><td><strong>${esc(p.title)}</strong><br><span class="muted small">${esc(p.branch)} · ${esc(p.age)}</span></td>
-    <td>${esc(p.category)}</td><td>${SPORT_EMOJI[p.sport]} ${esc(p.sport)}</td><td>${inr(p.fee)}<br><span class="muted small">${esc(p.feeNote)}</span></td>
+    ${rows.map(p=>`<tr data-category="${esc(p.category)}" data-status="${esc(p.status)}"><td><span class="cell-flex">${thumb(photoFor(p.sport,p.id),p.title)}<span><strong>${esc(p.title)}</strong><br><span class="muted small">${esc(p.branch)} · ${esc(p.age)}</span></span></span></td>
+    <td>${esc(p.category)}</td><td>${esc(p.sport)}</td><td>${inr(p.fee)}<br><span class="muted small">${esc(p.feeNote)}</span></td>
     <td>${p.filled}/${p.seats} filled</td><td>${esc(p.deadline)}</td><td>${statusBadge(p.status)}</td>
     <td><div class="row-actions"><a class="btn btn-ghost btn-xs" href="#/program/${p.id}">View</a>
       <button class="btn btn-outline btn-xs" data-action="edit-program" data-type="${type}" data-id="${p.id}">Edit</button>
@@ -269,7 +270,7 @@ function dashBatches(type,org,t){
     <span class="right">${tableSearch("batchTable","Search batches…")}
     <button class="btn btn-primary btn-sm" data-action="add-batch" data-type="${type}">+ Create Batch</button></span></div>
   ${rows.length?`<div class="table-wrap"><table id="batchTable"><thead><tr><th>Batch</th><th>Program</th><th>Dates</th><th>Days & Timing</th><th>${t.person}</th><th>Capacity</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead><tbody>
-    ${rows.map(b=>`<tr><td><strong>${esc(b.name)}</strong></td><td>${esc(b.program)}</td><td>${esc(b.start)} – ${esc(b.end)}</td>
+    ${rows.map(b=>`<tr><td><span class="cell-flex">${thumb(PHOTOS.training,b.name)}<strong>${esc(b.name)}</strong></span></td><td>${esc(b.program)}</td><td>${esc(b.start)} – ${esc(b.end)}</td>
     <td>${esc(b.days)}<br>${esc(b.timing)}</td><td>${esc(b.coach)}</td><td>${b.capacity}</td><td>${esc(b.location)}</td><td>${statusBadge(b.status)}</td>
     <td><div class="row-actions"><button class="btn btn-ghost btn-xs" data-action="edit-batch" data-type="${type}" data-id="${b.id}">Edit</button>
     <button class="btn btn-danger btn-xs" data-action="delete-batch" data-type="${type}" data-id="${b.id}">Delete</button></div></td></tr>`).join("")}
@@ -282,7 +283,7 @@ function dashSessions(type,org,t){
     <span class="right">${tableSearch("sessionTable","Search sessions…")}
     <button class="btn btn-primary btn-sm" data-action="add-session" data-type="${type}">+ Create Sample Session</button></span></div>
   ${rows.length?`<div class="table-wrap"><table id="sessionTable"><thead><tr><th>Session</th><th>Type</th><th>Date & Time</th><th>${t.unit}</th><th>Capacity</th><th>Fee</th><th>Status</th><th>Actions</th></tr></thead><tbody>
-    ${rows.map(s=>{const c=sessionRegs(s.id).filter(r=>r.status==="Confirmed").length;return `<tr><td><strong>${esc(s.title)}</strong><br><span class="muted small">${SPORT_EMOJI[s.sport]} ${esc(s.sport)} · ${esc(s.coach)}</span></td>
+    ${rows.map(s=>{const c=sessionRegs(s.id).filter(r=>r.status==="Confirmed").length;return `<tr><td><span class="cell-flex">${thumb(photoFor(s.sport,s.id),s.title)}<span><strong>${esc(s.title)}</strong><br><span class="muted small">${esc(s.sport)} · ${esc(s.coach)}</span></span></span></td>
     <td>${esc(s.type)}</td><td>${esc(s.date)}<br>${esc(s.start)}–${esc(s.end)}</td><td>${esc(s.branch)}</td><td>${c}/${s.capacity} confirmed</td><td>${inr(s.fee)}</td><td>${statusBadge(s.status)}</td>
     <td><div class="row-actions"><a class="btn btn-ghost btn-xs" href="#/session/${s.id}">Public View</a>
       <button class="btn btn-outline btn-xs" data-action="edit-session" data-type="${type}" data-id="${s.id}">Edit</button>
@@ -307,8 +308,8 @@ function dashRegistrations(type,org,t){
   const count=st=>regs.filter(r=>r.status===st).length;
   const available=Math.max(0,sess.capacity-count("Confirmed"));
   return `<div class="toolbar"><span class="left">${sessionSelector(type,org,"registrations")}</span>
-    <span class="right"><button class="btn btn-outline btn-sm" data-action="export-registrations" data-type="${type}">⬇ Export CSV</button>
-    <button class="btn btn-ghost btn-sm" data-action="notify-registrants" data-type="${type}">🔔 Send Notification</button></span></div>
+    <span class="right"><button class="btn btn-outline btn-sm" data-action="export-registrations" data-type="${type}">Export CSV</button>
+    <button class="btn btn-ghost btn-sm" data-action="notify-registrants" data-type="${type}">Send Notification</button></span></div>
   <div class="kpi-grid" style="grid-template-columns:repeat(6,1fr)">
     ${[["Total",regs.length],["Confirmed",count("Confirmed")],["Pending",count("Pending")],["Waitlisted",count("Waitlisted")],["Cancelled",count("Cancelled")],["Available Seats",available]]
       .map(k=>`<div class="kpi"><b>${k[1]}</b><span>${k[0]}</span></div>`).join("")}</div>
@@ -368,7 +369,7 @@ function dashEnquiries(type,org,t){
   const rows=DB.enquiries.filter(e=>e.org===org.id);
   return `<div class="toolbar"><h3 style="margin:0">Enquiry Inbox (${rows.length})</h3>
     <span class="right">${tableSearch("enquiryTable","Search enquiries…")}
-    <button class="btn btn-outline btn-sm" data-action="export-enquiries" data-type="${type}">⬇ Export CSV</button></span></div>
+    <button class="btn btn-outline btn-sm" data-action="export-enquiries" data-type="${type}">Export CSV</button></span></div>
   ${rows.length?`<div class="table-wrap"><table id="enquiryTable"><thead><tr><th>Athlete</th><th>Program / ${t.unit}</th><th>Action & Source</th><th>Date</th><th>Status</th><th>Notes</th><th>Actions</th></tr></thead><tbody>
     ${rows.map(e=>{const a=athleteById(e.athlete);return `<tr><td><strong>${esc(a.name)}</strong><br><span class="badge badge-blue">${esc(a.usid)}</span>
       <br><span class="muted small">${esc(a.sport)} · ${a.age} yrs · ${esc(a.city)}<br>${esc(a.achievements)}</span></td>
@@ -389,7 +390,7 @@ function dashApplications(type,org,t){
   const rows=DB.applications.filter(a=>a.org===org.id);
   return `<div class="toolbar"><h3 style="margin:0">Applications &amp; Admissions (${rows.length})</h3>
     <span class="right">${tableSearch("applicationTable","Search applications…")}
-    <button class="btn btn-outline btn-sm" data-action="export-applications" data-type="${type}">⬇ Export CSV</button></span></div>
+    <button class="btn btn-outline btn-sm" data-action="export-applications" data-type="${type}">Export CSV</button></span></div>
   ${rows.length?`<div class="table-wrap"><table id="applicationTable"><thead><tr><th>Athlete</th><th>Program / ${t.unit}</th><th>Applied</th><th>Documents</th><th>Status</th><th>Schedule</th><th>Actions</th></tr></thead><tbody>
     ${rows.map(a=>{const at=athleteById(a.athlete);return `<tr><td><strong>${esc(at.name)}</strong><br><span class="badge badge-blue">${esc(at.usid)}</span>
       <br><span class="muted small">${esc(a.academic)}</span></td>
@@ -420,7 +421,7 @@ function dashAnalytics(type,org,t){
       .map(f=>`<div class="field" style="margin:0"><label>${f[0]}</label><select data-analytics-filter="${esc(f[0])}">${f[1].map(o=>`<option>${esc(o)}</option>`).join("")}</select></div>`).join("")}
     </div><div class="toolbar" style="margin-bottom:0"><span class="muted small">Prototype metrics computed from mock data.</span>
     <span class="right"><button class="btn btn-outline btn-sm" data-action="analytics-apply" data-type="${type}">Apply Filters</button>
-    <button class="btn btn-primary btn-sm" data-action="export-analytics" data-type="${type}">⬇ Export CSV / Excel</button></span></div></div>
+    <button class="btn btn-primary btn-sm" data-action="export-analytics" data-type="${type}">Export CSV / Excel</button></span></div></div>
   <div class="kpi-grid">
     <div class="kpi"><b>${a.profileViews.toLocaleString("en-IN")}</b><span>Profile views</span></div>
     <div class="kpi"><b>${a.programViews.toLocaleString("en-IN")}</b><span>Program views</span></div>
@@ -437,7 +438,7 @@ function dashAnalytics(type,org,t){
       <strong>Session → Admission:</strong> ${pct(admitted,regs.length)} (${admitted}/${regs.length})</p></div>
     <div class="card"><h3>Multi-${t.unit} Report</h3>
       <div class="table-wrap" style="box-shadow:none"><table style="min-width:420px"><thead><tr><th>${t.unit}</th><th>Staff</th><th>Sports</th><th>Status</th></tr></thead><tbody>
-      ${branches.map(b=>`<tr><td><strong>${esc(b.name)}</strong></td><td>${b.staff}</td><td>${esc(b.sports)}</td><td>${statusBadge(b.status)}</td></tr>`).join("")}
+      ${branches.map(b=>`<tr><td><span class="cell-flex">${thumb(PHOTOS.stadium,b.name)}<strong>${esc(b.name)}</strong></span></td><td>${b.staff}</td><td>${esc(b.sports)}</td><td>${statusBadge(b.status)}</td></tr>`).join("")}
       <tr><td><strong>Total</strong></td><td><strong>${branches.reduce((x,b)=>x+b.staff,0)}</strong></td><td colspan="2">${branches.length} ${t.units.toLowerCase()}</td></tr>
       </tbody></table></div></div>
   </div>`;
@@ -449,7 +450,7 @@ function dashReviews(type,org,t){
     <a class="btn btn-outline btn-sm" href="#/org/${org.id}/reviews">Public Reviews Page</a></div>
   ${rows.length?`<div class="table-wrap"><table><thead><tr><th>Athlete</th><th>Rating</th><th>Feedback</th><th>Status</th><th>Organisation Response</th><th>Actions</th></tr></thead><tbody>
     ${rows.map(r=>{const a=athleteById(r.athlete);return `<tr><td><strong>${esc(a.name)}</strong><br><span class="badge badge-blue">${esc(a.usid)}</span></td>
-      <td>${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</td><td>${esc(r.text)}</td><td>${statusBadge(r.status)}</td><td>${esc(r.response||"—")}</td>
+      <td class="stars-lg">${"★".repeat(r.rating)}<span class="stars-off">${"☆".repeat(5-r.rating)}</span></td><td>${esc(r.text)}</td><td>${statusBadge(r.status)}</td><td>${esc(r.response||"—")}</td>
       <td><div class="row-actions">
         ${r.status!=="Published"?`<button class="btn btn-primary btn-xs" data-action="review-status" data-type="${type}" data-id="${r.id}" data-status="Published">Approve</button>`:""}
         ${r.status!=="Hidden"?`<button class="btn btn-danger btn-xs" data-action="review-status" data-type="${type}" data-id="${r.id}" data-status="Hidden">Hide</button>`:""}

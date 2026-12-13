@@ -2,7 +2,7 @@ function dashNotifications(type,org,t){
   return `<div class="toolbar"><h3 style="margin:0">Notifications (${DB.notifications.filter(n=>!n.read).length} unread)</h3>
     <span class="right"><button class="btn btn-outline btn-sm" data-action="mark-all-read">Mark All Read</button>
     <a class="btn btn-ghost btn-sm" href="#/notifications">Full Notifications Page</a></span></div>
-  <div class="card">${DB.notifications.map(n=>`<div class="notif-item ${n.read?"":"unread"}"><span class="icon-tile" style="margin:0">${n.icon}</span>
+  <div class="card">${DB.notifications.map(n=>`<div class="notif-item ${n.read?"":"unread"}"><span class="notif-ic">${icon("bell")}</span>
     <div style="flex:1"><strong>${esc(n.title)}</strong> <span class="muted small">· ${esc(n.date)}</span><p style="margin:4px 0">${esc(n.body)}</p></div>
     ${n.read?'<span class="badge">Read</span>':`<button class="btn btn-ghost btn-xs" data-action="mark-read" data-id="${n.id}">Mark Read</button>`}</div>`).join("")}</div>`;
 }
@@ -18,8 +18,8 @@ function dashVerification(type,org,t){
       ${isPublicOrg(org)?`<a class="btn btn-primary btn-sm" href="#/org/${org.id}">View Public Profile</a>`:'<span class="badge badge-orange">Not visible in public discovery</span>'}
     </div></div>
   <div class="card" style="margin-top:20px"><h3>Audit History (prototype)</h3>
-    <p>✅ Profile submitted for verification<br>🛡️ Documents reviewed by Super Admin<br>
-    ${org.status==="Verified"?"✅ Verified and published in discovery":org.status==="Rejected"?"❌ Rejected — reason shared with organisation":org.status==="Suspended"?"⛔ Suspended — removed from public discovery":"⏳ Awaiting Super Admin decision"}</p></div>`;
+    <ul class="audit-list"><li>${icon("check","ic-check")} Profile submitted for verification</li><li>${icon("check","ic-check")} Documents reviewed by Super Admin</li>
+    <li>${icon(org.status==="Verified"?"check":"clock","ic-check")} ${org.status==="Verified"?"Verified and published in discovery":org.status==="Rejected"?"Rejected — reason shared with organisation":org.status==="Suspended"?"Suspended — removed from public discovery":"Awaiting Super Admin decision"}</li></ul></div>`;
 }
 
 function dashEvents(type,org,t){
@@ -28,9 +28,9 @@ function dashEvents(type,org,t){
   return `<div class="toolbar"><h3 style="margin:0">Upcoming Events &amp; Trials (${rows.length+sess.length})</h3>
     <button class="btn btn-primary btn-sm" data-action="add-event" data-type="${type}">+ Create Event / Trial</button></div>
   <div class="table-wrap"><table><thead><tr><th>Event / Trial</th><th>Type</th><th>Date</th><th>Venue</th><th>Status</th><th>Actions</th></tr></thead><tbody>
-    ${rows.map(e=>`<tr><td><strong>${esc(e.title)}</strong></td><td>${esc(e.type)}</td><td>${esc(e.date)}</td><td>${esc(e.venue)}</td><td>${statusBadge(e.status)}</td>
+    ${rows.map(e=>`<tr><td><span class="cell-flex">${thumb(PHOTOS.stadium,e.title)}<strong>${esc(e.title)}</strong></span></td><td>${esc(e.type)}</td><td>${esc(e.date)}</td><td>${esc(e.venue)}</td><td>${statusBadge(e.status)}</td>
       <td><button class="btn btn-danger btn-xs" data-action="cancel-event" data-type="${type}" data-id="${e.id}">Cancel</button></td></tr>`).join("")}
-    ${sess.map(s=>`<tr><td><strong>${esc(s.title)}</strong></td><td>${esc(s.type)}</td><td>${esc(s.date)}</td><td>${esc(s.branch)}</td><td>${statusBadge("Registration Open")}</td>
+    ${sess.map(s=>`<tr><td><span class="cell-flex">${thumb(photoFor(s.sport,s.id),s.title)}<strong>${esc(s.title)}</strong></span></td><td>${esc(s.type)}</td><td>${esc(s.date)}</td><td>${esc(s.branch)}</td><td>${statusBadge("Registration Open")}</td>
       <td><a class="btn btn-ghost btn-xs" href="#/session/${s.id}">Public View</a></td></tr>`).join("")}
   </tbody></table></div>`;
 }
@@ -45,11 +45,11 @@ function dashSubscription(type,org,t){
     ${usage.map(u=>{const pct=Math.min(100,Math.round(u[1]/u[2]*100));return `<p style="margin-bottom:2px"><strong>${u[0]}:</strong> ${u[1]} / ${u[2]} ${u[1]>=u[2]?'<span class="badge badge-red">Limit reached</span>':""}</p><div class="progress"><div style="width:${pct}%"></div></div>`;}).join("")}
     <div class="chip-row"><a class="btn btn-primary btn-sm" href="#/plans">Compare Plans</a>
     <button class="btn btn-outline btn-sm" data-action="choose-plan" data-plan="Enterprise">Upgrade (Prototype)</button></div></div>
-  <div class="card"><h3>Plan Features</h3><ul>
+  <div class="card"><h3>Plan Features</h3><ul class="feature-list">
     ${(org.plan==="Free"?["Basic organisation profile","1 program listing","Basic enquiry management","Basic dashboard"]
       :org.plan==="Pro"?["Multiple programs and batches","Advanced enquiry management","Application management","Sample session management","Advanced analytics","Featured profile / program options"]
       :["Multiple branches / campuses","Multiple staff accounts","Advanced reports","Bulk management","Custom integrations"])
-      .map(f=>`<li>✅ ${esc(f)}</li>`).join("")}</ul>
+      .map(f=>`<li>${icon("check","ic-check")} ${esc(f)}</li>`).join("")}</ul>
     <div class="notice">Limit example: creating beyond the plan limit shows an upgrade prompt in production. Entitlement checks are enforced server-side in the real build.</div></div></div>`;
 }
 
@@ -305,7 +305,7 @@ document.addEventListener("click",e=>{
     `<dl class="kv"><dt>Type</dt><dd>${o.type==="academy"?"Academy":"Institution"}</dd><dt>Location</dt><dd>${esc(o.area)}, ${esc(o.city)}, ${esc(o.state)}</dd>
      <dt>Sports</dt><dd>${esc(o.sports.join(", "))}</dd><dt>Facilities</dt><dd>${esc(o.facilities.join(", "))}</dd>
      <dt>Contact</dt><dd>${esc(o.email)} · ${esc(o.mobile)}</dd><dt>Status</dt><dd>${esc(o.status)}</dd></dl>
-     <p>📄 Registration certificate (prototype) ✅<br>📄 Affiliation document (prototype) ✅<br>📄 Facility photos (prototype) ✅</p>`,
+     <ul class="audit-list"><li>${icon("check","ic-check")} Registration certificate (prototype)</li><li>${icon("check","ic-check")} Affiliation document (prototype)</li><li>${icon("check","ic-check")} Facility photos (prototype)</li></ul>`,
     "Approve / Verify",()=>{o.status="Verified";o.published=true;notify("✅","Organisation verified",o.name+" is Verified and published.");closeModal();toast(o.name+" verified and published in discovery.");refresh();});}
   else if(a==="admin-approve"){const o=orgById(id);o.status="Verified";o.published=true;notify("✅","Organisation verified",o.name+" is Verified and published in discovery.");toast(o.name+" verified and published.");refresh();}
   else if(a==="admin-reject"){const o=orgById(id);openModal("Reject Organisation",field("reason","Rejection Reason","textarea","",{required:true,placeholder:"Reason shared with organisation"}),

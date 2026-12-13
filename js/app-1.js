@@ -29,8 +29,22 @@ const PHOTOS={
  tennis2:U("photo-1595435934249-5df7ed86e1c0"),swimming2:U("photo-1438029071396-1e831a7fa6d8"),
  boxing:U("photo-1549719386-74dfcbf7dbed"),cycle:U("photo-1517649763962-0c623066013b")
 };
-const photoFor=sport=>PHOTOS[sport]||PHOTOS.stadium;
-const orgPhoto=o=>photoFor(o.sports[0]);
+const PHOTO_ALT={Badminton:PHOTOS.badminton2,Cricket:PHOTOS.cricket2,Football:PHOTOS.football2,Athletics:PHOTOS.track,Swimming:PHOTOS.swimming2,Basketball:PHOTOS.basketball2,Tennis:PHOTOS.tennis2,Kabaddi:PHOTOS.boxing};
+const photoFor=(sport,seed="")=>{const base=PHOTOS[sport]||PHOTOS.stadium;if(!seed)return base;
+  let h=0;for(const c of String(seed))h=(h*31+c.charCodeAt(0))>>>0;return h%2?(PHOTO_ALT[sport]||base):base;};
+const orgPhoto=o=>photoFor(o.sports[0],o.id);
+const ICON_PATHS={pin:'M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+star:'M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z',
+users:'M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M2.5 20c.8-3.4 3-5 5.5-5s4.7 1.6 5.5 5 M16 4.6a3.5 3.5 0 0 1 0 6.3 M17.5 15.2c2 .6 3.4 2.1 4 4.8',
+clock:'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z M12 7v5l3.5 2',
+cal:'M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z M4 10h16 M8 3v4 M16 3v4',
+check:'M4 12.5l5 5L20 6.5',
+home:'M4 11l8-7 8 7 M6 9.5V20h12V9.5',
+bell:'M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15z M10 21a2.2 2.2 0 0 0 4 0',
+search:'M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12z M15.5 15.5L21 21',
+trophy:'M7 4h10v5a5 5 0 0 1-10 0z M7 5H4a3 3 0 0 0 3.2 4 M17 5h3a3 3 0 0 1-3.2 4 M12 14v4 M8.5 21h7 M12 18c-1.8 0-3 1.2-3.5 3h7C15 19.2 13.8 18 12 18z'};
+const icon=(n,cls="")=>`<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON_PATHS[n]||ICON_PATHS.star}"/></svg>`;
+const thumb=(src,alt="")=>`<img class="row-thumb" src="${src}" alt="${esc(alt)}" loading="lazy">`;
 const GRADS=["grad-academy","grad-institution","grad-green","grad-purple","grad-teal","grad-navy"];
 
 const DB={
@@ -196,7 +210,7 @@ function notify(icon,title,body){
   DB.notifications.unshift({id:nextId("n"),icon,title,body,date:"13/12/2026",read:false});updateBell();
 }
 function updateBell(){const c=DB.notifications.filter(n=>!n.read).length;const el=$("#bellCount");if(el){el.textContent=c;el.style.display=c?"inline-flex":"none";}}
-function emptyState(icon,title,msg,cta=""){return `<div class="card empty"><span class="big">${icon}</span><h3>${esc(title)}</h3><p>${esc(msg)}</p>${cta}</div>`;}
+function emptyState(_i,title,msg,cta=""){return `<div class="card empty"><span class="empty-ic">${icon("search")}</span><h3>${esc(title)}</h3><p>${esc(msg)}</p>${cta}</div>`;}
 function stars(r){if(!r)return "No rating yet";const f=Math.round(r);return "★".repeat(f)+"☆".repeat(5-f)+` ${r.toFixed(1)}`;}
 
 /* Modal form builder — every form in the prototype goes through this */
@@ -252,7 +266,7 @@ function orgCard(o){
       <div class="listing-badges">${statusBadge("Verified")} <span class="badge badge-gold">${o.type==="academy"?"Academy":"Institution"}</span></div>
       <span class="listing-sport">${SPORT_EMOJI[o.sports[0]]||""} ${esc(o.sports[0])}</span></div>
     <div class="listing-body"><h3>${esc(o.name)}</h3>
-      <div class="meta"><span>📍 ${esc(o.area)}, ${esc(o.city)}</span><span>⭐ ${stars(o.rating)}</span></div>
+      <div class="meta"><span>${icon("pin")} ${esc(o.area)}, ${esc(o.city)}</span><span class="stars">${icon("star")} ${stars(o.rating)}</span></div>
       <div class="chip-row">${o.sports.map(s=>`<span class="chip">${SPORT_EMOJI[s]||""} ${esc(s)}</span>`).join("")}</div>
       <p class="muted small">${progs} published program${progs===1?"":"s"} · ${sess} upcoming sample session${sess===1?"":"s"} · Since ${o.year}</p>
       <div class="listing-foot"><a class="btn btn-primary btn-sm" href="#/org/${o.id}">View Profile</a>
@@ -262,12 +276,12 @@ function orgCard(o){
 function programCard(p){
   const o=orgById(p.org);const left=p.seats-p.filled;
   return `<article class="card listing-card card-hover">
-    <div class="listing-banner"><img class="listing-img" src="${photoFor(p.sport)}" alt="${esc(p.title)}" loading="lazy">
+    <div class="listing-banner"><img class="listing-img" src="${photoFor(p.sport,p.id)}" alt="${esc(p.title)}" loading="lazy">
       <div class="listing-badges">${statusBadge(p.status)} <span class="badge">${esc(p.category)}</span></div>
       <span class="listing-sport">${SPORT_EMOJI[p.sport]||""} ${esc(p.sport)}</span></div>
     <div class="listing-body"><p class="eyebrow">${esc(o.name)}</p><h3>${esc(p.title)}</h3>
-      <div class="meta"><span>📍 ${esc(p.branch)}, ${esc(o.city)}</span><span>👥 ${esc(p.age)}</span><span>⏳ ${esc(p.duration)}</span></div>
-      <p class="muted small">${p.residential?"🏠 Residential":"🚶 Non-residential"} · ${left>0?left+" seats left":"Seats full"} · Apply by ${esc(p.deadline)}</p>
+      <div class="meta"><span>${icon("pin")} ${esc(p.branch)}, ${esc(o.city)}</span><span>${icon("users")} ${esc(p.age)}</span><span>${icon("clock")} ${esc(p.duration)}</span></div>
+      <p class="muted small">${p.residential?"Residential":"Non-residential"} · ${left>0?left+" seats left":"Seats full"} · Apply by ${esc(p.deadline)}</p>
       <div class="listing-foot"><span class="fee">${inr(p.fee)} <small>${esc(p.feeNote)}</small></span>
       <a class="btn btn-primary btn-sm" href="#/program/${p.id}">View Program</a></div>
     </div></article>`;
@@ -276,12 +290,12 @@ function sessionCard(s){
   const o=orgById(s.org);const regs=sessionRegs(s.id).filter(r=>r.status==="Confirmed").length;
   const left=Math.max(0,s.capacity-regs);
   return `<article class="card listing-card card-hover">
-    <div class="listing-banner"><img class="listing-img" src="${photoFor(s.sport)}" alt="${esc(s.title)}" loading="lazy">
+    <div class="listing-banner"><img class="listing-img" src="${photoFor(s.sport,s.id)}" alt="${esc(s.title)}" loading="lazy">
       <div class="listing-badges"><span class="badge badge-gold">${esc(s.type)}</span> ${s.fee===0?'<span class="badge badge-green">Free</span>':'<span class="badge badge-orange">Paid</span>'}</div>
-      <span class="listing-sport">📅 ${esc(s.date)}</span></div>
+      <span class="listing-sport">${icon("cal")} ${esc(s.date)}</span></div>
     <div class="listing-body"><p class="eyebrow">${esc(o.name)}</p><h3>${esc(s.title)}</h3>
-      <div class="meta"><span>📅 ${esc(s.date)}</span><span>🕐 ${esc(s.start)}–${esc(s.end)}</span><span>📍 ${esc(s.branch)}</span></div>
-      <p class="muted small">👥 ${esc(s.age)} · Coach: ${esc(s.coach)} · ${left} of ${s.capacity} seats available</p>
+      <div class="meta"><span>${icon("cal")} ${esc(s.date)}</span><span>${icon("clock")} ${esc(s.start)}–${esc(s.end)}</span><span>${icon("pin")} ${esc(s.branch)}</span></div>
+      <p class="muted small">${icon("users")} ${esc(s.age)} · Coach: ${esc(s.coach)} · ${left} of ${s.capacity} seats available</p>
       <div class="listing-foot"><span class="fee">${inr(s.fee)}</span>
       <a class="btn btn-primary btn-sm" href="#/session/${s.id}">View &amp; Register</a></div>
     </div></article>`;
@@ -302,20 +316,20 @@ function viewHome(){
   const slide=slides[(state.heroSlide||0)%slides.length];
   const audiences=[
     [PHOTOS.running,"For Sports People","Athletes & Coaches — build your verified identity, find academies, trials, jobs and opportunities.","#/info/athletes"],
-    [PHOTOS.Badminton,"For Academies","Streamline operations, attract athletes, and build a strong digital presence.","#/academies"],
+    [PHOTOS.training,"For Academies","Streamline operations, attract athletes, and build a strong digital presence.","#/academies"],
     [PHOTOS.campus,"For Institutions","Track programmes, manage teams, and modernise sports infrastructure.","#/institutions"],
     [PHOTOS.stadium,"For Organisers","Create events and tournaments, manage registrations and fixtures.","#/info/create-event"],
     [PHOTOS.team,"For Brands","Reach athletes, academies and institutions through campaigns.","#/info/create-campaign"],
     [PHOTOS.students,"For Companies","Hire verified sports talent and run employee sports programs.","#/info/post-job"],
     [PHOTOS.kids,"For Sponsors & CSR","Support grassroots athletes, academies and community sport.","#/info/partners"],
-    [PHOTOS.Football,"For Everyone","Discover sports, communities, stories and opportunities near you.","#/discover"]
+    [PHOTOS.football2,"For Everyone","Discover sports, communities, stories and opportunities near you.","#/discover"]
   ];
   const stories=DB.athletes.slice(0,4);
   const story=stories[(state.storyIdx||0)%stories.length];
   const principles=["Every Athlete Matters","Sports Beyond Medals","Employment Through Sports","Grassroots First","Digital Identity & Transparency","Health Through Participation","Inclusivity Across Ages","Community Before Competition"];
   const press=["Eenadu","Sakshi","Namaste Telangana","Vaartha","Disha","Nava Telangana"];
   return `
-  <section class="hero hero-home" style="background-image:linear-gradient(100deg,rgba(6,22,48,.96) 22%,rgba(10,31,68,.86) 52%,rgba(10,31,68,.45) 78%,rgba(154,52,18,.55)),url(${slide.photo})"><div class="wrap hero-grid">
+  <section class="hero hero-home" style="background-image:linear-gradient(100deg,rgba(6,22,48,.96) 22%,rgba(10,31,68,.86) 52%,rgba(10,31,68,.45) 78%,rgba(154,52,18,.36)),url(${slide.photo})"><div class="wrap hero-grid">
     <div>
       <p class="eyebrow">Welcome to SocioSports</p>
       <h1><span class="tri-saffron">India's</span> Emerging Digital Sports Ecosystem</h1>
@@ -323,9 +337,9 @@ function viewHome(){
       <p class="lead">One platform where sports communities, organisations and businesses connect, collaborate and grow.</p>
       <div class="hero-actions">
         <button type="button" class="btn btn-primary" data-action="join-socio">Join SocioSports</button>
-        <a class="btn btn-glass" href="#/explore-sports">Explore Sports →</a>
+        <a class="btn btn-glass" href="#/explore-sports">Explore</a>
       </div>
-      <div class="hero-slide" aria-label="Featured sport"><span class="hero-slide-emoji">${slide.emoji}</span><span>${esc(slide.label)}</span></div>
+      <div class="hero-slide" aria-label="Featured sport"><span class="hero-slide-ic">${icon("trophy")}</span><span>${esc(slide.label)}</span><span class="hero-slide-cta">Featured</span></div>
       <div class="carousel-dots" role="tablist" aria-label="Hero slides">${slides.map((s,i)=>`<button type="button" class="dot ${(state.heroSlide||0)%slides.length===i?"active":""}" data-action="hero-slide" data-index="${i}" aria-label="Show slide ${i+1}: ${esc(s.label)}"></button>`).join("")}</div>
     </div>
     <aside class="champions-card" aria-label="Elite Champions Board">
@@ -354,7 +368,7 @@ function viewHome(){
     <div class="grid grid-3">
       <div class="banner photo-banner" style="background-image:linear-gradient(120deg,rgba(124,45,18,.92),rgba(234,88,12,.72)),url(${PHOTOS.Badminton})"><p class="eyebrow">Academies</p><h2>Training Programs</h2><p>${trainProgs.length} published training programs from ${acadOrgs.length} verified academies in this prototype.</p><a class="btn btn-outline" href="#/discover/academies">Explore Training Programs →</a></div>
       <div class="banner photo-banner" style="background-image:linear-gradient(120deg,rgba(10,31,68,.94),rgba(29,78,216,.72)),url(${PHOTOS.campus})"><p class="eyebrow">Institutions</p><h2>Certificate Programs</h2><p>${certProgs.length} published certificate &amp; degree programs from ${instOrgs.length} verified institutions in this prototype.</p><a class="btn btn-outline" href="#/discover/institutions">Explore Certificate Programs →</a></div>
-      <div class="banner photo-banner" style="background-image:linear-gradient(120deg,rgba(5,46,22,.92),rgba(21,128,61,.70)),url(${PHOTOS.Football})"><p class="eyebrow">Try Before You Join</p><h2>Sample Sessions &amp; Trials</h2><p>${sess.length} upcoming sample sessions, orientations, workshops and admission trials.</p><a class="btn btn-outline" href="#/discover/sessions">View Sample Sessions →</a></div>
+      <div class="banner photo-banner" style="background-image:linear-gradient(120deg,rgba(6,22,48,.94),rgba(154,52,18,.48)),url(${PHOTOS.Football})"><p class="eyebrow">Try Before You Join</p><h2>Sample Sessions &amp; Trials</h2><p>${sess.length} upcoming sample sessions, orientations, workshops and admission trials.</p><a class="btn btn-outline" href="#/discover/sessions">View Sample Sessions →</a></div>
     </div>
     <div class="toolbar"><h3 style="margin:0">Featured programs</h3><a class="btn btn-ghost btn-sm" href="#/discover">View all in Learn →</a></div>
     <div class="grid grid-3">${progs.slice(0,3).map(programCard).join("")}</div>
@@ -397,8 +411,8 @@ function viewHome(){
   <section class="section section-white"><div class="wrap">
     <div class="section-head"><p class="eyebrow">Our Mission</p><h2>Why SocioSports?</h2></div>
     <div class="grid grid-2">
-      <div class="card"><span class="icon-tile">🏅</span><h3>Problems Athletes Face</h3><ul class="check-list"><li>Lack of visibility and recognition</li><li>Finding genuine trainers, academies and institutions</li><li>Missing trials, admissions and opportunities</li><li>No verified identity for sponsors and jobs</li><li>Weak networking and career guidance</li></ul><a class="btn btn-primary btn-sm" href="#/discover">Find Academies &amp; Trials</a></div>
-      <div class="card"><span class="icon-tile">🧑‍🏫</span><h3>Problems Trainers &amp; Coaches Face</h3><ul class="check-list"><li>No digital presence or verified profile</li><li>Limited reach to athletes and institutions</li><li>Branding and income challenges</li><li>Organising camps, sessions and events</li><li>Recognition for athlete outcomes</li></ul><a class="btn btn-outline btn-sm" href="#/info/coaches">For Coaches &amp; Trainers</a></div>
+      <div class="card"><span class="icon-tile">${icon("trophy")}</span><h3>Problems Athletes Face</h3><ul class="check-list"><li>Lack of visibility and recognition</li><li>Finding genuine trainers, academies and institutions</li><li>Missing trials, admissions and opportunities</li><li>No verified identity for sponsors and jobs</li><li>Weak networking and career guidance</li></ul><a class="btn btn-primary btn-sm" href="#/discover">Find Academies &amp; Trials</a></div>
+      <div class="card"><span class="icon-tile">${icon("users")}</span><h3>Problems Trainers &amp; Coaches Face</h3><ul class="check-list"><li>No digital presence or verified profile</li><li>Limited reach to athletes and institutions</li><li>Branding and income challenges</li><li>Organising camps, sessions and events</li><li>Recognition for athlete outcomes</li></ul><a class="btn btn-outline btn-sm" href="#/info/coaches">For Coaches &amp; Trainers</a></div>
     </div>
   </div></section>
 
@@ -408,7 +422,7 @@ function viewHome(){
     <div class="card story-card">
       <div class="story-photo"><img src="${photoFor(story.sport)}" alt="${esc(story.sport)}" loading="lazy"><span class="avatar story-avatar">${esc(story.name[0])}</span></div>
       <div><h3>${esc(story.name)} <span class="badge badge-blue">${esc(story.usid)}</span></h3>
-      <p class="muted">${SPORT_EMOJI[story.sport]||"🏅"} ${esc(story.sport)} · ${esc(story.city)} · ${esc(story.achievements)}</p>
+      <p class="muted">${esc(story.sport)} · ${esc(story.city)} · ${esc(story.achievements)}</p>
       <p>“Prototype story: discovered a verified academy trial on SocioSports, attended the sample session, applied with my USID profile and tracked admission status in the app.”</p>
       <div class="chip-row"><button type="button" class="btn btn-outline btn-sm" data-action="story-nav" data-dir="-1">← Previous</button><span class="badge">${((state.storyIdx||0)%stories.length)+1} / ${stories.length}</span><button type="button" class="btn btn-outline btn-sm" data-action="story-nav" data-dir="1">Next →</button><a class="btn btn-ghost btn-sm" href="#/champions">ChampionsBoard</a></div></div>
     </div>
@@ -421,16 +435,16 @@ function viewHome(){
       <h2 class="light-h">Ready to Build Your Sports Career?<br>Your Sports In Your Pocket.</h2>
       <p class="lead">Discover academies and institutions, register for trials, enquire, apply and receive smart alerts in the SocioSports mobile app.</p>
       <div class="hero-actions">
-        <button type="button" class="btn btn-primary" data-action="app-store" data-store="Google Play">▶ Get it on Google Play</button>
-        <button type="button" class="btn btn-glass" data-action="app-store" data-store="App Store">🍎 Download on the App Store</button>
+        <button type="button" class="store-badge" data-action="app-store" data-store="App Store" aria-label="Download on the App Store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.5.96 1.39 2.1 2.95 3.6 2.89 1.45-.06 2-.93 3.75-.93s2.25.93 3.77.9c1.56-.02 2.55-1.41 3.5-2.8 1.1-1.61 1.55-3.17 1.58-3.25-.04-.02-3.03-1.16-3.08-4.61zM14.16 4.06c.8-.97 1.34-2.31 1.19-3.65-1.15.05-2.55.77-3.38 1.74-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.64z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></button>
+        <button type="button" class="store-badge" data-action="app-store" data-store="Google Play" aria-label="Get it on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d2ff" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.7 2.2z"/><path fill="#ffe500" d="m17.4 8.5-4.1-4.1-9.6-2.2 9.3 9.3z"/><path fill="#ff3a44" d="m17.4 15.5-4.4-3.2-9.3 9.5 9.6-2.2z"/><path fill="#00f076" d="m21 10.6-3.6-2.1-4.4 3.8 4.4 3.2 3.6-2.1c1-.6 1-2.2 0-2.8z"/></svg><span><small>GET IT ON</small><strong>Google Play</strong></span></button>
       </div>
     </div>
     <div class="app-visual"><div class="phone"><div class="phone-notch"></div><img src="${PHOTOS.track}" alt="SocioSports app athlete" loading="lazy">
       <div class="phone-ui"><strong>SocioSports</strong><span class="badge badge-gold">USID Verified</span>
-      <div class="phone-row">🏸 Badminton Trial · Today 7 AM</div><div class="phone-row">🎓 Training Programs near you</div>
+      <div class="phone-row">Badminton Trial · Today 7 AM</div><div class="phone-row">Training Programs near you</div>
       <div class="phone-cta">Explore Learn →</div></div></div>
     <div class="grid grid-2 app-features">
-      ${[["👤","Create Profile","Verified USID sports identity"],["🔎","Discover & Connect","Academies, institutions, coaches"],["🎟️","Book & Participate","Trials, sessions and events"],["📈","Grow & Earn","Jobs, admissions and opportunities"]].map(f=>`<div class="card app-feature"><span class="icon-tile">${f[0]}</span><h3>${f[1]}</h3><p class="muted">${f[2]}</p></div>`).join("")}
+      ${[["users","Create Profile","Verified USID sports identity"],["search","Discover & Connect","Academies, institutions, coaches"],["cal","Book & Participate","Trials, sessions and events"],["trophy","Grow & Earn","Jobs, admissions and opportunities"]].map(f=>`<div class="card app-feature"><span class="icon-tile">${icon(f[0])}</span><h3>${f[1]}</h3><p class="muted">${f[2]}</p></div>`).join("")}
     </div></div>
   </div></section>
 
@@ -439,7 +453,7 @@ function viewHome(){
     <div class="grid grid-4">
       ${[["1","Professional History","Build your verified USID profile with achievements and training history."],["2","Connect Each Other","Connect with athletes, coaches, academies and institutions."],["3","Book & Participate","Register for sample sessions, trials, events and programs."],["4","Jobs & Income Opportunities","Apply for sports jobs, admissions and career opportunities."]].map(s=>`<div class="card step-card"><span class="step-num">${s[0]}</span><h3>${s[1]}</h3><p class="muted">${s[2]}</p></div>`).join("")}
     </div>
-    <div class="card" style="margin-top:22px"><h3>🎓 Academies &amp; Institutions Journey</h3>
+    <div class="card" style="margin-top:22px"><h3>Academies &amp; Institutions Journey</h3>
       <div class="journey">${["Discover in Learn","View Profile & Programs","Join Sample Session / Trial","Enquire or Apply with USID","Track Admission"].map((s,i)=>`<span class="journey-step"><b>${i+1}</b>${s}</span>${i<4?'<span class="journey-arrow">→</span>':""}`).join("")}</div>
       <a class="btn btn-primary btn-sm" href="#/discover">Start in Learn</a> <a class="btn btn-outline btn-sm" href="#/my-applications">My Applications</a> <a class="btn btn-outline btn-sm" href="#/my-registrations">My Registrations</a>
     </div>
@@ -449,11 +463,11 @@ function viewHome(){
     <div class="section-head"><p class="eyebrow">Three Pillars</p><h2>The Sports Ecosystem</h2></div>
     <div class="grid grid-3">
       <div class="card card-hover photo-card"><div class="photo-head tall"><img src="${PHOTOS.team}" alt="Sports Networking" loading="lazy"></div><div class="photo-body"><h3>Sports Networking</h3><p class="muted">Communities for athletes, schools, colleges, coaches and local teams.</p><a class="btn btn-ghost btn-sm" href="#/info/community">Explore Community →</a></div></div>
-      <div class="card card-hover photo-card"><div class="photo-head tall"><img src="${PHOTOS.coach}" alt="Trainer Ecosystem" loading="lazy"></div><div class="photo-body"><h3>Trainer Ecosystem</h3><p class="muted">Certified coaches and trainers linked to academies and institutions.</p><a class="btn btn-ghost btn-sm" href="#/info/coaches">Find Coaches →</a></div></div>
+      <div class="card card-hover photo-card"><div class="photo-head tall"><img src="${PHOTOS.boxing}" alt="Trainer Ecosystem" loading="lazy"></div><div class="photo-body"><h3>Trainer Ecosystem</h3><p class="muted">Certified coaches and trainers linked to academies and institutions.</p><a class="btn btn-ghost btn-sm" href="#/info/coaches">Find Coaches →</a></div></div>
       <div class="card card-hover photo-card"><div class="photo-head tall"><img src="${PHOTOS.medal}" alt="Athlete Ecosystem" loading="lazy"></div><div class="photo-body"><h3>Athlete Ecosystem</h3><p class="muted">Verified USID profiles, ChampionsBoard, trials and admissions.</p><a class="btn btn-ghost btn-sm" href="#/info/athletes">For Athletes →</a></div></div>
     </div>
     <div class="grid grid-4" style="margin-top:20px">
-      ${[["⚡","Connect Instantly"],["🎯","Achieve Goals"],["📈","Grow Faster"],["🔎","Get Discovered"]].map(m=>`<div class="card center"><span class="icon-tile">${m[0]}</span><h3>${m[1]}</h3></div>`).join("")}
+      ${[["bell","Connect Instantly"],["trophy","Achieve Goals"],["cal","Grow Faster"],["search","Get Discovered"]].map(m=>`<div class="card center mini-card"><span class="icon-tile">${icon(m[0])}</span><h3>${m[1]}</h3></div>`).join("")}
     </div>
   </div></section>
 
@@ -465,7 +479,7 @@ function viewHome(){
   <section class="section section-white"><div class="wrap">
     <div class="section-head"><p class="eyebrow">Press &amp; Media</p><h2>As Seen In</h2></div>
     <div class="grid grid-3 press-grid">${press.map(p=>`<div class="card press-card">${esc(p)}</div>`).join("")}</div>
-    <div class="banner photo-banner" style="margin-top:28px;background-image:linear-gradient(110deg,rgba(6,22,48,.95),rgba(10,31,68,.78) 55%,rgba(154,52,18,.75)),url(${PHOTOS.stadium})"><p class="eyebrow">Academies &amp; Institutions</p><h2>List Your Organisation on SocioSports</h2><p>Register, get verified by Super Admin, publish programs and sample sessions, and receive athlete enquiries and applications. Subscription plans structured per SOW — Pricing TBD.</p><a class="btn btn-primary" href="#/register/academy/1">Register Your Academy</a> <a class="btn btn-outline" href="#/register/institution/1">Register Your Institution</a> <a class="btn btn-glass" href="#/plans">View Plans</a></div>
+    <div class="banner photo-banner" style="margin-top:28px;background-image:linear-gradient(110deg,rgba(6,22,48,.95),rgba(10,31,68,.78) 55%,rgba(154,52,18,.48)),url(${PHOTOS.stadium})"><p class="eyebrow">Academies &amp; Institutions</p><h2>List Your Organisation on SocioSports</h2><p>Register, get verified by Super Admin, publish programs and sample sessions, and receive athlete enquiries and applications. Subscription plans structured per SOW — Pricing TBD.</p><a class="btn btn-primary" href="#/register/academy/1">Register Your Academy</a> <a class="btn btn-outline" href="#/register/institution/1">Register Your Institution</a> <a class="btn btn-glass" href="#/plans">View Plans</a></div>
   </div></section>`;
 }
 

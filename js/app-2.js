@@ -1,27 +1,27 @@
 function viewInfo(slug){
   const pages={
-    "jobs":["💼","Apply Jobs","Sports jobs for athletes, coaches and trainers. Prototype listing — apply with your USID profile.",[["Badminton Coach","Apex Badminton Academy · Hyderabad","#/org/apex"],["Football Trainer","Strike Football Academy · Bengaluru","#/org/strike"],["Sports Science Faculty","Geethanjali Sports Institute · Hyderabad","#/org/geethanjali"]]],
-    "events":["🏟️","Participate Events & Tournaments","Tournaments, selection trials and academy talent hunts. Sample sessions and admission trials from academies and institutions are also in Learn.",[["Sample Sessions & Trials","Register with USID","#/discover/sessions"],["ChampionsBoard","Verified athlete rankings","#/champions"],["Learn — Programs & Trials","Academies & Institutions","#/discover"]]],
-    "expert-sessions":["🎤","Attend Expert Sessions","Expert talks, course orientations and workshop sessions by coaches and faculty.",[["Course Orientations","Institutions","#/discover/sessions"],["Workshop Sessions","Academies & Institutions","#/discover/sessions"]]],
-    "post-job":["💼","Post Job","Business Center prototype: post a sports job for athletes, coaches or faculty. Organisations with verified profiles can publish jobs linked to their academy or institution.",[["Register Your Academy","Verified organisation profile","#/register/academy/1"],["Register Your Institution","Verified organisation profile","#/register/institution/1"]]],
-    "create-event":["📅","Create Event","Business Center prototype: create sports events, demo days and trials. Academy/institution sample sessions are created from the organisation dashboard and appear in Learn.",[["Organisation Dashboard","Create sample sessions & trials","#/login"],["Sample Sessions","Athlete view","#/discover/sessions"]]],
-    "create-tournament":["🏆","Create Tournament","Business Center prototype: create tournaments with registrations, fixtures and results for verified organisers, academies and institutions.",[["Organisation Dashboard","Manage events & trials","#/login"],["ChampionsBoard","Athlete rankings","#/champions"]]],
-    "create-campaign":["📣","Create Campaign","Business Center prototype: brands and sponsors can create campaigns reaching athletes, academies and institutions.",[["Partner With Us","Sponsors & CSR","#/info/partners"],["Contact Us","Talk to SocioSports","#/info/contact"]]],
-    "list-organisation":["➕","List Your Organisation","Choose your organisation type. Academies and Institutions register separately, submit for verification, and publish programs and sample sessions after Super Admin approval.",[["Register Your Academy","Training programs & trials","#/register/academy/1"],["Register Your Institution","Certificate & degree programs","#/register/institution/1"]]],
-    "athletes":["🏅","For Athletes","Build your verified USID identity, discover academies and institutions, join trials, enquire, apply and track admissions.",[["Discover Academies","Training programs","#/discover/academies"],["Discover Institutions","Certificate programs","#/discover/institutions"],["My Applications","Track admissions","#/my-applications"]]],
-    "coaches":["🧑‍🏫","Find Certified Coaches","Coach and trainer profiles linked to verified academies and institutions. Faculty and coaches shown on organisation profiles use the same identity system.",[["Academies","Coaches & trainers","#/discover/academies"],["Institutions","Faculty & coaches","#/discover/institutions"]]],
-    "market":["🛒","Market","Sports products and services marketplace prototype. Academy and institution subscription plans are separate — Pricing TBD per SOW.",[["Subscription Plans","Free / Pro / Enterprise","#/plans"]]],
-    "community":["🌐","Community","Communities for athletes, schools & colleges, coaches, local teams and corporate teams — linked to academies and institutions.",[["Institutions","Schools, colleges, universities","#/institutions"],["Academies","Training communities","#/academies"]]],
-    "resources":["📚","Resources","Sports knowledge hub: stories, guidance for trials, admissions, coaching certifications and athlete careers.",[["Learn — Programs & Trials","Academies & Institutions","#/discover"],["Blog","Stories & updates","#/info/blog"]]],
-    "about":["ℹ️","About Us","SocioSports is India's sports ecosystem platform connecting athletes, coaches, academies, institutions, organisers, brands and opportunities through verified digital identity.",[["Academies & Institutions","New module","#/discover"],["Contact Us","Hyderabad, Telangana","#/info/contact"]]],
-    "careers":["💼","Careers","Join SocioSports and build India's sports ecosystem. Prototype page — write to info@sociosports.com.",[["Contact Us","info@sociosports.com","#/info/contact"]]],
-    "blog":["📰","Blog","Stories from athletes, academies, institutions and the SocioSports community.",[["Success Stories","On homepage","#/"],["Resources","Knowledge hub","#/info/resources"]]],
-    "partners":["🤝","Partners","Partner with SocioSports as an academy, institution, brand, sponsor or CSR partner.",[["List Your Organisation","Register & get verified","#/info/list-organisation"],["Contact Us","Partner enquiry","#/info/contact"]]],
-    "contact":["✉️","Contact Us","2nd Floor, Hawaii Building, Plot 38, SP Nagar, Beside JNTU Metro, Hyderabad, Telangana - 500085 · info@sociosports.com · +91 7842983839",[["Register Your Academy","Business Center","#/register/academy/1"],["Register Your Institution","Business Center","#/register/institution/1"]]],
-    "job-guidelines":["📋","Job Posting Guidelines","Post genuine sports jobs with clear role, location, eligibility and contact details. Misleading postings are removed in moderation.",[["Post Job","Business Center","#/info/post-job"]]],
-    "privacy":["🔒","Privacy Policy","Prototype note: mock data only, nothing is sent to a server. In production, athlete and organisation data is handled per SocioSports privacy policy and applicable law.",[["Contact Us","Privacy questions","#/info/contact"]]],
-    "terms":["📄","Terms of Service","Prototype note: demonstration only. Production use is governed by SocioSports terms for athletes, academies, institutions and organisers.",[["Contact Us","Questions","#/info/contact"]]],
-    "child-safety":["🛡️","Child Safety","Athlete safety, guardian consent for minors, verified organisations and moderated reviews are core to academies and institutions on SocioSports.",[["Verified Organisations","Discovery","#/discover/orgs"]]]
+    "jobs":["","Apply Jobs","Sports jobs for athletes, coaches and trainers. Prototype listing — apply with your USID profile.",[["Badminton Coach","Apex Badminton Academy · Hyderabad","#/org/apex"],["Football Trainer","Strike Football Academy · Bengaluru","#/org/strike"],["Sports Science Faculty","Geethanjali Sports Institute · Hyderabad","#/org/geethanjali"]]],
+    "events":["","Participate Events & Tournaments","Tournaments, selection trials and academy talent hunts. Sample sessions and admission trials from academies and institutions are also in Learn.",[["Sample Sessions & Trials","Register with USID","#/discover/sessions"],["ChampionsBoard","Verified athlete rankings","#/champions"],["Learn — Programs & Trials","Academies & Institutions","#/discover"]]],
+    "expert-sessions":["","Attend Expert Sessions","Expert talks, course orientations and workshop sessions by coaches and faculty.",[["Course Orientations","Institutions","#/discover/sessions"],["Workshop Sessions","Academies & Institutions","#/discover/sessions"]]],
+    "post-job":["","Post Job","Business Center prototype: post a sports job for athletes, coaches or faculty. Organisations with verified profiles can publish jobs linked to their academy or institution.",[["Register Your Academy","Verified organisation profile","#/register/academy/1"],["Register Your Institution","Verified organisation profile","#/register/institution/1"]]],
+    "create-event":["","Create Event","Business Center prototype: create sports events, demo days and trials. Academy/institution sample sessions are created from the organisation dashboard and appear in Learn.",[["Organisation Dashboard","Create sample sessions & trials","#/login"],["Sample Sessions","Athlete view","#/discover/sessions"]]],
+    "create-tournament":["","Create Tournament","Business Center prototype: create tournaments with registrations, fixtures and results for verified organisers, academies and institutions.",[["Organisation Dashboard","Manage events & trials","#/login"],["ChampionsBoard","Athlete rankings","#/champions"]]],
+    "create-campaign":["","Create Campaign","Business Center prototype: brands and sponsors can create campaigns reaching athletes, academies and institutions.",[["Partner With Us","Sponsors & CSR","#/info/partners"],["Contact Us","Talk to SocioSports","#/info/contact"]]],
+    "list-organisation":["","List Your Organisation","Choose your organisation type. Academies and Institutions register separately, submit for verification, and publish programs and sample sessions after Super Admin approval.",[["Register Your Academy","Training programs & trials","#/register/academy/1"],["Register Your Institution","Certificate & degree programs","#/register/institution/1"]]],
+    "athletes":["","For Athletes","Build your verified USID identity, discover academies and institutions, join trials, enquire, apply and track admissions.",[["Discover Academies","Training programs","#/discover/academies"],["Discover Institutions","Certificate programs","#/discover/institutions"],["My Applications","Track admissions","#/my-applications"]]],
+    "coaches":["‍","Find Certified Coaches","Coach and trainer profiles linked to verified academies and institutions. Faculty and coaches shown on organisation profiles use the same identity system.",[["Academies","Coaches & trainers","#/discover/academies"],["Institutions","Faculty & coaches","#/discover/institutions"]]],
+    "market":["","Market","Sports products and services marketplace prototype. Academy and institution subscription plans are separate — Pricing TBD per SOW.",[["Subscription Plans","Free / Pro / Enterprise","#/plans"]]],
+    "community":["","Community","Communities for athletes, schools & colleges, coaches, local teams and corporate teams — linked to academies and institutions.",[["Institutions","Schools, colleges, universities","#/institutions"],["Academies","Training communities","#/academies"]]],
+    "resources":["","Resources","Sports knowledge hub: stories, guidance for trials, admissions, coaching certifications and athlete careers.",[["Learn — Programs & Trials","Academies & Institutions","#/discover"],["Blog","Stories & updates","#/info/blog"]]],
+    "about":["ℹ","About Us","SocioSports is India's sports ecosystem platform connecting athletes, coaches, academies, institutions, organisers, brands and opportunities through verified digital identity.",[["Academies & Institutions","New module","#/discover"],["Contact Us","Hyderabad, Telangana","#/info/contact"]]],
+    "careers":["","Careers","Join SocioSports and build India's sports ecosystem. Prototype page — write to info@sociosports.com.",[["Contact Us","info@sociosports.com","#/info/contact"]]],
+    "blog":["","Blog","Stories from athletes, academies, institutions and the SocioSports community.",[["Success Stories","On homepage","#/"],["Resources","Knowledge hub","#/info/resources"]]],
+    "partners":["","Partners","Partner with SocioSports as an academy, institution, brand, sponsor or CSR partner.",[["List Your Organisation","Register & get verified","#/info/list-organisation"],["Contact Us","Partner enquiry","#/info/contact"]]],
+    "contact":["","Contact Us","2nd Floor, Hawaii Building, Plot 38, SP Nagar, Beside JNTU Metro, Hyderabad, Telangana - 500085 · info@sociosports.com · +91 7842983839",[["Register Your Academy","Business Center","#/register/academy/1"],["Register Your Institution","Business Center","#/register/institution/1"]]],
+    "job-guidelines":["","Job Posting Guidelines","Post genuine sports jobs with clear role, location, eligibility and contact details. Misleading postings are removed in moderation.",[["Post Job","Business Center","#/info/post-job"]]],
+    "privacy":["","Privacy Policy","Prototype note: mock data only, nothing is sent to a server. In production, athlete and organisation data is handled per SocioSports privacy policy and applicable law.",[["Contact Us","Privacy questions","#/info/contact"]]],
+    "terms":["","Terms of Service","Prototype note: demonstration only. Production use is governed by SocioSports terms for athletes, academies, institutions and organisers.",[["Contact Us","Questions","#/info/contact"]]],
+    "child-safety":["","Child Safety","Athlete safety, guardian consent for minors, verified organisations and moderated reviews are core to academies and institutions on SocioSports.",[["Verified Organisations","Discovery","#/discover/orgs"]]]
   };
   const p=pages[slug]||pages.about;
   return `<section class="hero page-hero" style="background-image:linear-gradient(100deg,rgba(6,22,48,.96),rgba(10,31,68,.82) 55%,rgba(154,52,18,.36)),url(${PHOTOS.stadium})"><div class="wrap"><p class="eyebrow">SocioSports</p><h1>${esc(p[1])}</h1><p class="lead">${esc(p[2])}</p>
@@ -40,15 +40,15 @@ function viewLanding(type){
   const isAcad=type==="academy";
   const orgs=publicOrgs().filter(o=>o.type===type);
   const features=isAcad?[
-    ["🏟️","Academy Profile & Branches","Verified profile, branches, facilities, coaches and gallery.","profile"],
-    ["🎓","Programs, Batches & Trials","Training programs, batches, sample sessions and admission trials.","programs"],
-    ["🎟️","Trial Registration & Attendance","Seat management, waitlist, attendance and follow-up.","registrations"],
-    ["📈","Enquiry-to-Admission Conversion","Enquiries, applications, admissions and analytics.","enquiries"]
+    ["","Academy Profile & Branches","Verified profile, branches, facilities, coaches and gallery.","profile"],
+    ["","Programs, Batches & Trials","Training programs, batches, sample sessions and admission trials.","programs"],
+    ["","Trial Registration & Attendance","Seat management, waitlist, attendance and follow-up.","registrations"],
+    ["","Enquiry-to-Admission Conversion","Enquiries, applications, admissions and analytics.","enquiries"]
   ]:[
-    ["🏛️","Institution & Campuses","Verified profile, campuses, facilities, faculty and gallery.","profile"],
-    ["🎓","Certificate & Degree Programs","Degree, diploma and certification programs with batches.","programs"],
-    ["🧭","Orientations & Workshops","Course orientations, workshops and admission trials.","sessions"],
-    ["📈","Applications & Analytics","Applications, admissions, reports and conversion analytics.","applications"]
+    ["","Institution & Campuses","Verified profile, campuses, facilities, faculty and gallery.","profile"],
+    ["","Certificate & Degree Programs","Degree, diploma and certification programs with batches.","programs"],
+    ["","Orientations & Workshops","Course orientations, workshops and admission trials.","sessions"],
+    ["","Applications & Analytics","Applications, admissions, reports and conversion analytics.","applications"]
   ];
   const steps=isAcad?["Register academy","Submit for verification","Get verified by Super Admin","Add branches & coaches","Publish programs & batches","Create sample sessions","Receive registrations & enquiries","Manage applications & admissions","Track analytics & grow"]
     :["Register institution","Submit for verification","Get verified by Super Admin","Add campuses & faculty","Publish certificate & degree programs","Run orientations & workshops","Receive enquiries & applications","Confirm admissions","Track analytics & grow"];
@@ -78,7 +78,7 @@ function viewLanding(type){
   </div></section>
   <section class="section"><div class="wrap">
     <p class="eyebrow">Verified ${isAcad?"Academies":"Institutions"}</p><h2>Discover on SocioSports</h2>
-    <div class="grid grid-3">${orgs.map(orgCard).join("")||emptyState("🔎","No verified organisations yet","Verified organisations will appear here.")}</div>
+    <div class="grid grid-3">${orgs.map(orgCard).join("")||emptyState("","No verified organisations yet","Verified organisations will appear here.")}</div>
     <div class="banner photo-banner" style="margin-top:28px;background-image:linear-gradient(110deg,rgba(6,22,48,.95),rgba(154,52,18,.48)),url(${isAcad?PHOTOS.Badminton:PHOTOS.students})"><h2>Ready to ${isAcad?"grow your academy":"empower your institution"}?</h2><p>Subscription plans are structured per SOW. Pricing TBD.</p>
     <a class="btn btn-primary" href="#/register/${type}/1">Register Now</a> <a class="btn btn-glass" href="#/plans">View Plans</a></div>
   </div></section>`;
@@ -149,18 +149,18 @@ function viewDiscover(tab){
   let body="";
   if(state.discoverTab==="sessions"){
     const items=applyFilters(publicSessions(),"session");
-    body=`<p class="result-count"><strong>${items.length}</strong> sample session${items.length===1?"":"s"} found</p><div class="grid grid-3">${items.map(sessionCard).join("")}</div>${items.length?"":emptyState("⏱️","No sessions match","Try clearing filters.",'<button class="btn btn-primary btn-sm" data-action="clear-filters">Clear Filters</button>')}`;
+    body=`<p class="result-count"><strong>${items.length}</strong> sample session${items.length===1?"":"s"} found</p><div class="grid grid-3">${items.map(sessionCard).join("")}</div>${items.length?"":emptyState("","No sessions match","Try clearing filters.",'<button class="btn btn-primary btn-sm" data-action="clear-filters">Clear Filters</button>')}`;
   }else if(state.discoverTab==="orgs"){
     const items=applyFilters(publicOrgs(),"org");
-    body=`<p class="result-count"><strong>${items.length}</strong> verified organisation${items.length===1?"":"s"} found</p><div class="grid grid-3">${items.map(orgCard).join("")}</div>${items.length?"":emptyState("🏢","No organisations match","Try clearing filters.",'<button class="btn btn-primary btn-sm" data-action="clear-filters">Clear Filters</button>')}`;
+    body=`<p class="result-count"><strong>${items.length}</strong> verified organisation${items.length===1?"":"s"} found</p><div class="grid grid-3">${items.map(orgCard).join("")}</div>${items.length?"":emptyState("","No organisations match","Try clearing filters.",'<button class="btn btn-primary btn-sm" data-action="clear-filters">Clear Filters</button>')}`;
   }else{
     const items=applyFilters(publicPrograms(),"program");
     const sess=applyFilters(publicSessions(),"session");
     body=`<p class="result-count"><strong>${items.length}</strong> program${items.length===1?"":"s"} found</p><div class="grid grid-3">${items.map(programCard).join("")}</div>
-    ${items.length?"":emptyState("🎓","No programs match","Try clearing filters.",'<button class="btn btn-primary btn-sm" data-action="clear-filters">Clear Filters</button>')}
+    ${items.length?"":emptyState("","No programs match","Try clearing filters.",'<button class="btn btn-primary btn-sm" data-action="clear-filters">Clear Filters</button>')}
     <h3 style="margin-top:34px">Upcoming Sample Sessions &amp; Trials (${sess.length})</h3>
     <div class="grid grid-3">${sess.map(sessionCard).join("")}</div>
-    ${sess.length?"":emptyState("⏱️","No sessions match","Try clearing filters.")}`;
+    ${sess.length?"":emptyState("","No sessions match","Try clearing filters.")}`;
   }
   return `<section class="hero page-hero discover-hero" style="background-image:linear-gradient(100deg,rgba(6,22,48,.96),rgba(10,31,68,.84) 55%,rgba(154,52,18,.36)),url(${PHOTOS.Football})"><div class="wrap">
     <p class="eyebrow">Learn · Academies &amp; Institutions</p><h1>Programs, Trials &amp; Organisations</h1>
@@ -176,8 +176,8 @@ function enquireButtons(orgId,programTitle=""){
 }
 function viewOrg(id,tab="overview"){
   const o=orgById(id);
-  if(!o)return `<section class="section"><div class="wrap">${emptyState("🔎","Organisation not found","This organisation does not exist in prototype data.",'<a class="btn btn-primary" href="#/discover/orgs">Browse Organisations</a>')}</div></section>`;
-  if(!isPublicOrg(o))return `<section class="section"><div class="wrap">${emptyState("🛡️","Not publicly visible","Only Verified and Published organisations appear in discovery. Current status: "+o.status+".",'<a class="btn btn-primary" href="#/admin">Open Super Admin Queue</a> <a class="btn btn-outline" href="#/discover/orgs">Browse Organisations</a>')}</div></section>`;
+  if(!o)return `<section class="section"><div class="wrap">${emptyState("","Organisation not found","This organisation does not exist in prototype data.",'<a class="btn btn-primary" href="#/discover/orgs">Browse Organisations</a>')}</div></section>`;
+  if(!isPublicOrg(o))return `<section class="section"><div class="wrap">${emptyState("","Not publicly visible","Only Verified and Published organisations appear in discovery. Current status: "+o.status+".",'<a class="btn btn-primary" href="#/admin">Open Super Admin Queue</a> <a class="btn btn-outline" href="#/discover/orgs">Browse Organisations</a>')}</div></section>`;
   const branches=orgBranches(id),coaches=orgCoaches(id),progs=orgPrograms(id).filter(p=>["Published","Applications Open","Full"].includes(p.status)),
         sess=orgSessions(id).filter(s=>s.status==="Published"),revs=DB.reviews.filter(r=>r.org===id&&r.status==="Published"),
         gallery=DB.gallery.filter(g=>g.org===id);
@@ -190,18 +190,18 @@ function viewOrg(id,tab="overview"){
     <dt>Sports offered</dt><dd>${o.sports.map(s=>`<span class="chip chip-sm">${esc(s)}</span>`).join(" ")}</dd>
     <dt>${unit}</dt><dd>${branches.length?branches.map(b=>esc(b.name)).join(", "):esc(o.area)+", "+esc(o.city)}</dd>
     <dt>Subscription plan</dt><dd>${esc(o.plan)} (Pricing TBD)</dd></dl></div>
-    <h3 style="margin-top:26px">Programs (${progs.length})</h3><div class="grid grid-2">${progs.map(programCard).join("")||emptyState("🎓","No published programs","Programs will appear here when published.")}</div>
-    <h3 style="margin-top:26px">Upcoming Sample Sessions (${sess.length})</h3><div class="grid grid-2">${sess.map(sessionCard).join("")||emptyState("⏱️","No upcoming sessions","Sample sessions will appear here when published.")}</div>`;
-  else if(tab==="programs")body=`<div class="grid grid-2">${progs.map(programCard).join("")||emptyState("🎓","No published programs","Programs will appear here when published.")}</div>`;
-  else if(tab==="sessions")body=`<div class="grid grid-2">${sess.map(sessionCard).join("")||emptyState("⏱️","No upcoming sessions","Sample sessions will appear here when published.")}</div>`;
+    <h3 style="margin-top:26px">Programs (${progs.length})</h3><div class="grid grid-2">${progs.map(programCard).join("")||emptyState("","No published programs","Programs will appear here when published.")}</div>
+    <h3 style="margin-top:26px">Upcoming Sample Sessions (${sess.length})</h3><div class="grid grid-2">${sess.map(sessionCard).join("")||emptyState("","No upcoming sessions","Sample sessions will appear here when published.")}</div>`;
+  else if(tab==="programs")body=`<div class="grid grid-2">${progs.map(programCard).join("")||emptyState("","No published programs","Programs will appear here when published.")}</div>`;
+  else if(tab==="sessions")body=`<div class="grid grid-2">${sess.map(sessionCard).join("")||emptyState("","No upcoming sessions","Sample sessions will appear here when published.")}</div>`;
   else if(tab==="people")body=coaches.length?`<div class="grid grid-3">${coaches.map(c=>`<div class="card coach-card"><div class="coach-photo"><img src="${photoFor(c.sport)}" alt="${esc(c.sport)}" loading="lazy"></div><span class="avatar coach-avatar">${esc(c.name.split(" ").map(w=>w[0]).slice(0,2).join(""))}</span><h3 style="margin-top:12px">${esc(c.name)}</h3><p class="muted">${esc(c.role)}<br>${esc(c.sport)} · ${esc(c.exp)}<br>${icon("pin")} ${esc(c.branch)}</p></div>`).join("")}</div>`
-    :emptyState("👥","No "+people.toLowerCase()+" listed yet","Profiles will appear here when added by the organisation.");
+    :emptyState("","No "+people.toLowerCase()+" listed yet","Profiles will appear here when added by the organisation.");
   else if(tab==="facilities")body=`<div class="grid grid-3">${o.facilities.map((f,i)=>`<div class="card photo-card"><div class="photo-head"><img src="${[PHOTOS.stadium,PHOTOS.gym,PHOTOS.training,PHOTOS.campus][i%4]}" alt="${esc(f)}" loading="lazy"></div><div class="photo-body"><h3>${esc(f)}</h3><p class="muted">${esc(o.name)} facility.</p></div></div>`).join("")}</div>
     <h3 style="margin-top:28px">Gallery (${gallery.length} item${gallery.length===1?"":"s"})</h3>
-    <div class="gallery-grid">${gallery.map((g,i)=>`<div class="gallery-tile"><img src="${[PHOTOS.Badminton,PHOTOS.gym,PHOTOS.training,PHOTOS.stadium,PHOTOS.Cricket,PHOTOS.students,PHOTOS.Basketball][i%7]}" alt="${esc(g.label)}" loading="lazy"><div class="gallery-cap"><span>${esc(g.label)}</span><span class="badge">${g.kind}</span></div></div>`).join("")||emptyState("🖼️","No gallery items","Photos and videos will appear here.")}</div>`;
+    <div class="gallery-grid">${gallery.map((g,i)=>`<div class="gallery-tile"><img src="${[PHOTOS.Badminton,PHOTOS.gym,PHOTOS.training,PHOTOS.stadium,PHOTOS.Cricket,PHOTOS.students,PHOTOS.Basketball][i%7]}" alt="${esc(g.label)}" loading="lazy"><div class="gallery-cap"><span>${esc(g.label)}</span><span class="badge">${g.kind}</span></div></div>`).join("")||emptyState("","No gallery items","Photos and videos will appear here.")}</div>`;
   else if(tab==="reviews")body=`<div class="card"><h3><span class="stars">${icon("star")} ${stars(o.rating)}</span> · ${revs.length} published review${revs.length===1?"":"s"}</h3>
     <p class="muted small">Only athletes who attended a session or participated in a program can review.</p>
-    ${revs.map(r=>{const a=athleteById(r.athlete);return `<div class="notif-item"><span class="avatar">${esc(a.name[0])}</span><div><strong>${esc(a.name)}</strong> <span class="badge">${esc(a.usid)}</span><div class="stars-lg">${"★".repeat(r.rating)}<span class="stars-off">${"☆".repeat(5-r.rating)}</span></div><p>${esc(r.text)}</p>${r.response?`<p class="muted small"><strong>Organisation response:</strong> ${esc(r.response)}</p>`:""}<button class="btn btn-outline btn-xs" data-action="report-review" data-id="${r.id}">Report Review</button></div></div>`;}).join("")||emptyState("⭐","No reviews yet","Eligible athlete reviews will appear here.")}
+    ${revs.map(r=>{const a=athleteById(r.athlete);return `<div class="notif-item"><span class="avatar">${esc(a.name[0])}</span><div><strong>${esc(a.name)}</strong> <span class="badge">${esc(a.usid)}</span><div class="stars-lg">${"".repeat(r.rating)}<span class="stars-off">${"".repeat(5-r.rating)}</span></div><p>${esc(r.text)}</p>${r.response?`<p class="muted small"><strong>Organisation response:</strong> ${esc(r.response)}</p>`:""}<button class="btn btn-outline btn-xs" data-action="report-review" data-id="${r.id}">Report Review</button></div></div>`;}).join("")||emptyState("","No reviews yet","Eligible athlete reviews will appear here.")}
     <div style="margin-top:16px"><button class="btn btn-primary btn-sm" data-action="write-review" data-org="${o.id}">Write a Review</button></div></div>`;
   else if(tab==="contact")body=`<div class="card"><h3>Contact Information</h3><dl class="kv">
     <dt>Email</dt><dd>${esc(o.email)}</dd><dt>Mobile</dt><dd>${esc(o.mobile)}</dd>
@@ -239,7 +239,7 @@ function viewProgram(id){
       <dt>Residential</dt><dd>${p.residential?"Residential":"Non-residential"}</dd><dt>Contact</dt><dd>${esc(p.contact)}</dd>
       <dt>Syllabus / curriculum</dt><dd><button class="btn btn-ghost btn-xs" data-action="download-syllabus" data-id="${p.id}">Download Syllabus PDF (prototype)</button></dd></dl>
       <h3>Related Sample Sessions (${related.length})</h3>
-      <div class="grid grid-2">${related.map(sessionCard).join("")||emptyState("⏱️","No related sessions","Sample sessions from this organisation will appear here.")}</div>
+      <div class="grid grid-2">${related.map(sessionCard).join("")||emptyState("","No related sessions","Sample sessions from this organisation will appear here.")}</div>
     </div>
     <aside class="card sticky-side"><p class="eyebrow">Apply</p><div class="fee" style="font-size:1.6rem">${inr(p.fee)} <small>${esc(p.feeNote)}</small></div>
       <p class="muted small">${left>0?left+" seats left":"Seats full"} · Deadline ${esc(p.deadline)}</p>
@@ -274,7 +274,7 @@ function viewSession(id){
         <a class="btn btn-outline btn-sm" href="#/org/${o.id}">View Organisation Profile</a>
       </div></aside></div></div></section>`;
 }
-function notFound(what){return `<section class="section"><div class="wrap">${emptyState("🔎",what+" not found","This item does not exist in prototype data.",'<a class="btn btn-primary" href="#/discover">Back to Learn</a>')}</div></section>`;}
+function notFound(what){return `<section class="section"><div class="wrap">${emptyState("",what+" not found","This item does not exist in prototype data.",'<a class="btn btn-primary" href="#/discover">Back to Learn</a>')}</div></section>`;}
 
 function viewMyRegistrations(){
   const mine=DB.registrations.filter(r=>r.athlete===ME);
@@ -285,7 +285,7 @@ function viewMyRegistrations(){
       <td>${esc(o.name)}</td><td>${esc(s.date)} ${esc(s.start)}<br>${esc(s.branch)}</td><td>${statusBadge(r.status)}</td><td>${statusBadge(r.attendance)}</td>
       <td><div class="row-actions"><a class="btn btn-ghost btn-xs" href="#/session/${s.id}">View</a>
       ${r.status!=="Cancelled"?`<button class="btn btn-danger btn-xs" data-action="cancel-my-registration" data-id="${r.id}">Cancel</button>`:""}</div></td></tr>`;}).join("")}
-    </tbody></table></div>`:emptyState("🎟️","No registrations yet","Register for a sample session or trial to see it here.",'<a class="btn btn-primary" href="#/discover/sessions">Browse Sample Sessions</a>')}
+    </tbody></table></div>`:emptyState("","No registrations yet","Register for a sample session or trial to see it here.",'<a class="btn btn-primary" href="#/discover/sessions">Browse Sample Sessions</a>')}
   </div></section>`;
 }
 function viewMyApplications(){
@@ -297,7 +297,7 @@ function viewMyApplications(){
       <td>${esc(o.name)}</td><td>${esc(a.date)}</td><td>${statusBadge(a.status)}</td><td>${esc(a.schedule||"—")}</td>
       <td><div class="row-actions">${p?`<a class="btn btn-ghost btn-xs" href="#/program/${p.id}">View Program</a>`:""}
       ${!["Admission Confirmed","Rejected","Withdrawn"].includes(a.status)?`<button class="btn btn-danger btn-xs" data-action="withdraw-application" data-id="${a.id}">Withdraw</button>`:""}</div></td></tr>`;}).join("")}
-    </tbody></table></div>`:emptyState("📝","No applications yet","Apply for a training or certificate program to track it here.",'<a class="btn btn-primary" href="#/discover">Browse Programs</a>')}
+    </tbody></table></div>`:emptyState("","No applications yet","Apply for a training or certificate program to track it here.",'<a class="btn btn-primary" href="#/discover">Browse Programs</a>')}
     <div class="notice notice-blue">Status changes, trial schedules and admission offers also appear in <a href="#/notifications">Notifications</a>.</div>
   </div></section>`;
 }
@@ -309,7 +309,7 @@ function viewNotifications(){
     <span class="right"><button class="btn btn-outline btn-sm" data-action="mark-all-read">Mark All Read</button></span></div>
     <div class="card">${DB.notifications.map(n=>`<div class="notif-item ${n.read?"":"unread"}"><span class="notif-ic">${icon("bell")}</span>
       <div style="flex:1"><strong>${esc(n.title)}</strong> <span class="muted small">· ${esc(n.date)}</span><p style="margin:4px 0">${esc(n.body)}</p></div>
-      ${n.read?'<span class="badge">Read</span>':`<button class="btn btn-ghost btn-xs" data-action="mark-read" data-id="${n.id}">Mark Read</button>`}</div>`).join("")||emptyState("🔔","No notifications","Updates will appear here.")}</div>
+      ${n.read?'<span class="badge">Read</span>':`<button class="btn btn-ghost btn-xs" data-action="mark-read" data-id="${n.id}">Mark Read</button>`}</div>`).join("")||emptyState("","No notifications","Updates will appear here.")}</div>
     <div class="card" style="margin-top:20px"><h3>Notification Preferences</h3>
       ${[["push","Push notifications"],["email","Email notifications"],["inapp","In-app notifications"]].map(p=>`<div class="switch-line"><span><strong>${p[1]}</strong></span>
       <label class="toggle"><input type="checkbox" data-pref="${p[0]}" ${state.notifPrefs[p[0]]?"checked":""} aria-label="${p[1]}"><span class="track"></span></label></div>`).join("")}
@@ -337,7 +337,7 @@ function viewSearch(){
     ${athletes.length?`<h3>Athletes by Name / USID</h3><div class="grid grid-3">${athletes.map(a=>`<div class="card card-hover photo-card"><div class="photo-head"><img src="${photoFor(a.sport,a.id)}" alt="${esc(a.sport)}" loading="lazy"><span class="listing-sport">${esc(a.sport)}</span></div><div class="photo-body"><span class="avatar coach-avatar" style="margin:-46px 0 6px 0">${esc(a.name[0])}</span><h3>${esc(a.name)}</h3><p class="muted"><span class="badge badge-blue">${esc(a.usid)}</span> ${icon("pin")} ${esc(a.city)}<br>${esc(a.achievements)}</p><button class="btn btn-primary btn-sm" data-action="view-athlete" data-id="${a.id}">View Profile</button></div></div>`).join("")}</div>`:""}
     ${orgs.length?`<h3 style="margin-top:28px">Organisations</h3><div class="grid grid-3">${orgs.map(orgCard).join("")}</div>`:""}
     ${progs.length?`<h3 style="margin-top:28px">Programs</h3><div class="grid grid-3">${progs.map(programCard).join("")}</div>`:""}
-    ${!athletes.length&&!orgs.length&&!progs.length?emptyState("🔍","No results found","Try an athlete name, USID (e.g. SAA100231), sport, city or organisation name.",'<a class="btn btn-primary" href="#/discover">Browse Learn</a>'):""}
+    ${!athletes.length&&!orgs.length&&!progs.length?emptyState("","No results found","Try an athlete name, USID (e.g. SAA100231), sport, city or organisation name.",'<a class="btn btn-primary" href="#/discover">Browse Learn</a>'):""}
   </div></section>`;
 }
 function viewPlans(){
@@ -368,8 +368,8 @@ function viewLogin(){
     <p class="eyebrow">Business Center</p><h1 style="font-size:2rem">Login</h1>
     <p class="muted">Prototype login — no real credentials are checked. Choose a role to enter the demo.</p>
     <form id="loginForm" novalidate>
-      ${field("identity","Email or Mobile Number","text","",{required:true,placeholder:"you@example.com or +91 …"})}
-      ${field("password","Password / OTP","password","",{required:true,placeholder:"Prototype — any value"})}
+      ${field("identity","Email or Mobile Number","text","admin@apexbadminton.example",{required:true,placeholder:"you@example.com or +91 …"})}
+      ${field("password","Password / OTP","password","demo1234",{required:true,placeholder:"Prototype — any value"})}
       ${field("role","Login as","select","Academy Admin",{required:true,options:["Academy Admin","Institution Admin","Organisation Staff","Super Admin","Athlete"]})}
       <button class="btn btn-primary" type="submit" style="width:100%">Login to Prototype</button>
     </form>
@@ -409,7 +409,7 @@ function wizardFields(type,step,d){
     field("affiliation","Affiliation / Recognition","text",d.affiliation||"",{placeholder:"Federation / university affiliation"})+
     field("doc1","Supporting Document 1","file")+
     field("doc2","Supporting Document 2","file"))+
-    `<div class="notice">Prototype only: files are not uploaded or stored. In production, documents are stored securely and reviewed by Super Admin.</div>`;
+    `<div class="notice">Sample documents ready for demo: <strong>registration-certificate.pdf</strong>, <strong>affiliation-letter.pdf</strong>, <strong>facility-photos.zip</strong>. Prototype only: files are not uploaded or stored. In production, documents are stored securely and reviewed by Super Admin.</div>`;
   if(step===5){
     const cats=isAcad?ACADEMY_CATEGORIES:INSTITUTION_CATEGORIES;
     return `<h3>${isAcad?"Training Programs & Sample Sessions":"Certificate & Degree Programs & Orientations"}</h3>

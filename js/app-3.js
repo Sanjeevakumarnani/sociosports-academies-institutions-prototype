@@ -69,17 +69,17 @@ function viewAdmin(){
     </div>
     <h3>Awaiting Review (${queue.length})</h3>
     ${queue.length?`<div class="table-wrap"><table><thead><tr><th>Organisation</th><th>Type</th><th>Location</th><th>Sports</th><th>Status</th><th>Actions</th></tr></thead><tbody>
-      ${queue.map(o=>`<tr><td><span class="cell-flex">${thumb(orgPhoto(o),o.name)}<span><strong>${esc(o.name)}</strong><br><span class="muted small">${esc(o.email)} · ${esc(o.mobile)}</span></span></span></td>
+      ${queue.map(o=>`<tr><td><span class="cell-flex">${thumb(orgPhoto(o),o.name)}<span><strong>${esc(o.name)}</strong> ${o.isNew?'<span class="badge badge-orange">NEW</span>':""}<br><span class="muted small">${esc(o.email)} · ${esc(o.mobile)}</span></span></span></td>
         <td>${o.type==="academy"?"Academy":"Institution"}</td><td>${esc(o.area)}, ${esc(o.city)}</td><td>${esc(o.sports.join(", "))}</td><td>${statusBadge(o.status)}</td>
         <td><div class="row-actions">
           <button class="btn btn-ghost btn-xs" data-action="admin-review" data-id="${o.id}">Review Documents</button>
           <button class="btn btn-primary btn-xs" data-action="admin-approve" data-id="${o.id}">Approve / Verify</button>
           <button class="btn btn-danger btn-xs" data-action="admin-reject" data-id="${o.id}">Reject</button>
         </div></td></tr>`).join("")}</tbody></table></div>`
-      :emptyState("✅","Queue clear","No organisations are awaiting verification.")}
+      :emptyState("","Queue clear","No organisations are awaiting verification.")}
     <h3 style="margin-top:32px">All Organisations (${all.length})</h3>
     <div class="table-wrap"><table><thead><tr><th>Organisation</th><th>Type</th><th>Plan</th><th>Status</th><th>Published</th><th>Actions</th></tr></thead><tbody>
-      ${all.map(o=>`<tr><td><span class="cell-flex">${thumb(orgPhoto(o),o.name)}<span><strong>${esc(o.name)}</strong><br><span class="muted small">${esc(o.city)}, ${esc(o.state)}</span></span></span></td>
+      ${all.map(o=>`<tr><td><span class="cell-flex">${thumb(orgPhoto(o),o.name)}<span><strong>${esc(o.name)}</strong> ${o.isNew?'<span class="badge badge-orange">NEW</span>':""}<br><span class="muted small">${esc(o.city)}, ${esc(o.state)}</span></span></span></td>
         <td>${o.type==="academy"?"Academy":"Institution"}</td><td><span class="badge badge-gold">${esc(o.plan)}</span></td>
         <td>${statusBadge(o.status)}</td><td>${o.published?'<span class="badge badge-green">Published</span>':'<span class="badge badge-grey">Not published</span>'}</td>
         <td><div class="row-actions">
@@ -100,20 +100,20 @@ function dashTerms(type){
 }
 function dashSections(type){
   const t=dashTerms(type);
-  return [["overview","📊 Dashboard Overview"],["profile",`🏢 ${t.orgLabel} Profile`],["branches",`📍 ${t.unit} Management`],
-  ["coaches",`👥 ${t.people}`],["facilities","🏟️ Sports, Facilities & Gallery"],["programs",`🎓 ${t.programLabel}`],
-  ["batches","🗓️ Batch Management"],["sessions","⏱️ Sample Sessions & Trials"],["registrations","🎟️ Athlete Registrations"],
-  ["attendance","✅ Attendance Management"],["followup","🔁 Follow-up & Conversion"],["enquiries","💬 Enquiries"],
-  ["applications","📝 Applications & Admissions"],["analytics","📈 Analytics & Reports"],["reviews","⭐ Reviews & Ratings"],
-  ["staff","🔐 Staff & Permissions"],["notifications","🔔 Notifications"],["verification","🛡️ Verification & Publishing"],
-  ["events","📅 Upcoming Events & Trials"],["subscription","💳 Subscription & Plan"],["settings","⚙️ Settings"]];
+  return [["overview","Dashboard Overview"],["profile",`${t.orgLabel} Profile`],["branches",`${t.unit} Management`],
+  ["coaches",`${t.people}`],["facilities","Sports, Facilities & Gallery"],["programs",`${t.programLabel}`],
+  ["batches","Batch Management"],["sessions","Sample Sessions & Trials"],["registrations","Athlete Registrations"],
+  ["attendance","Attendance Management"],["followup","Follow-up & Conversion"],["enquiries","Enquiries"],
+  ["applications","Applications & Admissions"],["analytics","Analytics & Reports"],["reviews","Reviews & Ratings"],
+  ["staff","Staff & Permissions"],["notifications","Notifications"],["verification","Verification & Publishing"],
+  ["events","Upcoming Events & Trials"],["subscription","Subscription & Plan"],["settings","Settings"]];
 }
-const DASH_ICONS={overview:"trophy",profile:"home",branches:"pin",coaches:"users",facilities:"home",programs:"check",batches:"cal",sessions:"clock",registrations:"users",attendance:"check",followup:"bell",enquiries:"bell",applications:"cal",analytics:"trophy",reviews:"star",staff:"users",notifications:"bell",verification:"check",events:"cal",subscription:"star",settings:"home"};
+const DASH_ICONS={overview:"layout",profile:"building",branches:"pin",coaches:"users",facilities:"dumbbell",programs:"grad",batches:"cal",sessions:"clock",registrations:"ticket",attendance:"check",followup:"refresh",enquiries:"message",applications:"file",analytics:"chart",reviews:"star",staff:"shield",notifications:"bell",verification:"shield",events:"trophy",subscription:"card",settings:"settings"};
 function dashShell(type,section,title,content){
   const org=orgById(DASH_ORG[type]);const t=dashTerms(type);
   return `<section><div class="wrap"><div class="dash-layout">
     <aside class="sidebar"><div class="sidebar-org"><img src="${orgPhoto(org)}" alt="${esc(org.name)}"><div><strong>${esc(org.name)}</strong><span>${t.orgLabel} Dashboard</span></div></div><h3><span class="badge badge-gold">${esc(org.plan)} Plan</span> ${statusBadge(org.status)}</h3>
-      ${dashSections(type).map(s=>`<a class="${section===s[0]?"active":""}" href="#/dashboard/${type}/${s[0]}">${icon(DASH_ICONS[s[0]]||"star","ic-side")}<span>${s[1].replace(/^\S+\s/,"")}</span></a>`).join("")}
+      ${dashSections(type).map(s=>`<a class="${section===s[0]?"active":""}" href="#/dashboard/${type}/${s[0]}">${icon(DASH_ICONS[s[0]]||"star","ic-side")}<span>${s[1]}</span></a>`).join("")}
       <a href="#/org/${org.id}">${icon("search","ic-side")}<span>Public Profile Preview</span></a>
       <a href="#/discover">${icon("trophy","ic-side")}<span>Athlete Learn View</span></a>
     </aside>
@@ -177,7 +177,7 @@ function dashOverview(type,org,t){
     ${upcoming.map(s=>`<tr><td><strong>${esc(s.title)}</strong></td><td>${esc(s.type)}</td><td>${esc(s.date)} ${esc(s.start)}</td><td>${esc(s.branch)}</td><td>${inr(s.fee)}</td><td>${statusBadge(s.status)}</td>
     <td><div class="row-actions"><a class="btn btn-ghost btn-xs" href="#/session/${s.id}">Public View</a>
     <button class="btn btn-outline btn-xs" data-action="goto-registrations" data-type="${type}" data-session="${s.id}">Registrations</button></div></td></tr>`).join("")}
-    </tbody></table></div>`:emptyState("⏱️","No upcoming sessions","Create a sample session to attract athletes.",`<a class="btn btn-primary btn-sm" href="#/dashboard/${type}/sessions">Create Sample Session</a>`)}`;
+    </tbody></table></div>`:emptyState("","No upcoming sessions","Create a sample session to attract athletes.",`<a class="btn btn-primary btn-sm" href="#/dashboard/${type}/sessions">Create Sample Session</a>`)}`;
 }
 
 function dashProfile(type,org,t){
@@ -215,7 +215,7 @@ function dashBranches(type,org,t){
     ${rows.map(b=>`<tr><td><span class="cell-flex">${thumb(PHOTOS.stadium,b.name)}<strong>${esc(b.name)}</strong></span></td><td>${esc(b.address)}</td><td>${esc(b.contact)}</td><td>${esc(b.sports)}</td><td>${esc(b.facilities)}</td><td>${b.staff}</td><td>${esc(b.schedule)}</td><td>${statusBadge(b.status)}</td>
     <td><div class="row-actions"><button class="btn btn-ghost btn-xs" data-action="edit-branch" data-type="${type}" data-id="${b.id}">Edit</button>
     <button class="btn btn-danger btn-xs" data-action="delete-branch" data-type="${type}" data-id="${b.id}">Delete</button></div></td></tr>`).join("")}
-    </tbody></table></div>`:emptyState("📍","No "+t.units.toLowerCase()+" yet","Add your first "+t.unit.toLowerCase()+" to get started.",`<button class="btn btn-primary btn-sm" data-action="add-branch" data-type="${type}">+ Add ${t.unit}</button>`)}`;
+    </tbody></table></div>`:emptyState("","No "+t.units.toLowerCase()+" yet","Add your first "+t.unit.toLowerCase()+" to get started.",`<button class="btn btn-primary btn-sm" data-action="add-branch" data-type="${type}">+ Add ${t.unit}</button>`)}`;
 }
 
 function dashCoaches(type,org,t){
@@ -228,7 +228,7 @@ function dashCoaches(type,org,t){
     <td>${esc(c.sport)}</td><td>${esc(c.role)}</td><td>${esc(c.exp)}</td><td>${esc(c.branch)}</td><td>${esc(c.contact)}</td>
     <td><div class="row-actions"><button class="btn btn-ghost btn-xs" data-action="edit-coach" data-type="${type}" data-id="${c.id}">Edit</button>
     <button class="btn btn-danger btn-xs" data-action="delete-coach" data-type="${type}" data-id="${c.id}">Delete</button></div></td></tr>`).join("")}
-    </tbody></table></div>`:emptyState("👥","No "+t.people.toLowerCase()+" yet","Add profiles so athletes can see who will coach them.",`<button class="btn btn-primary btn-sm" data-action="add-coach" data-type="${type}">+ Add ${t.person}</button>`)}`;
+    </tbody></table></div>`:emptyState("","No "+t.people.toLowerCase()+" yet","Add profiles so athletes can see who will coach them.",`<button class="btn btn-primary btn-sm" data-action="add-coach" data-type="${type}">+ Add ${t.person}</button>`)}`;
 }
 
 function dashFacilities(type,org,t){
@@ -242,7 +242,7 @@ function dashFacilities(type,org,t){
     <p class="muted">${esc(org.name)}</p><button class="btn btn-danger btn-xs" data-action="delete-facility" data-type="${type}" data-index="${i}">Remove</button></div></div>`).join("")}</div>
   <div class="toolbar"><h3 style="margin:0">Gallery (${gallery.filter(g=>g.kind==="Photo").length} Photos · ${gallery.filter(g=>g.kind==="Video").length} Videos)</h3>
     <button class="btn btn-primary btn-sm" data-action="add-media" data-type="${type}">+ Add Photo / Video</button></div>
-  <div class="gallery-grid">${gallery.map((g,i)=>`<div class="gallery-tile"><img src="${[PHOTOS.Badminton,PHOTOS.gym,PHOTOS.training,PHOTOS.stadium,PHOTOS.Cricket,PHOTOS.students,PHOTOS.Basketball][i%7]}" alt="${esc(g.label)}" loading="lazy"><div class="gallery-cap"><span>${esc(g.label)}</span><span class="badge">${g.kind}</span></div></div>`).join("")||emptyState("🖼️","No gallery items","Add photos and videos of your facilities.")}</div>`;
+  <div class="gallery-grid">${gallery.map((g,i)=>`<div class="gallery-tile"><img src="${[PHOTOS.Badminton,PHOTOS.gym,PHOTOS.training,PHOTOS.stadium,PHOTOS.Cricket,PHOTOS.students,PHOTOS.Basketball][i%7]}" alt="${esc(g.label)}" loading="lazy"><div class="gallery-cap"><span>${esc(g.label)}</span><span class="badge">${g.kind}</span></div></div>`).join("")||emptyState("","No gallery items","Add photos and videos of your facilities.")}</div>`;
 }
 
 function dashPrograms(type,org,t){
@@ -261,7 +261,7 @@ function dashPrograms(type,org,t){
       <button class="btn btn-outline btn-xs" data-action="edit-program" data-type="${type}" data-id="${p.id}">Edit</button>
       <button class="btn btn-ghost btn-xs" data-action="program-status" data-type="${type}" data-id="${p.id}">${["Published","Applications Open"].includes(p.status)?"Unpublish":"Publish"}</button>
       <button class="btn btn-danger btn-xs" data-action="archive-program" data-type="${type}" data-id="${p.id}">Archive</button></div></td></tr>`).join("")}
-    </tbody></table></div>`:emptyState("🎓","No programs yet","Create your first program to publish it in Learn.",`<button class="btn btn-primary btn-sm" data-action="add-program" data-type="${type}">+ Create Program</button>`)}`;
+    </tbody></table></div>`:emptyState("","No programs yet","Create your first program to publish it in Learn.",`<button class="btn btn-primary btn-sm" data-action="add-program" data-type="${type}">+ Create Program</button>`)}`;
 }
 
 function dashBatches(type,org,t){
@@ -274,7 +274,7 @@ function dashBatches(type,org,t){
     <td>${esc(b.days)}<br>${esc(b.timing)}</td><td>${esc(b.coach)}</td><td>${b.capacity}</td><td>${esc(b.location)}</td><td>${statusBadge(b.status)}</td>
     <td><div class="row-actions"><button class="btn btn-ghost btn-xs" data-action="edit-batch" data-type="${type}" data-id="${b.id}">Edit</button>
     <button class="btn btn-danger btn-xs" data-action="delete-batch" data-type="${type}" data-id="${b.id}">Delete</button></div></td></tr>`).join("")}
-    </tbody></table></div>`:emptyState("🗓️","No batches yet","Create batches under your programs.",`<button class="btn btn-primary btn-sm" data-action="add-batch" data-type="${type}">+ Create Batch</button>`)}`;
+    </tbody></table></div>`:emptyState("","No batches yet","Create batches under your programs.",`<button class="btn btn-primary btn-sm" data-action="add-batch" data-type="${type}">+ Create Batch</button>`)}`;
 }
 
 function dashSessions(type,org,t){
@@ -291,7 +291,7 @@ function dashSessions(type,org,t){
       <button class="btn btn-outline btn-xs" data-action="goto-attendance" data-type="${type}" data-session="${s.id}">Attendance</button>
       ${s.status!=="Cancelled"?`<button class="btn btn-danger btn-xs" data-action="cancel-session" data-type="${type}" data-id="${s.id}">Cancel</button>`:`<button class="btn btn-ghost btn-xs" data-action="publish-session" data-type="${type}" data-id="${s.id}">Republish</button>`}
     </div></td></tr>`;}).join("")}</tbody></table></div>`
-    :emptyState("⏱️","No sample sessions yet","Create a trial or orientation session for athletes.",`<button class="btn btn-primary btn-sm" data-action="add-session" data-type="${type}">+ Create Sample Session</button>`)}`;
+    :emptyState("","No sample sessions yet","Create a trial or orientation session for athletes.",`<button class="btn btn-primary btn-sm" data-action="add-session" data-type="${type}">+ Create Sample Session</button>`)}`;
 }
 
 function sessionSelector(type,org,section){
@@ -302,7 +302,7 @@ function sessionSelector(type,org,section){
 }
 function dashRegistrations(type,org,t){
   const sess=sessionById(state.regSession)||orgSessions(org.id)[0];
-  if(!sess)return emptyState("🎟️","No sessions yet","Create a sample session first.",`<a class="btn btn-primary btn-sm" href="#/dashboard/${type}/sessions">Create Session</a>`);
+  if(!sess)return emptyState("","No sessions yet","Create a sample session first.",`<a class="btn btn-primary btn-sm" href="#/dashboard/${type}/sessions">Create Session</a>`);
   state.regSession=sess.id;
   const regs=sessionRegs(sess.id);
   const count=st=>regs.filter(r=>r.status===st).length;
@@ -322,12 +322,12 @@ function dashRegistrations(type,org,t){
       <td><div class="row-actions"><button class="btn btn-ghost btn-xs" data-action="view-athlete" data-id="${a.id}">View Profile</button>
       ${["Confirmed","Rejected","Waitlisted","Cancelled"].filter(st=>st!==r.status).map(st=>`<button class="btn ${st==="Rejected"||st==="Cancelled"?"btn-danger":"btn-outline"} btn-xs" data-action="reg-status" data-type="${type}" data-id="${r.id}" data-status="${st}">${st==="Confirmed"?"Confirm":st}</button>`).join("")}
       </div></td></tr>`;}).join("")}</tbody></table></div>`
-    :emptyState("🎟️","No registrations for this session","Athlete registrations will appear here with USID details.")}`;
+    :emptyState("","No registrations for this session","Athlete registrations will appear here with USID details.")}`;
 }
 
 function dashAttendance(type,org,t){
   const sess=sessionById(state.regSession)||orgSessions(org.id)[0];
-  if(!sess)return emptyState("✅","No sessions yet","Create a sample session first.");
+  if(!sess)return emptyState("","No sessions yet","Create a sample session first.");
   state.regSession=sess.id;
   const regs=sessionRegs(sess.id).filter(r=>r.status==="Confirmed");
   const count=st=>regs.filter(r=>r.attendance===st).length;
@@ -339,7 +339,7 @@ function dashAttendance(type,org,t){
     ${regs.map(r=>{const a=athleteById(r.athlete);return `<tr><td><strong>${esc(a.name)}</strong></td><td><span class="badge badge-blue">${esc(a.usid)}</span></td>
       <td>${statusBadge(r.status)}</td><td>${statusBadge(r.attendance)}</td>
       <td><div class="row-actions">${["Present","Absent","Cancelled","Not Marked"].map(st=>`<button class="btn ${r.attendance===st?"btn-primary":"btn-outline"} btn-xs" data-action="mark-attendance" data-type="${type}" data-id="${r.id}" data-status="${st}">${st}</button>`).join("")}</div></td></tr>`;}).join("")}
-    </tbody></table></div>`:emptyState("✅","No confirmed athletes","Confirm registrations before marking attendance.",`<a class="btn btn-primary btn-sm" href="#/dashboard/${type}/registrations">Open Registrations</a>`)}`;
+    </tbody></table></div>`:emptyState("","No confirmed athletes","Confirm registrations before marking attendance.",`<a class="btn btn-primary btn-sm" href="#/dashboard/${type}/registrations">Open Registrations</a>`)}`;
 }
 
 function dashFollowup(type,org,t){
@@ -359,10 +359,10 @@ function dashFollowup(type,org,t){
       <td><div class="row-actions">
         <button class="btn btn-outline btn-xs" data-action="followup-status" data-type="${type}" data-id="${r.id}" data-status="Interested">Mark Interested</button>
         <button class="btn btn-ghost btn-xs" data-action="followup-message" data-type="${type}" data-id="${r.id}">Send Follow-up</button>
-        <button class="btn btn-primary btn-xs" data-action="followup-status" data-type="${type}" data-id="${r.id}" data-status="Invited to Apply" ${r.followup==="Invited to Apply"?"disabled":""}>${r.followup==="Invited to Apply"?"Invited ✓":"Invite to Apply"}</button>
+        <button class="btn btn-primary btn-xs" data-action="followup-status" data-type="${type}" data-id="${r.id}" data-status="Invited to Apply" ${r.followup==="Invited to Apply"?"disabled":""}>${r.followup==="Invited to Apply"?"Invited ":"Invite to Apply"}</button>
         <button class="btn btn-outline btn-xs" data-action="share-admission" data-type="${type}" data-id="${r.id}">Share Admission Details</button>
       </div></td></tr>`;}).join("")}</tbody></table></div>`
-    :emptyState("🔁","No follow-up athletes yet","Attendees will appear here after sessions.")}`;
+    :emptyState("","No follow-up athletes yet","Attendees will appear here after sessions.")}`;
 }
 
 function dashEnquiries(type,org,t){
@@ -383,7 +383,7 @@ function dashEnquiries(type,org,t){
       <button class="btn btn-outline btn-xs" data-action="enquiry-note" data-type="${type}" data-id="${e.id}">Add Note</button>
       ${e.status!=="Converted to Application"?`<button class="btn btn-primary btn-xs" data-action="enquiry-convert" data-type="${type}" data-id="${e.id}">Convert to Application</button>`:""}
       </div></td></tr>`;}).join("")}</tbody></table></div>`
-    :emptyState("💬","No enquiries yet","Athlete enquiries from Learn will appear here.")}`;
+    :emptyState("","No enquiries yet","Athlete enquiries from Learn will appear here.")}`;
 }
 
 function dashApplications(type,org,t){
@@ -401,9 +401,9 @@ function dashApplications(type,org,t){
       <td><div class="row-actions"><button class="btn btn-ghost btn-xs" data-action="application-detail" data-type="${type}" data-id="${a.id}">Review</button>
       <button class="btn btn-outline btn-xs" data-action="application-schedule" data-type="${type}" data-id="${a.id}">Schedule Trial/Interview</button>
       <button class="btn btn-outline btn-xs" data-action="application-note" data-type="${type}" data-id="${a.id}">Internal Note</button>
-      ${a.status!=="Admission Confirmed"?`<button class="btn btn-primary btn-xs" data-action="application-confirm" data-type="${type}" data-id="${a.id}">Confirm Admission</button>`:'<span class="badge badge-green">Admitted ✓</span>'}
+      ${a.status!=="Admission Confirmed"?`<button class="btn btn-primary btn-xs" data-action="application-confirm" data-type="${type}" data-id="${a.id}">Confirm Admission</button>`:'<span class="badge badge-green">Admitted </span>'}
       </div></td></tr>`;}).join("")}</tbody></table></div>`
-    :emptyState("📝","No applications yet","Athlete applications will appear here for review.")}`;
+    :emptyState("","No applications yet","Athlete applications will appear here for review.")}`;
 }
 
 function dashAnalytics(type,org,t){
@@ -450,13 +450,13 @@ function dashReviews(type,org,t){
     <a class="btn btn-outline btn-sm" href="#/org/${org.id}/reviews">Public Reviews Page</a></div>
   ${rows.length?`<div class="table-wrap"><table><thead><tr><th>Athlete</th><th>Rating</th><th>Feedback</th><th>Status</th><th>Organisation Response</th><th>Actions</th></tr></thead><tbody>
     ${rows.map(r=>{const a=athleteById(r.athlete);return `<tr><td><strong>${esc(a.name)}</strong><br><span class="badge badge-blue">${esc(a.usid)}</span></td>
-      <td class="stars-lg">${"★".repeat(r.rating)}<span class="stars-off">${"☆".repeat(5-r.rating)}</span></td><td>${esc(r.text)}</td><td>${statusBadge(r.status)}</td><td>${esc(r.response||"—")}</td>
+      <td class="stars-lg">${"".repeat(r.rating)}<span class="stars-off">${"".repeat(5-r.rating)}</span></td><td>${esc(r.text)}</td><td>${statusBadge(r.status)}</td><td>${esc(r.response||"—")}</td>
       <td><div class="row-actions">
         ${r.status!=="Published"?`<button class="btn btn-primary btn-xs" data-action="review-status" data-type="${type}" data-id="${r.id}" data-status="Published">Approve</button>`:""}
         ${r.status!=="Hidden"?`<button class="btn btn-danger btn-xs" data-action="review-status" data-type="${type}" data-id="${r.id}" data-status="Hidden">Hide</button>`:""}
         <button class="btn btn-outline btn-xs" data-action="review-respond" data-type="${type}" data-id="${r.id}">Respond</button>
       </div></td></tr>`;}).join("")}</tbody></table></div>`
-    :emptyState("⭐","No reviews yet","Eligible athlete reviews will appear here for moderation.")}`;
+    :emptyState("","No reviews yet","Eligible athlete reviews will appear here for moderation.")}`;
 }
 
 function dashStaff(type,org,t){
@@ -468,7 +468,7 @@ function dashStaff(type,org,t){
     ${rows.map(s=>`<tr><td><strong>${esc(s.name)}</strong><br><span class="muted small">${esc(s.email)}</span></td><td>${esc(s.role)}</td><td>${esc(s.branch)}</td>
       <td><div class="chip-row" style="margin:0">${permNames.map(p=>`<label class="chip"><input type="checkbox" data-staff-perm="${s.id}:${p}" data-type="${type}" ${s.perms[p]?"checked":""}> ${p}</label>`).join("")}</div></td>
       <td><div class="row-actions"><button class="btn btn-danger btn-xs" data-action="remove-staff" data-type="${type}" data-id="${s.id}">Remove</button></div></td></tr>`).join("")}
-    </tbody></table></div>`:emptyState("🔐","No staff yet","Invite staff with branch-scoped permissions.",`<button class="btn btn-primary btn-sm" data-action="invite-staff" data-type="${type}">+ Invite Staff</button>`)}
+    </tbody></table></div>`:emptyState("","No staff yet","Invite staff with branch-scoped permissions.",`<button class="btn btn-primary btn-sm" data-action="invite-staff" data-type="${type}">+ Invite Staff</button>`)}
   <div class="notice notice-blue">Permission example: staff without Delete permission see a permission-denied message if they attempt delete actions in production. Toggle permissions above to demo.</div>`;
 }
 

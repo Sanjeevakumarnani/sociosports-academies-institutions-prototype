@@ -695,3 +695,9 @@ td select.search-box{min-width:170px;padding-top:8px;padding-bottom:8px}
  .result-count{font-size:.92rem}
  .hero-slide{flex-wrap:wrap}
 }
+.store-badge-sm{padding:7px 14px 7px 11px}.store-badge-sm svg{width:22px;height:22px}
+.store-badge-sm strong{font-size:.98rem}.footer-stores{display:flex;gap:10px;flex-wrap:wrap}
+.nav-toggle{color:var(--navy);display:none;align-items:center;justify-content:center}
+@media(max-width:1100px){.nav-toggle{display:inline-flex}}
+.nav-drop-btn .ic{width:15px;height:15px;vertical-align:-2px}
+.sidebar a .ic-side{width:19px;height:19px}

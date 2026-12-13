@@ -4,7 +4,7 @@
 
 /* ---------- Mock dataset (internally consistent; counts computed from arrays) ---------- */
 const SPORTS=["Badminton","Cricket","Football","Athletics","Swimming","Basketball","Tennis","Kabaddi"];
-const SPORT_EMOJI={Badminton:"🏸",Cricket:"🏏",Football:"⚽",Athletics:"🏃",Swimming:"🏊",Basketball:"🏀",Tennis:"🎾",Kabaddi:"🤼"};
+const SPORT_EMOJI={Badminton:"",Cricket:"",Football:"",Athletics:"",Swimming:"",Basketball:"",Tennis:"",Kabaddi:""};
 const ACADEMY_CATEGORIES=["Sports Training","Coaching Programs","Sports Admissions","Sports Quota Admissions","Summer Camps","Residential Training","Coaching Certifications","Other"];
 const INSTITUTION_CATEGORIES=["Sports Quota Admissions","Degree Programs","Diploma Programs","Sports Certifications","Coaching Certifications","Talent Development Programs","Other"];
 const SESSION_TYPES=["Trial Training","Demonstration Session","Course Orientation","Admission Trial","Workshop Session"];
@@ -42,6 +42,30 @@ check:'M4 12.5l5 5L20 6.5',
 home:'M4 11l8-7 8 7 M6 9.5V20h12V9.5',
 bell:'M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15z M10 21a2.2 2.2 0 0 0 4 0',
 search:'M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12z M15.5 15.5L21 21',
+layout:'M4 4h7v7H4z M13 4h7v4h-7z M13 10h7v10h-7z M4 13h7v7H4z',
+building:'M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16 M2 21h20 M9 7h2 M9 11h2 M9 15h2 M16 10h2v11',
+dumbbell:'M6.5 6.5v11 M3.5 9v6 M17.5 6.5v11 M20.5 9v6 M6.5 12h11',
+grad:'M2 9l10-5 10 5-10 5z M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5 M22 9v5',
+ticket:'M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z M13 5v2 M13 11v2 M13 17v2',
+refresh:'M21 12a9 9 0 1 1-2.6-6.3 M21 4v5h-5',
+message:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+file:'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z M14 3v6h6 M9 13h6 M9 17h6',
+chart:'M3 3v18h18 M8 17V9 M13 17V5 M18 17v-7',
+shield:'M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6z M9 12l2 2 4-4',
+settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z',
+card:'M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M3 10h18',
+phone:'M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
+mail:'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z M3 7l9 6 9-6',
+globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z',
+download:'M12 3v12 M6 10l6 6 6-6 M4 21h16',
+plus:'M12 5v14 M5 12h14',
+pencil:'M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5z',
+trash:'M4 7h16 M9 7V4h6v3 M6 7l1 14h10l1-14 M10 11v6 M14 11v6',
+eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+send:'M22 2L11 13 M22 2l-7 20-4-9-9-4z',
+x:'M6 6l12 12 M18 6L6 18',
+menu:'M4 7h16 M4 12h16 M4 17h16',
+chev:'M6 9l6 6 6-6',
 trophy:'M7 4h10v5a5 5 0 0 1-10 0z M7 5H4a3 3 0 0 0 3.2 4 M17 5h3a3 3 0 0 1-3.2 4 M12 14v4 M8.5 21h7 M12 18c-1.8 0-3 1.2-3.5 3h7C15 19.2 13.8 18 12 18z'};
 const icon=(n,cls="")=>`<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON_PATHS[n]||ICON_PATHS.star}"/></svg>`;
 const thumb=(src,alt="")=>`<img class="row-thumb" src="${src}" alt="${esc(alt)}" loading="lazy">`;
@@ -138,11 +162,11 @@ reviews:[
  {id:"rv4",org:"geethanjali",athlete:"a5",rating:5,text:"Orientation explained degree, labs and scholarships very clearly.",status:"Published",response:"Welcome to Geethanjali!"}
 ],
 notifications:[
- {id:"n1",icon:"✅",title:"Organisation verified",body:"Apex Badminton Academy is Verified and published in discovery.",date:"12/12/2026",read:false},
- {id:"n2",icon:"🎟️",title:"Session registration confirmed",body:"Diya Patel (SAA100231) confirmed for Badminton Trial Training — U16.",date:"12/12/2026",read:false},
- {id:"n3",icon:"📝",title:"Application status updated",body:"Kiran Reddy moved to Shortlisted for Elite Badminton Training Program.",date:"11/12/2026",read:false},
- {id:"n4",icon:"📅",title:"Trial scheduled",body:"Diya Patel trial/interview on 20/12/2026, 7:00 AM at Gachibowli.",date:"11/12/2026",read:true},
- {id:"n5",icon:"💬",title:"New enquiry received",body:"Enquire Now from Diya Patel for Elite Badminton Training Program.",date:"10/12/2026",read:true}
+ {id:"n1",icon:"",title:"Organisation verified",body:"Apex Badminton Academy is Verified and published in discovery.",date:"12/12/2026",read:false},
+ {id:"n2",icon:"",title:"Session registration confirmed",body:"Diya Patel (SAA100231) confirmed for Badminton Trial Training — U16.",date:"12/12/2026",read:false},
+ {id:"n3",icon:"",title:"Application status updated",body:"Kiran Reddy moved to Shortlisted for Elite Badminton Training Program.",date:"11/12/2026",read:false},
+ {id:"n4",icon:"",title:"Trial scheduled",body:"Diya Patel trial/interview on 20/12/2026, 7:00 AM at Gachibowli.",date:"11/12/2026",read:true},
+ {id:"n5",icon:"",title:"New enquiry received",body:"Enquire Now from Diya Patel for Elite Badminton Training Program.",date:"10/12/2026",read:true}
 ],
 staff:[
  {id:"st1",org:"apex",name:"Lakshmi Prasad",role:"Organisation Admin",branch:"All Branches",email:"lakshmi@apex.example",perms:{Profile:true,Programs:true,Sessions:true,Enquiries:true,Applications:true,Attendance:true,Reports:true,Delete:false}},
@@ -155,13 +179,13 @@ events:[
  {id:"ev3",org:"geethanjali",title:"Campus Open Day & Orientation",date:"22/12/2026",venue:"Keesara Main Campus",type:"Course Orientation",status:"Registration Open"}
 ],
 gallery:[
- {org:"apex",label:"Indoor Championship Hall",emoji:"🏸",grad:"grad-academy",kind:"Photo"},
- {org:"apex",label:"Conditioning & Physio Lab",emoji:"💪",grad:"grad-green",kind:"Photo"},
- {org:"apex",label:"Elite Squad Training",emoji:"🎥",grad:"grad-purple",kind:"Video"},
- {org:"apex",label:"Video Analysis Room",emoji:"📹",grad:"grad-navy",kind:"Photo"},
- {org:"geethanjali",label:"Cricket Oval",emoji:"🏏",grad:"grad-green",kind:"Photo"},
- {org:"geethanjali",label:"Sports Science Lab",emoji:"🔬",grad:"grad-institution",kind:"Photo"},
- {org:"geethanjali",label:"Indoor Sports Complex",emoji:"🏟️",grad:"grad-teal",kind:"Video"}
+ {org:"apex",label:"Indoor Championship Hall",emoji:"",grad:"grad-academy",kind:"Photo"},
+ {org:"apex",label:"Conditioning & Physio Lab",emoji:"",grad:"grad-green",kind:"Photo"},
+ {org:"apex",label:"Elite Squad Training",emoji:"",grad:"grad-purple",kind:"Video"},
+ {org:"apex",label:"Video Analysis Room",emoji:"",grad:"grad-navy",kind:"Photo"},
+ {org:"geethanjali",label:"Cricket Oval",emoji:"",grad:"grad-green",kind:"Photo"},
+ {org:"geethanjali",label:"Sports Science Lab",emoji:"",grad:"grad-institution",kind:"Photo"},
+ {org:"geethanjali",label:"Indoor Sports Complex",emoji:"",grad:"grad-teal",kind:"Video"}
 ],
 analytics:{apex:{profileViews:1240,programViews:3860,sessionViews:1520},geethanjali:{profileViews:980,programViews:2740,sessionViews:860}}
 };
@@ -174,7 +198,23 @@ const state={
   dashBranch:{academy:"All",institution:"All"},
   regSession:"s1",
   notifPrefs:{push:true,email:true,inapp:true},
-  wizard:{academy:{step:1,data:{},done:[]},institution:{step:1,data:{},done:[]}},
+  wizard:{
+  academy:{step:1,done:[],data:{name:"Sunrise Sports Academy",orgType:"Sports Academy",year:"2018",website:"sunrisesports.example",
+    description:"Multi-sport academy offering structured badminton and football training with certified coaches, fitness support and tournament exposure for school and college athletes.",
+    email:"hello@sunrisesports.example",mobile:"+91 98765 43210",address:"Plot 42, Sports Nagar, Gachibowli",city:"Hyderabad",state:"Telangana",pin:"500032",
+    sports:"Badminton, Football, Athletics",facilities:"Indoor badminton hall, turf ground, gym, physio room",
+    branches:"Gachibowli Main Branch, Madhapur Branch",coaches:"Head Coach, Senior Coach, Fitness Trainer",
+    regDetails:"REG/TS/2018/0042",affiliation:"District Sports Association affiliated",
+    categories:["Sports Training","Coaching Programs","Summer Camps"],firstProgram:"Elite Badminton Training Program",
+    sessionType:"Trial Training",sessionFee:"Free",feeAmount:""}},
+  institution:{step:1,done:[],data:{name:"Riverdale Institute of Sports Sciences",orgType:"Educational Institution",year:"2012",website:"riverdale-sports.example",
+    description:"Institution offering sports degree, diploma and coaching certification programs with campus training facilities, sports science labs and sports-quota admissions.",
+    email:"admissions@riverdale-sports.example",mobile:"+91 98765 43211",address:"Survey No. 18, University Road, Keesara",city:"Hyderabad",state:"Telangana",pin:"501301",
+    sports:"Cricket, Athletics, Basketball",facilities:"Cricket oval, indoor sports complex, sports science lab, hostel",
+    branches:"Keesara Main Campus, City Campus",coaches:"Professor of Sports Science, Associate Professor, Head Coach",
+    regDetails:"REG/TS/2012/0118",affiliation:"State University affiliated",
+    categories:["Degree Programs","Diploma Programs","Coaching Certifications"],firstProgram:"B.Sc Sports Science",
+    sessionType:"Course Orientation",sessionFee:"Free",feeAmount:""}}},
   searchQ:"",
   heroSlide:0,
   storyIdx:0
@@ -211,7 +251,7 @@ function notify(icon,title,body){
 }
 function updateBell(){const c=DB.notifications.filter(n=>!n.read).length;const el=$("#bellCount");if(el){el.textContent=c;el.style.display=c?"inline-flex":"none";}}
 function emptyState(_i,title,msg,cta=""){return `<div class="card empty"><span class="empty-ic">${icon("search")}</span><h3>${esc(title)}</h3><p>${esc(msg)}</p>${cta}</div>`;}
-function stars(r){if(!r)return "No rating yet";const f=Math.round(r);return "★".repeat(f)+"☆".repeat(5-f)+` ${r.toFixed(1)}`;}
+function stars(r){if(!r)return "No rating yet";const f=Math.round(r);return "".repeat(f)+"".repeat(5-f)+` ${r.toFixed(1)}`;}
 
 /* Modal form builder — every form in the prototype goes through this */
 let modalSubmit=null;
@@ -219,7 +259,7 @@ function openModal(title,bodyHtml,submitLabel,onSubmit){
   modalSubmit=onSubmit;
   $("#modalRoot").innerHTML=`<div class="modal-backdrop" data-action="modal-backdrop"><div class="modal" role="dialog" aria-modal="true" aria-label="${esc(title)}">
     <div class="modal-head"><div><p class="eyebrow">SocioSports Prototype</p><h3 style="font-size:1.35rem">${esc(title)}</h3></div>
-    <button class="modal-close" data-action="modal-close" aria-label="Close">✕</button></div>
+    <button class="modal-close" data-action="modal-close" aria-label="Close"></button></div>
     <form id="modalForm" novalidate>${bodyHtml}
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
       <button type="submit" class="btn btn-primary">${esc(submitLabel)}</button>
@@ -307,11 +347,11 @@ function viewHome(){
   const acadOrgs=orgs.filter(o=>o.type==="academy"),instOrgs=orgs.filter(o=>o.type==="institution");
   const trainProgs=progs.filter(p=>orgById(p.org).type==="academy"),certProgs=progs.filter(p=>orgById(p.org).type==="institution");
   const slides=[
-    {emoji:"🏸",label:"Badminton · Academies & Trials",photo:PHOTOS.Badminton},
-    {emoji:"⚽",label:"Football · Training Programs",photo:PHOTOS.Football},
-    {emoji:"🏏",label:"Cricket · Institutions & Certificates",photo:PHOTOS.Cricket},
-    {emoji:"🏃",label:"Athletics · Sample Sessions",photo:PHOTOS.Athletics},
-    {emoji:"🏀",label:"Basketball · Admissions",photo:PHOTOS.Basketball}
+    {emoji:"",label:"Badminton · Academies & Trials",photo:PHOTOS.Badminton},
+    {emoji:"",label:"Football · Training Programs",photo:PHOTOS.Football},
+    {emoji:"",label:"Cricket · Institutions & Certificates",photo:PHOTOS.Cricket},
+    {emoji:"",label:"Athletics · Sample Sessions",photo:PHOTOS.Athletics},
+    {emoji:"",label:"Basketball · Admissions",photo:PHOTOS.Basketball}
   ];
   const slide=slides[(state.heroSlide||0)%slides.length];
   const audiences=[
@@ -389,7 +429,7 @@ function viewHome(){
         <h3>Build Your Athlete Identity <span class="badge badge-green">Free Forever</span></h3>
         <p class="muted">Your verified digital sports identity for academies, institutions, sponsors, recruiters and colleges. Prototype OTP flow — no real SMS is sent.</p>
         <form id="usidForm" novalidate>
-          ${formGrid(field("name","Full Name","text","",{required:true,placeholder:"Your full name"})+field("email","Email","email","",{required:true,placeholder:"you@example.com"})+field("mobile","Mobile Number","tel","",{required:true,placeholder:"+91 98765 43210"})+field("profession","Profession","select","Athlete",{required:true,options:["Athlete","Coach / Trainer","Student","Working Professional","Other"]}))}
+          ${formGrid(field("name","Full Name","text","Aarav Sharma",{required:true,placeholder:"Your full name"})+field("email","Email","email","aarav.sharma@example.com",{required:true,placeholder:"you@example.com"})+field("mobile","Mobile Number","tel","+91 98765 43210",{required:true,placeholder:"+91 98765 43210"})+field("profession","Profession","select","Athlete",{required:true,options:["Athlete","Coach / Trainer","Student","Working Professional","Other"]}))}
           <div class="field"><label>Profile Image (optional)</label><input type="file" name="photo" accept="image/*"></div>
           <button type="submit" class="btn btn-primary">Get OTP &amp; Create Sports Identity</button>
         </form>
@@ -398,7 +438,7 @@ function viewHome(){
         <h3>Find a Sports Profile</h3>
         <p class="muted">Search verified athlete and trainer profiles by name or USID. Try <strong>SAA100231</strong> or an athlete name from the prototype.</p>
         <form id="findProfileForm" novalidate>
-          <div class="field"><label>Name or USID *</label><input type="search" name="q" placeholder="Search by Name or USID" required><span class="error">Enter a name or USID.</span></div>
+          <div class="field"><label>Name or USID *</label><input type="search" name="q" value="SAA100231" placeholder="Search by Name or USID" required><span class="error">Enter a name or USID.</span></div>
           <button type="submit" class="btn btn-navy">Find Profile</button>
           <a class="btn btn-outline" href="#/champions">View ChampionsBoard</a>
         </form>

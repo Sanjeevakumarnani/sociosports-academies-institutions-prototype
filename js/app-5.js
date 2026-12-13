@@ -42,7 +42,7 @@ document.addEventListener("submit",e=>{
     if(!valid){toast("Please fill name, a valid email and a 10-digit mobile number.","error");return;}
     openModal("Verify OTP — Athlete Identity",`<p>Prototype OTP sent to <strong>${esc(mobile)}</strong>. Enter any 4-digit code to create your sports identity.</p>`+field("otp","OTP","text","",{required:true,placeholder:"1234"}),"Verify & Create USID",data=>{
       if(data.otp.replace(/\D/g,"").length<4){toast("Enter the 4-digit OTP.","error");return;}
-      closeModal();notify("🪪","USID created","Welcome "+name+" ("+prof+"). Your prototype sports identity is ready.");
+      closeModal();notify("","USID created","Welcome "+name+" ("+prof+"). Your prototype sports identity is ready.");
       toast("Welcome "+name+"! Prototype USID identity created.");location.hash="#/discover";
     });
   }

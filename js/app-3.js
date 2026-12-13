@@ -15,7 +15,7 @@ function viewWizard(type,step){
       ["Location",[d.address,d.city,d.state,d.pin].filter(Boolean).join(", ")||"—"],["Sports",d.sports||"—"],["Facilities",d.facilities||"—"],
       ["Registration",d.regDetails||"—"],["Categories",(d.categories||[]).join(", ")||"—"],["First program",d.firstProgram||"—"],
       ["Sample session",(d.sessionType||"—")+" · "+(d.sessionFee||"Free")]];
-    body=`<div class="banner ${isAcad?"grad-academy":"grad-institution"}"><p class="eyebrow">Public Preview</p>
+    body=`<div class="banner photo-banner" style="background-image:linear-gradient(110deg,rgba(6,22,48,.94),rgba(154,52,18,.72)),url(${isAcad?PHOTOS.Badminton:PHOTOS.campus})"><p class="eyebrow">Public Preview</p>
       <h2>${esc(d.name||"Your "+unit)}</h2><p>📍 ${esc(d.city||"City")}, ${esc(d.state||"State")} · ${esc(d.sports||"Sports")}</p></div>
       <dl class="kv" style="margin-top:20px">${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
       <form id="wizardForm" novalidate>
@@ -27,11 +27,17 @@ function viewWizard(type,step){
           <button type="submit" class="btn btn-primary">Submit for Verification</button>
         </div></form>`;
   }
-  return `<section class="section" style="padding-top:34px"><div class="wrap"><div class="card wizard-card">
+  return `<section class="section auth-section"><div class="wrap"><div class="card auth-card wizard-auth">
+    <div class="auth-photo" style="background-image:linear-gradient(180deg,rgba(6,22,48,.25),rgba(6,22,48,.94)),url(${isAcad?PHOTOS.coach:PHOTOS.campus})">
+      <div><p class="eyebrow">List Your Organisation</p><h2>${isAcad?"Grow Your Academy":"Empower Your Institution"}</h2>
+      <p>Register, get verified by Super Admin, then publish ${isAcad?"training programs and trials":"certificate &amp; degree programs"} to athletes in Learn.</p>
+      <div class="auth-steps">${WIZARD_STEPS.map((s,i)=>`<span class="${step===i+1?"on":w.done.includes(i+1)?"done":""}">${i+1}. ${s}</span>`).join("")}</div></div></div>
+    <div class="auth-form">
     <p class="eyebrow">Register ${unit} · Step ${step} of 6</p><h1 style="font-size:2rem">${unit} Registration</h1>
+    <div class="wizard-progress"><div style="width:${Math.round(step/6*100)}%"></div></div>
     <div class="stepper">${WIZARD_STEPS.map((s,i)=>`<a class="step-btn ${step===i+1?"active":w.done.includes(i+1)?"done":""}" href="#/register/${type}/${i+1}">${i+1}. ${s}</a>`).join("")}</div>
     <h3>${WIZARD_STEPS[step-1]}</h3>${body}
-  </div></div></section>`;
+  </div></div></div></section>`;
 }
 function viewSubmitted(type){
   const isAcad=type==="academy";const d=state.wizard[type].data;
@@ -54,7 +60,7 @@ function viewAdmin(){
   const queue=DB.orgs.filter(o=>["Submitted for Verification","Under Review"].includes(o.status));
   const all=DB.orgs;
   return `<section class="section" style="padding-top:34px"><div class="wrap">
-    <p class="eyebrow">Super Admin</p><h1>Verification Queue</h1>
+    <div class="banner photo-banner detail-banner" style="background-image:linear-gradient(100deg,rgba(6,22,48,.96),rgba(10,31,68,.82) 55%,rgba(154,52,18,.58)),url(${PHOTOS.students})"><p class="eyebrow">Super Admin · SocioSports</p><h1>Verification Queue</h1><p>Approve academies and institutions to publish them in athlete discovery.</p></div>
     <div class="kpi-grid">
       <div class="kpi"><b>${all.length}</b><span>Total organisations</span></div>
       <div class="kpi"><b>${queue.length}</b><span>Awaiting verification</span></div>
@@ -105,7 +111,7 @@ function dashSections(type){
 function dashShell(type,section,title,content){
   const org=orgById(DASH_ORG[type]);const t=dashTerms(type);
   return `<section><div class="wrap"><div class="dash-layout">
-    <aside class="sidebar"><h3>${esc(org.name)}<br><span class="badge badge-gold">${esc(org.plan)} Plan</span> ${statusBadge(org.status)}</h3>
+    <aside class="sidebar"><div class="sidebar-org"><img src="${orgPhoto(org)}" alt="${esc(org.name)}"><div><strong>${esc(org.name)}</strong><span>${t.orgLabel} Dashboard</span></div></div><h3><span class="badge badge-gold">${esc(org.plan)} Plan</span> ${statusBadge(org.status)}</h3>
       ${dashSections(type).map(s=>`<a class="${section===s[0]?"active":""}" href="#/dashboard/${type}/${s[0]}">${s[1]}</a>`).join("")}
       <a href="#/org/${org.id}">🌐 Public Profile Preview</a>
       <a href="#/discover">🎓 Athlete Learn View</a>
@@ -187,7 +193,7 @@ function dashProfile(type,org,t){
       <button class="btn btn-primary" type="submit">Save Profile</button>
       <a class="btn btn-outline" href="#/org/${org.id}">Public Profile Preview</a>
     </form></div>
-    <div><div class="banner ${org.grad}"><p class="eyebrow">Public Preview</p><h2>${esc(org.name)}</h2>
+    <div><div class="banner photo-banner" style="background-image:linear-gradient(110deg,rgba(6,22,48,.94),rgba(154,52,18,.70)),url(${orgPhoto(org)})"><p class="eyebrow">Public Preview</p><h2>${esc(org.name)}</h2>
       <p>📍 ${esc(org.area)}, ${esc(org.city)} · ⭐ ${stars(org.rating)} · ${statusBadge(org.status)}</p>
       <div class="chip-row">${org.sports.map(s=>`<span class="badge">${SPORT_EMOJI[s]} ${esc(s)}</span>`).join("")}</div></div>
       <div class="card" style="margin-top:18px"><h3>Profile completeness</h3>
@@ -231,11 +237,11 @@ function dashFacilities(type,org,t){
     </div><p class="muted small">Click a sport to add/remove it from the public profile.</p></div>
   <div class="toolbar"><h3 style="margin:0">Facilities (${org.facilities.length})</h3>
     <button class="btn btn-primary btn-sm" data-action="add-facility" data-type="${type}">+ Add Facility</button></div>
-  <div class="grid grid-3">${org.facilities.map((f,i)=>`<div class="card"><span class="icon-tile">🏟️</span><h3>${esc(f)}</h3>
-    <p class="muted">${esc(org.name)}</p><button class="btn btn-danger btn-xs" data-action="delete-facility" data-type="${type}" data-index="${i}">Remove</button></div>`).join("")}</div>
+  <div class="grid grid-3">${org.facilities.map((f,i)=>`<div class="card photo-card"><div class="photo-head"><img src="${[PHOTOS.stadium,PHOTOS.gym,PHOTOS.training,PHOTOS.campus][i%4]}" alt="${esc(f)}" loading="lazy"></div><div class="photo-body"><h3>${esc(f)}</h3>
+    <p class="muted">${esc(org.name)}</p><button class="btn btn-danger btn-xs" data-action="delete-facility" data-type="${type}" data-index="${i}">Remove</button></div></div>`).join("")}</div>
   <div class="toolbar"><h3 style="margin:0">Gallery (${gallery.filter(g=>g.kind==="Photo").length} Photos · ${gallery.filter(g=>g.kind==="Video").length} Videos)</h3>
     <button class="btn btn-primary btn-sm" data-action="add-media" data-type="${type}">+ Add Photo / Video</button></div>
-  <div class="gallery-grid">${gallery.map(g=>`<div class="gallery-tile ${g.grad}"><span class="big">${g.emoji}</span>${esc(g.label)}<span class="badge">${g.kind}</span></div>`).join("")||emptyState("🖼️","No gallery items","Add photos and videos of your facilities.")}</div>`;
+  <div class="gallery-grid">${gallery.map((g,i)=>`<div class="gallery-tile"><img src="${[PHOTOS.Badminton,PHOTOS.gym,PHOTOS.training,PHOTOS.stadium,PHOTOS.Cricket,PHOTOS.students,PHOTOS.Basketball][i%7]}" alt="${esc(g.label)}" loading="lazy"><div class="gallery-cap"><span>${esc(g.label)}</span><span class="badge">${g.kind}</span></div></div>`).join("")||emptyState("🖼️","No gallery items","Add photos and videos of your facilities.")}</div>`;
 }
 
 function dashPrograms(type,org,t){

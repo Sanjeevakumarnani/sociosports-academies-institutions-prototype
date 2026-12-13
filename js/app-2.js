@@ -79,7 +79,7 @@ function viewLanding(type){
   <section class="section"><div class="wrap">
     <p class="eyebrow">Verified ${isAcad?"Academies":"Institutions"}</p><h2>Discover on SocioSports</h2>
     <div class="grid grid-3">${orgs.map(orgCard).join("")||emptyState("","No verified organisations yet","Verified organisations will appear here.")}</div>
-    <div class="banner photo-banner" style="margin-top:28px;background-image:linear-gradient(110deg,rgba(6,22,48,.95),rgba(154,52,18,.48)),url(${isAcad?PHOTOS.Badminton:PHOTOS.students})"><h2>Ready to ${isAcad?"grow your academy":"empower your institution"}?</h2><p>Subscription plans are structured per SOW. Pricing TBD.</p>
+    <div class="banner photo-banner" style="margin-top:18px;background-image:linear-gradient(110deg,rgba(6,22,48,.95),rgba(154,52,18,.48)),url(${isAcad?PHOTOS.Badminton:PHOTOS.students})"><h2>Ready to ${isAcad?"grow your academy":"empower your institution"}?</h2><p>Subscription plans are structured per SOW. Pricing TBD.</p>
     <a class="btn btn-primary" href="#/register/${type}/1">Register Now</a> <a class="btn btn-glass" href="#/plans">View Plans</a></div>
   </div></section>`;
 }
@@ -176,7 +176,7 @@ function viewDiscover(tab){
     const sess=applyFilters(publicSessions(),"session");
     countLabel=`<strong>${items.length}</strong> programs \u00B7 <strong>${sess.length}</strong> sample sessions`;body=`<div class="grid grid-3">${items.map(programCard).join("")}</div>
     ${items.length?"":emptyState("","No programs match","Try clearing filters.",'<button class="btn btn-primary btn-sm" data-action="clear-filters">Clear Filters</button>')}
-    <h3 style="margin-top:26px">Upcoming Sample Sessions &amp; Trials (${sess.length})</h3>
+    <h3 style="margin-top:18px">Upcoming Sample Sessions &amp; Trials (${sess.length})</h3>
     <div class="grid grid-3">${sess.map(sessionCard).join("")}</div>
     ${sess.length?"":emptyState("","No sessions match","Try clearing filters.")}`;
   }
@@ -208,14 +208,14 @@ function viewOrg(id,tab="overview"){
     <dt>Sports offered</dt><dd>${o.sports.map(s=>`<span class="chip chip-sm">${esc(s)}</span>`).join(" ")}</dd>
     <dt>${unit}</dt><dd>${branches.length?branches.map(b=>esc(b.name)).join(", "):esc(o.area)+", "+esc(o.city)}</dd>
     <dt>Subscription plan</dt><dd>${esc(o.plan)} (Pricing TBD)</dd></dl></div>
-    <h3 style="margin-top:26px">Programs (${progs.length})</h3><div class="grid grid-2">${progs.map(programCard).join("")||emptyState("","No published programs","Programs will appear here when published.")}</div>
-    <h3 style="margin-top:26px">Upcoming Sample Sessions (${sess.length})</h3><div class="grid grid-2">${sess.map(sessionCard).join("")||emptyState("","No upcoming sessions","Sample sessions will appear here when published.")}</div>`;
+    <h3 style="margin-top:18px">Programs (${progs.length})</h3><div class="grid grid-2">${progs.map(programCard).join("")||emptyState("","No published programs","Programs will appear here when published.")}</div>
+    <h3 style="margin-top:18px">Upcoming Sample Sessions (${sess.length})</h3><div class="grid grid-2">${sess.map(sessionCard).join("")||emptyState("","No upcoming sessions","Sample sessions will appear here when published.")}</div>`;
   else if(tab==="programs")body=`<div class="grid grid-2">${progs.map(programCard).join("")||emptyState("","No published programs","Programs will appear here when published.")}</div>`;
   else if(tab==="sessions")body=`<div class="grid grid-2">${sess.map(sessionCard).join("")||emptyState("","No upcoming sessions","Sample sessions will appear here when published.")}</div>`;
   else if(tab==="people")body=coaches.length?`<div class="grid grid-3">${coaches.map(c=>`<div class="card coach-card"><div class="coach-photo"><img src="${photoFor(c.sport)}" alt="${esc(c.sport)}" loading="lazy"></div><span class="avatar coach-avatar">${esc(c.name.split(" ").map(w=>w[0]).slice(0,2).join(""))}</span><h3 style="margin-top:12px">${esc(c.name)}</h3><p class="muted">${esc(c.role)}<br>${esc(c.sport)} · ${esc(c.exp)}<br>${icon("pin")} ${esc(c.branch)}</p></div>`).join("")}</div>`
     :emptyState("","No "+people.toLowerCase()+" listed yet","Profiles will appear here when added by the organisation.");
   else if(tab==="facilities")body=`<div class="grid grid-3">${o.facilities.map((f,i)=>`<div class="card photo-card"><div class="photo-head"><img src="${[PHOTOS.stadium,PHOTOS.gym,PHOTOS.training,PHOTOS.campus][i%4]}" alt="${esc(f)}" loading="lazy"></div><div class="photo-body"><h3>${esc(f)}</h3><p class="muted">${esc(o.name)} facility.</p></div></div>`).join("")}</div>
-    <h3 style="margin-top:28px">Gallery (${gallery.length} item${gallery.length===1?"":"s"})</h3>
+    <h3 style="margin-top:18px">Gallery (${gallery.length} item${gallery.length===1?"":"s"})</h3>
     <div class="gallery-grid">${gallery.map((g,i)=>`<div class="gallery-tile"><img src="${[PHOTOS.Badminton,PHOTOS.gym,PHOTOS.training,PHOTOS.stadium,PHOTOS.Cricket,PHOTOS.students,PHOTOS.Basketball][i%7]}" alt="${esc(g.label)}" loading="lazy"><div class="gallery-cap"><span>${esc(g.label)}</span><span class="badge">${g.kind}</span></div></div>`).join("")||emptyState("","No gallery items","Photos and videos will appear here.")}</div>`;
   else if(tab==="reviews")body=`<div class="card"><h3><span class="stars">${icon("star")} ${stars(o.rating)}</span> · ${revs.length} published review${revs.length===1?"":"s"}</h3>
     <p class="muted small">Only athletes who attended a session or participated in a program can review.</p>
@@ -225,7 +225,7 @@ function viewOrg(id,tab="overview"){
     <dt>Email</dt><dd>${esc(o.email)}</dd><dt>Mobile</dt><dd>${esc(o.mobile)}</dd>
     <dt>Website</dt><dd>${esc(o.website||"—")}</dd><dt>Address</dt><dd>${esc(o.area)}, ${esc(o.city)}, ${esc(o.state)}</dd></dl>
     <div class="chip-row">${enquireButtons(o.id)}</div></div>`;
-  return `<section class="section" style="padding-top:30px"><div class="wrap">
+  return `<section class="section" style="padding-top:22px"><div class="wrap">
     <div class="banner photo-banner detail-banner" style="background-image:linear-gradient(100deg,rgba(6,22,48,.95),rgba(10,31,68,.78) 55%,rgba(154,52,18,.36)),url(${orgPhoto(o)})"><p class="eyebrow">${o.type==="academy"?"Verified Academy":"Verified Institution"}</p>
       <h1>${esc(o.name)}</h1><p>${icon("pin")} ${esc(o.area)}, ${esc(o.city)}, ${esc(o.state)} · <span class="stars">${icon("star")} ${stars(o.rating)}</span> · Since ${o.year}</p>
       <div class="chip-row">${o.sports.map(s=>`<span class="badge">${esc(s)}</span>`).join("")}</div></div>
@@ -234,7 +234,7 @@ function viewOrg(id,tab="overview"){
     <aside class="card sticky-side"><h3>Connect with ${esc(o.name.split(" ")[0])}</h3>
       <p class="muted small">Enquiries use your athlete profile and USID (${athleteById(ME).usid}).</p>
       <div style="display:grid;gap:9px">${enquireButtons(o.id)}</div>
-      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
       <p class="small"><strong>${progs.length}</strong> published programs<br><strong>${sess.length}</strong> upcoming sample sessions<br><strong>${branches.length||1}</strong> ${unit.toLowerCase()}</p>
       <a class="btn btn-navy btn-sm" href="#/discover">Back to Learn</a></aside></div>
   </div></section>`;
@@ -244,10 +244,10 @@ function viewProgram(id){
   const p=programById(id);if(!p)return notFound("Program");
   const o=orgById(p.org);const related=publicSessions().filter(s=>s.org===o.id);
   const left=p.seats-p.filled;
-  return `<section class="section" style="padding-top:30px"><div class="wrap">
+  return `<section class="section" style="padding-top:22px"><div class="wrap">
     <div class="banner photo-banner detail-banner" style="background-image:linear-gradient(100deg,rgba(6,22,48,.95),rgba(10,31,68,.78) 55%,rgba(154,52,18,.36)),url(${photoFor(p.sport)})"><p class="eyebrow">${esc(o.name)} · ${esc(p.category)}</p><h1>${esc(p.title)}</h1>
     <p>${esc(p.sport)} · ${icon("pin")} ${esc(p.branch)}, ${esc(o.city)} · ${statusBadge(p.status)}</p></div>
-    <div class="detail-layout" style="margin-top:24px"><div class="card">
+    <div class="detail-layout" style="margin-top:16px"><div class="card">
       <h3>Program Description</h3><p>${esc(p.desc)}</p>
       <dl class="kv"><dt>Eligibility</dt><dd>${esc(p.eligibility)}</dd><dt>Age group</dt><dd>${esc(p.age)}</dd>
       <dt>Qualification</dt><dd>${esc(p.qualification)}</dd><dt>Duration</dt><dd>${esc(p.duration)} (${esc(p.start)} – ${esc(p.end)})</dd>
@@ -259,7 +259,7 @@ function viewProgram(id){
       <h3>Related Sample Sessions (${related.length})</h3>
       <div class="grid grid-2">${related.map(sessionCard).join("")||emptyState("","No related sessions","Sample sessions from this organisation will appear here.")}</div>
     </div>
-    <aside class="card sticky-side"><p class="eyebrow">Apply</p><div class="fee" style="font-size:1.6rem">${inr(p.fee)} <small>${esc(p.feeNote)}</small></div>
+    <aside class="card sticky-side"><p class="eyebrow">Apply</p><div class="fee" style="font-size:1.4rem">${inr(p.fee)} <small>${esc(p.feeNote)}</small></div>
       <p class="muted small">${left>0?left+" seats left":"Seats full"} · Deadline ${esc(p.deadline)}</p>
       <div style="display:grid;gap:9px">
         <button class="btn btn-primary" data-action="apply" data-id="${p.id}" ${p.status==="Full"?"disabled":""}>${p.status==="Full"?"Applications Full":"Apply Now"}</button>
@@ -272,10 +272,10 @@ function viewSession(id){
   const o=orgById(s.org);const regs=sessionRegs(s.id);
   const confirmed=regs.filter(r=>r.status==="Confirmed").length;const left=Math.max(0,s.capacity-confirmed);
   const mine=regs.find(r=>r.athlete===ME&&r.status!=="Cancelled");
-  return `<section class="section" style="padding-top:30px"><div class="wrap">
+  return `<section class="section" style="padding-top:22px"><div class="wrap">
     <div class="banner photo-banner detail-banner" style="background-image:linear-gradient(100deg,rgba(6,22,48,.95),rgba(10,31,68,.78) 55%,rgba(154,52,18,.36)),url(${photoFor(s.sport)})"><p class="eyebrow">${esc(o.name)} · ${esc(s.type)}</p><h1>${esc(s.title)}</h1>
     <p>${esc(s.sport)} · ${icon("cal")} ${esc(s.date)} · ${icon("clock")} ${esc(s.start)}–${esc(s.end)}</p></div>
-    <div class="detail-layout" style="margin-top:24px"><div class="card">
+    <div class="detail-layout" style="margin-top:16px"><div class="card">
       <h3>Session Description</h3><p>${esc(s.desc)}</p>
       <dl class="kv"><dt>Venue</dt><dd>${esc(s.branch)}, ${esc(o.city)}</dd><dt>Coach / trainer / faculty</dt><dd>${esc(s.coach)}</dd>
       <dt>Eligibility</dt><dd>${esc(s.eligibility)}</dd><dt>Age group</dt><dd>${esc(s.age)}</dd>
@@ -284,7 +284,7 @@ function viewSession(id){
       <dt>Contact person</dt><dd>${esc(s.contact)}</dd></dl>
       ${mine?`<div class="notice notice-green">You are registered for this session. Status: <strong>${esc(mine.status)}</strong>. <a href="#/my-registrations">View My Registrations</a></div>`:""}
     </div>
-    <aside class="card sticky-side"><p class="eyebrow">Register</p><div class="fee" style="font-size:1.6rem">${inr(s.fee)}</div>
+    <aside class="card sticky-side"><p class="eyebrow">Register</p><div class="fee" style="font-size:1.4rem">${inr(s.fee)}</div>
       <p class="muted small">${left} seats available · Deadline ${esc(s.deadline)}<br>Registration uses your athlete account and USID ${athleteById(ME).usid}.</p>
       <div style="display:grid;gap:9px">
         <button class="btn btn-primary" data-action="register-session" data-id="${s.id}">${mine?"Already Registered":left>0?"Register Now":"Join Waitlist"}</button>
@@ -296,7 +296,7 @@ function notFound(what){return `<section class="section"><div class="wrap">${emp
 
 function viewMyRegistrations(){
   const mine=DB.registrations.filter(r=>r.athlete===ME);
-  return `<section class="section" style="padding-top:34px"><div class="wrap">
+  return `<section class="section" style="padding-top:24px"><div class="wrap">
     <div class="banner photo-banner page-banner" style="background-image:linear-gradient(100deg,rgba(6,22,48,.95),rgba(10,31,68,.80) 55%,rgba(154,52,18,.36)),url(${PHOTOS.Football})"><p class="eyebrow">Athlete Account · ${athleteById(ME).usid}</p><h1>My Registrations / My Sessions</h1><p>Sample sessions and trials you registered for with your USID.</p></div>
     ${mine.length?`<div class="table-wrap"><table><thead><tr><th>Session</th><th>Organisation</th><th>Date & Venue</th><th>Status</th><th>Attendance</th><th>Actions</th></tr></thead><tbody>
     ${mine.map(r=>{const s=sessionById(r.session),o=orgById(s.org);return `<tr><td><a href="#/session/${s.id}"><strong>${esc(s.title)}</strong></a><br><span class="badge">${esc(s.type)}</span></td>
@@ -308,7 +308,7 @@ function viewMyRegistrations(){
 }
 function viewMyApplications(){
   const mine=DB.applications.filter(a=>a.athlete===ME);
-  return `<section class="section" style="padding-top:34px"><div class="wrap">
+  return `<section class="section" style="padding-top:24px"><div class="wrap">
     <div class="banner photo-banner page-banner" style="background-image:linear-gradient(100deg,rgba(6,22,48,.95),rgba(10,31,68,.80) 55%,rgba(154,52,18,.36)),url(${PHOTOS.students})"><p class="eyebrow">Athlete Account · ${athleteById(ME).usid}</p><h1>My Applications</h1><p>Track program applications, trial schedules and admission status.</p></div>
     ${mine.length?`<div class="table-wrap"><table><thead><tr><th>Program</th><th>Organisation</th><th>Applied</th><th>Status</th><th>Schedule</th><th>Actions</th></tr></thead><tbody>
     ${mine.map(a=>{const o=orgById(a.org);const p=DB.programs.find(x=>x.title===a.program);return `<tr><td><strong>${esc(a.program)}</strong><br><span class="muted small">${esc(a.branch)}</span></td>
@@ -321,24 +321,24 @@ function viewMyApplications(){
 }
 function viewNotifications(){
   const unread=DB.notifications.filter(n=>!n.read).length;
-  return `<section class="section" style="padding-top:34px"><div class="wrap">
+  return `<section class="section" style="padding-top:24px"><div class="wrap">
     <div class="banner photo-banner page-banner" style="background-image:linear-gradient(100deg,rgba(6,22,48,.95),rgba(10,31,68,.80) 55%,rgba(154,52,18,.36)),url(${PHOTOS.stadium})"><p class="eyebrow">Notifications</p><h1>Notifications (${unread} unread)</h1><p>Approval, registration, application and admission updates.</p></div>
     <div class="toolbar"><span class="muted">Approval, publication, registration, application, trial and admission updates.</span>
     <span class="right"><button class="btn btn-outline btn-sm" data-action="mark-all-read">Mark All Read</button></span></div>
     <div class="card">${DB.notifications.map(n=>`<div class="notif-item ${n.read?"":"unread"}"><span class="notif-ic">${icon("bell")}</span>
       <div style="flex:1"><strong>${esc(n.title)}</strong> <span class="muted small">· ${esc(n.date)}</span><p style="margin:4px 0">${esc(n.body)}</p></div>
       ${n.read?'<span class="badge">Read</span>':`<button class="btn btn-ghost btn-xs" data-action="mark-read" data-id="${n.id}">Mark Read</button>`}</div>`).join("")||emptyState("","No notifications","Updates will appear here.")}</div>
-    <div class="card" style="margin-top:20px"><h3>Notification Preferences</h3>
+    <div class="card" style="margin-top:14px"><h3>Notification Preferences</h3>
       ${[["push","Push notifications"],["email","Email notifications"],["inapp","In-app notifications"]].map(p=>`<div class="switch-line"><span><strong>${p[1]}</strong></span>
       <label class="toggle"><input type="checkbox" data-pref="${p[0]}" ${state.notifPrefs[p[0]]?"checked":""} aria-label="${p[1]}"><span class="track"></span></label></div>`).join("")}
     </div></div></section>`;
 }
 function viewChampions(){
   const rows=[...DB.athletes].sort((a,b)=>a.name.localeCompare(b.name));
-  return `<section class="section" style="padding-top:34px"><div class="wrap">
+  return `<section class="section" style="padding-top:24px"><div class="wrap">
     <div class="banner photo-banner detail-banner" style="background-image:linear-gradient(100deg,rgba(6,22,48,.96),rgba(10,31,68,.80) 55%,rgba(154,52,18,.36)),url(${PHOTOS.medal})"><p class="eyebrow">Elite Champions Board</p><h1>ChampionsBoard</h1>
     <p>Verified athlete registry preview using prototype athlete data. Search by name or USID from the header.</p></div>
-    <div class="table-wrap" style="margin-top:24px"><table><thead><tr><th>Athlete</th><th>USID</th><th>Sport</th><th>City</th><th>Achievements</th><th>Action</th></tr></thead><tbody>
+    <div class="table-wrap" style="margin-top:16px"><table><thead><tr><th>Athlete</th><th>USID</th><th>Sport</th><th>City</th><th>Achievements</th><th>Action</th></tr></thead><tbody>
     ${rows.map(a=>`<tr><td><span class="avatar" style="width:36px;height:36px;font-size:.85rem">${esc(a.name[0])}</span> <strong>${esc(a.name)}</strong></td>
       <td><span class="badge badge-blue">${esc(a.usid)}</span></td><td>${esc(a.sport)}</td><td>${esc(a.city)}</td><td>${esc(a.achievements)}</td>
       <td><button class="btn btn-ghost btn-xs" data-action="view-athlete" data-id="${a.id}">View Profile</button></td></tr>`).join("")}
@@ -349,12 +349,12 @@ function viewSearch(){
   const athletes=DB.athletes.filter(a=>(a.name+" "+a.usid+" "+a.sport).toLowerCase().includes(q));
   const orgs=publicOrgs().filter(o=>(o.name+" "+o.city+" "+o.sports.join(" ")).toLowerCase().includes(q));
   const progs=publicPrograms().filter(p=>(p.title+" "+p.sport+" "+p.category).toLowerCase().includes(q));
-  return `<section class="section" style="padding-top:34px"><div class="wrap">
+  return `<section class="section" style="padding-top:24px"><div class="wrap">
     <div class="banner photo-banner page-banner" style="background-image:linear-gradient(100deg,rgba(6,22,48,.95),rgba(10,31,68,.80) 55%,rgba(154,52,18,.36)),url(${PHOTOS.Athletics})"><p class="eyebrow">Search</p><h1>Results for “${esc(state.searchQ)}”</h1><p>Athletes by name or USID, organisations and programs.</p></div>
     <p class="muted">${athletes.length} athlete profile(s) · ${orgs.length} organisation(s) · ${progs.length} program(s) in prototype data.</p>
     ${athletes.length?`<h3>Athletes by Name / USID</h3><div class="grid grid-3">${athletes.map(a=>`<div class="card card-hover photo-card"><div class="photo-head"><img src="${photoFor(a.sport,a.id)}" alt="${esc(a.sport)}" loading="lazy"><span class="listing-sport">${esc(a.sport)}</span></div><div class="photo-body"><span class="avatar coach-avatar" style="margin:-46px 0 6px 0">${esc(a.name[0])}</span><h3>${esc(a.name)}</h3><p class="muted"><span class="badge badge-blue">${esc(a.usid)}</span> ${icon("pin")} ${esc(a.city)}<br>${esc(a.achievements)}</p><button class="btn btn-primary btn-sm" data-action="view-athlete" data-id="${a.id}">View Profile</button></div></div>`).join("")}</div>`:""}
-    ${orgs.length?`<h3 style="margin-top:28px">Organisations</h3><div class="grid grid-3">${orgs.map(orgCard).join("")}</div>`:""}
-    ${progs.length?`<h3 style="margin-top:28px">Programs</h3><div class="grid grid-3">${progs.map(programCard).join("")}</div>`:""}
+    ${orgs.length?`<h3 style="margin-top:18px">Organisations</h3><div class="grid grid-3">${orgs.map(orgCard).join("")}</div>`:""}
+    ${progs.length?`<h3 style="margin-top:18px">Programs</h3><div class="grid grid-3">${progs.map(programCard).join("")}</div>`:""}
     ${!athletes.length&&!orgs.length&&!progs.length?emptyState("","No results found","Try an athlete name, USID (e.g. SAA100231), sport, city or organisation name.",'<a class="btn btn-primary" href="#/discover">Browse Learn</a>'):""}
   </div></section>`;
 }
@@ -364,7 +364,7 @@ function viewPlans(){
     {name:"Pro",price:"Pricing TBD",featured:true,features:["Multiple programs and batches","Advanced enquiry management","Application management","Sample session management","Advanced analytics","Featured profile / program options"],cta:"Choose Pro (Prototype)"},
     {name:"Enterprise",price:"Pricing TBD",features:["Multiple branches / campuses","Multiple staff accounts","Advanced reports","Bulk management","Custom integrations"],cta:"Choose Enterprise (Prototype)"}
   ];
-  return `<section class="section" style="padding-top:30px"><div class="wrap">
+  return `<section class="section" style="padding-top:22px"><div class="wrap">
     <div class="section-head"><p class="eyebrow">Subscription &amp; Monetisation · SOW §12</p><h1>Plans for Academies &amp; Institutions</h1>
     <p style="max-width:760px;margin:0 auto">Plan structure and limits follow the SOW. Pricing, plan limits and payment integration are to be finalised separately — no prices are invented in this prototype.</p></div>
     <div class="grid grid-3">${plans.map(p=>`<div class="card price-card ${p.featured?"featured":""}">
@@ -383,7 +383,7 @@ function viewLogin(){
       <div><p class="eyebrow">SocioSports Business Center</p><h2>Grow Your Academy &amp; Institution</h2>
       <p>Publish programs and trials, manage enquiries, applications and admissions — integrated with the athlete app.</p></div></div>
     <div class="auth-form">
-    <p class="eyebrow">Business Center</p><h1 style="font-size:2rem">Login</h1>
+    <p class="eyebrow">Business Center</p><h1 style="font-size:1.7rem">Login</h1>
     <p class="muted">Prototype login — no real credentials are checked. Choose a role to enter the demo.</p>
     <form id="loginForm" novalidate>
       ${field("identity","Email or Mobile Number","text","admin@apexbadminton.example",{required:true,placeholder:"you@example.com or +91 …"})}

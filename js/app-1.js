@@ -417,7 +417,7 @@ function viewHome(){
     <div class="grid grid-3">${sess.slice(0,3).map(sessionCard).join("")}</div>
     <div class="toolbar"><h3 style="margin:0">Verified academies &amp; institutions</h3><a class="btn btn-ghost btn-sm" href="#/discover/orgs">All organisations →</a></div>
     <div class="grid grid-3">${orgs.slice(0,3).map(orgCard).join("")}</div>
-    <div class="grid grid-2" style="margin-top:26px">
+    <div class="grid grid-2" style="margin-top:18px">
       <div class="card photo-card"><div class="photo-head tall"><img src="${PHOTOS.coach}" alt="Grow Your Academy" loading="lazy"></div><div class="photo-body"><h3>Grow Your Academy</h3><p class="muted">Publish training programs and trials, manage registrations, attendance, enquiries and admissions from the Business Center dashboard.</p><a class="btn btn-primary btn-sm" href="#/register/academy/1">Register Your Academy</a> <a class="btn btn-outline btn-sm" href="#/academies">Explore Academy Features</a></div></div>
       <div class="card photo-card"><div class="photo-head tall"><img src="${PHOTOS.students}" alt="Empower Your Institution" loading="lazy"></div><div class="photo-body"><h3>Empower Your Institution</h3><p class="muted">Publish certificate and degree programs, run orientations, and manage applications, admissions and analytics across campuses.</p><a class="btn btn-primary btn-sm" href="#/register/institution/1">Register Your Institution</a> <a class="btn btn-outline btn-sm" href="#/institutions">Explore Institution Features</a></div></div>
     </div>
@@ -494,7 +494,7 @@ function viewHome(){
     <div class="grid grid-4">
       ${[["1","Professional History","Build your verified USID profile with achievements and training history."],["2","Connect Each Other","Connect with athletes, coaches, academies and institutions."],["3","Book & Participate","Register for sample sessions, trials, events and programs."],["4","Jobs & Income Opportunities","Apply for sports jobs, admissions and career opportunities."]].map(s=>`<div class="card step-card"><span class="step-num">${s[0]}</span><h3>${s[1]}</h3><p class="muted">${s[2]}</p></div>`).join("")}
     </div>
-    <div class="card" style="margin-top:22px"><h3>Academies &amp; Institutions Journey</h3>
+    <div class="card" style="margin-top:14px"><h3>Academies &amp; Institutions Journey</h3>
       <div class="journey">${["Discover in Learn","View Profile & Programs","Join Sample Session / Trial","Enquire or Apply with USID","Track Admission"].map((s,i)=>`<span class="journey-step"><b>${i+1}</b>${s}</span>${i<4?'<span class="journey-arrow">→</span>':""}`).join("")}</div>
       <a class="btn btn-primary btn-sm" href="#/discover">Start in Learn</a> <a class="btn btn-outline btn-sm" href="#/my-applications">My Applications</a> <a class="btn btn-outline btn-sm" href="#/my-registrations">My Registrations</a>
     </div>
@@ -507,7 +507,7 @@ function viewHome(){
       <div class="card card-hover photo-card"><div class="photo-head tall"><img src="${PHOTOS.boxing}" alt="Trainer Ecosystem" loading="lazy"></div><div class="photo-body"><h3>Trainer Ecosystem</h3><p class="muted">Certified coaches and trainers linked to academies and institutions.</p><a class="btn btn-ghost btn-sm" href="#/info/coaches">Find Coaches →</a></div></div>
       <div class="card card-hover photo-card"><div class="photo-head tall"><img src="${PHOTOS.medal}" alt="Athlete Ecosystem" loading="lazy"></div><div class="photo-body"><h3>Athlete Ecosystem</h3><p class="muted">Verified USID profiles, ChampionsBoard, trials and admissions.</p><a class="btn btn-ghost btn-sm" href="#/info/athletes">For Athletes →</a></div></div>
     </div>
-    <div class="grid grid-4" style="margin-top:20px">
+    <div class="grid grid-4" style="margin-top:14px">
       ${[["bell","Connect Instantly"],["trophy","Achieve Goals"],["cal","Grow Faster"],["search","Get Discovered"]].map(m=>`<div class="card center mini-card"><span class="icon-tile">${icon(m[0])}</span><h3>${m[1]}</h3></div>`).join("")}
     </div>
   </div></section>
@@ -520,7 +520,7 @@ function viewHome(){
   <section class="section section-white"><div class="wrap">
     <div class="section-head"><p class="eyebrow">Press &amp; Media</p><h2>As Seen In</h2></div>
     <div class="grid grid-3 press-grid">${press.map(p=>`<div class="card press-card">${esc(p)}</div>`).join("")}</div>
-    <div class="banner photo-banner" style="margin-top:28px;background-image:linear-gradient(110deg,rgba(6,22,48,.95),rgba(10,31,68,.78) 55%,rgba(154,52,18,.48)),url(${PHOTOS.stadium})"><p class="eyebrow">Academies &amp; Institutions</p><h2>List Your Organisation on SocioSports</h2><p>Register, get verified by Super Admin, publish programs and sample sessions, and receive athlete enquiries and applications. Subscription plans structured per SOW — Pricing TBD.</p><a class="btn btn-primary" href="#/register/academy/1">Register Your Academy</a> <a class="btn btn-outline" href="#/register/institution/1">Register Your Institution</a> <a class="btn btn-glass" href="#/plans">View Plans</a></div>
+    <div class="banner photo-banner" style="margin-top:18px;background-image:linear-gradient(110deg,rgba(6,22,48,.95),rgba(10,31,68,.78) 55%,rgba(154,52,18,.48)),url(${PHOTOS.stadium})"><p class="eyebrow">Academies &amp; Institutions</p><h2>List Your Organisation on SocioSports</h2><p>Register, get verified by Super Admin, publish programs and sample sessions, and receive athlete enquiries and applications. Subscription plans structured per SOW — Pricing TBD.</p><a class="btn btn-primary" href="#/register/academy/1">Register Your Academy</a> <a class="btn btn-outline" href="#/register/institution/1">Register Your Institution</a> <a class="btn btn-glass" href="#/plans">View Plans</a></div>
   </div></section>`;
 }
 

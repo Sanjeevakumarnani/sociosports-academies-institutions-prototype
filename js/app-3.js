@@ -44,7 +44,7 @@ function viewSubmitted(type){
   return `<section class="section auth-section"><div class="wrap"><div class="card wizard-card center submitted-card">
     <div class="submitted-photo" style="background-image:linear-gradient(180deg,rgba(6,22,48,.15),rgba(6,22,48,.88)),url(${isAcad?PHOTOS.Badminton:PHOTOS.campus})"><span class="success-icon">${icon("check")}</span></div>
     <p class="eyebrow">Submitted for Verification</p>
-    <h1 style="font-size:2rem">${esc(d.name||(isAcad?"Your Academy":"Your Institution"))}</h1>
+    <h1 style="font-size:1.7rem">${esc(d.name||(isAcad?"Your Academy":"Your Institution"))}</h1>
     <p class="muted">Your ${isAcad?"academy":"institution"} profile has been submitted for verification in this prototype.
     Status: ${statusBadge("Submitted for Verification")}</p>
     <p>Next steps: Super Admin reviews documents → organisation becomes Verified → publish profile, programs and sample sessions → visible to athletes in Learn.</p>
@@ -59,7 +59,7 @@ function viewSubmitted(type){
 function viewAdmin(){
   const queue=DB.orgs.filter(o=>["Submitted for Verification","Under Review"].includes(o.status));
   const all=DB.orgs;
-  return `<section class="section" style="padding-top:34px"><div class="wrap">
+  return `<section class="section" style="padding-top:24px"><div class="wrap">
     <div class="banner photo-banner detail-banner" style="background-image:linear-gradient(100deg,rgba(6,22,48,.96),rgba(10,31,68,.82) 55%,rgba(154,52,18,.36)),url(${PHOTOS.students})"><p class="eyebrow">Super Admin · SocioSports</p><h1>Verification Queue</h1><p>Approve academies and institutions to publish them in athlete discovery.</p></div>
     <div class="kpi-grid">
       <div class="kpi"><b>${all.length}</b><span>Total organisations</span></div>
@@ -119,7 +119,7 @@ function dashShell(type,section,title,content){
     </aside>
     <div class="dash-main">
       <div class="dash-head"><div><p class="eyebrow">${t.orgLabel} Management Dashboard · Prototype</p>
-      <h1 style="font-size:2rem;margin:0">${esc(title)}</h1></div>
+      <h1 style="font-size:1.7rem;margin:0">${esc(title)}</h1></div>
       <div class="chip-row" style="margin:0">
         <a class="btn btn-ghost btn-sm" href="#/dashboard/${type}/sessions">+ Create Sample Session</a>
         <a class="btn btn-outline btn-sm" href="#/org/${org.id}">Public Preview</a>
@@ -172,7 +172,7 @@ function dashOverview(type,org,t){
       <button class="btn btn-primary btn-sm" type="submit">Search</button></div></form>
       <div id="athleteSearchResult" style="margin-top:14px"><p class="muted small">Search prototype athlete profiles by name or USID.</p></div></div>
   </div>
-  <h3 style="margin-top:26px">Upcoming Sample Sessions (${upcoming.length})${sel!=="All"?" — "+esc(sel):""}</h3>
+  <h3 style="margin-top:18px">Upcoming Sample Sessions (${upcoming.length})${sel!=="All"?" — "+esc(sel):""}</h3>
   ${upcoming.length?`<div class="table-wrap"><table><thead><tr><th>Session</th><th>Type</th><th>Date</th><th>${t.unit}</th><th>Fee</th><th>Status</th><th>Actions</th></tr></thead><tbody>
     ${upcoming.map(s=>`<tr><td><strong>${esc(s.title)}</strong></td><td>${esc(s.type)}</td><td>${esc(s.date)} ${esc(s.start)}</td><td>${esc(s.branch)}</td><td>${inr(s.fee)}</td><td>${statusBadge(s.status)}</td>
     <td><div class="row-actions"><a class="btn btn-ghost btn-xs" href="#/session/${s.id}">Public View</a>

@@ -17,7 +17,7 @@ function dashVerification(type,org,t){
       <a class="btn btn-outline btn-sm" href="#/admin">Super Admin Queue</a>
       ${isPublicOrg(org)?`<a class="btn btn-primary btn-sm" href="#/org/${org.id}">View Public Profile</a>`:'<span class="badge badge-orange">Not visible in public discovery</span>'}
     </div></div>
-  <div class="card" style="margin-top:20px"><h3>Audit History (prototype)</h3>
+  <div class="card" style="margin-top:14px"><h3>Audit History (prototype)</h3>
     <ul class="audit-list"><li>${icon("check","ic-check")} Profile submitted for verification</li><li>${icon("check","ic-check")} Documents reviewed by Super Admin</li>
     <li>${icon(org.status==="Verified"?"check":"clock","ic-check")} ${org.status==="Verified"?"Verified and published in discovery":org.status==="Rejected"?"Rejected — reason shared with organisation":org.status==="Suspended"?"Suspended — removed from public discovery":"Awaiting Super Admin decision"}</li></ul></div>`;
 }
@@ -63,7 +63,7 @@ function dashSettings(type,org,t){
   <div class="card"><h3>Notification Preferences</h3>
     ${[["push","Push notifications"],["email","Email notifications"],["inapp","In-app notifications"]].map(p=>`<div class="switch-line"><span><strong>${p[1]}</strong></span>
       <label class="toggle"><input type="checkbox" data-pref="${p[0]}" ${state.notifPrefs[p[0]]?"checked":""} aria-label="${p[1]}"><span class="track"></span></label></div>`).join("")}
-    <h3 style="margin-top:22px">Account</h3>
+    <h3 style="margin-top:14px">Account</h3>
     <div class="chip-row"><a class="btn btn-outline btn-sm" href="#/dashboard/${type}/staff">Staff &amp; Permissions</a>
     <a class="btn btn-outline btn-sm" href="#/dashboard/${type}/subscription">Subscription</a>
     <button class="btn btn-danger btn-sm" data-action="logout">Logout (Prototype)</button></div></div></div>`;

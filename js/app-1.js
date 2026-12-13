@@ -27,12 +27,57 @@ const PHOTOS={
  football2:U("photo-1553778263-73a83bab9b0c"),cricket2:U("photo-1624526267942-ab0ff8a3e972"),
  badminton2:U("photo-1613918431703-aa50889e3be9"),basketball2:U("photo-1519861531473-9200262188bf"),
  tennis2:U("photo-1595435934249-5df7ed86e1c0"),swimming2:U("photo-1438029071396-1e831a7fa6d8"),
- boxing:U("photo-1549719386-74dfcbf7dbed"),cycle:U("photo-1517649763962-0c623066013b")
+ boxing:U("photo-1549719386-74dfcbf7dbed"),cycle:U("photo-1517649763962-0c623066013b"),
+ campus2:U("photo-1562774053-701939374585"),campus3:U("photo-1498243691581-b145c3f54a5a"),
+ classroom:U("photo-1509062522246-3755977927d7"),lecture:U("photo-1524178232363-1fb2b075b655"),
+ library:U("photo-1507842217343-583bb7270b66"),lab:U("photo-1532094349884-543bc11b234d"),
+ graduation:U("photo-1523580494863-6f3031224c94"),students2:U("photo-1522202176988-66273c2fd55f"),
+ hostel:U("photo-1555854877-bab0e564b8d5"),physio:U("photo-1544161515-4ab6ce6db874"),
+ rehab:U("photo-1576091160399-112ba8d25d1d"),video:U("photo-1574717024653-61fd2cf4d44d"),
+ analytics:U("photo-1551288049-bebda4e38f71"),strength:U("photo-1517836357463-d25dfeac3438"),
+ mat:U("photo-1555597673-b21d5c935865"),workshop:U("photo-1552664730-d307ca884978"),
+ conference:U("photo-1475721027785-f74eccf877e2"),study:U("photo-1456513080510-7bf3a84b82f8")
 };
 const PHOTO_ALT={Badminton:PHOTOS.badminton2,Cricket:PHOTOS.cricket2,Football:PHOTOS.football2,Athletics:PHOTOS.track,Swimming:PHOTOS.swimming2,Basketball:PHOTOS.basketball2,Tennis:PHOTOS.tennis2,Kabaddi:PHOTOS.boxing};
 const photoFor=(sport,seed="")=>{const base=PHOTOS[sport]||PHOTOS.stadium;if(!seed)return base;
   let h=0;for(const c of String(seed))h=(h*31+c.charCodeAt(0))>>>0;return h%2?(PHOTO_ALT[sport]||base):base;};
-const orgPhoto=o=>photoFor(o.sports[0],o.id);
+const ORG_PHOTOS={apex:PHOTOS.Badminton,strike:PHOTOS.Football,sprint:PHOTOS.track,geethanjali:PHOTOS.campus,cityuni:PHOTOS.campus2,newstar:PHOTOS.cricket2,valley:PHOTOS.campus3};
+const orgPhoto=o=>ORG_PHOTOS[o.id]||(o.type==="institution"?PHOTOS.campus:photoFor(o.sports[0],o.id));
+const orgAlt=o=>o.type==="institution"?o.name+" campus building and students":o.name+" "+o.sports[0].toLowerCase()+" training";
+function programPhoto(p){const o=typeof orgById==="function"?orgById(p.org):null;
+ if(o&&o.type==="institution"){if(/Degree/.test(p.category))return PHOTOS.lecture;if(/Diploma/.test(p.category))return PHOTOS.students2;if(/Certification/.test(p.category))return PHOTOS.classroom;return PHOTOS.graduation;}
+ if(/Quota|Guidance/.test(p.category+p.title))return PHOTOS.study;return photoFor(p.sport,p.id);}
+function sessionPhoto(s){if(s.type==="Course Orientation")return PHOTOS.lecture;if(s.type==="Workshop Session")return PHOTOS.workshop;if(s.type==="Demonstration Session")return photoFor(s.sport,s.id+"demo");return photoFor(s.sport,s.id);}
+function facilityPhoto(label,org){const f=String(label).toLowerCase();
+ if(/badminton|indoor hall|championship/.test(f))return PHOTOS.Badminton;
+ if(/cricket|oval|nets/.test(f))return PHOTOS.Cricket;
+ if(/football|turf/.test(f))return PHOTOS.Football;
+ if(/physio|recovery|conditioning/.test(f))return PHOTOS.physio;
+ if(/track|athletic/.test(f))return PHOTOS.track;
+ if(/pool|aquatic|swim/.test(f))return PHOTOS.Swimming;
+ if(/basketball|arena/.test(f))return PHOTOS.Basketball;
+ if(/tennis/.test(f))return PHOTOS.Tennis;
+ if(/kabaddi|mat/.test(f))return PHOTOS.mat;
+ if(/classroom/.test(f))return PHOTOS.classroom;
+ if(/video|analysis/.test(f))return PHOTOS.video;
+ if(/science lab|lab/.test(f))return PHOTOS.lab;
+ if(/hostel|mess/.test(f))return PHOTOS.hostel;
+ if(/gym|strength/.test(f))return PHOTOS.strength;
+ if(/classroom/.test(f))return PHOTOS.classroom;
+ if(/library/.test(f))return PHOTOS.library;
+ if(/indoor sports complex|complex/.test(f))return PHOTOS.Basketball;
+ return org?orgPhoto(org):PHOTOS.stadium;}
+function galleryPhoto(g){const org=typeof orgById==="function"?orgById(g.org):null;const f=String(g.label).toLowerCase();
+ if(/pool|aquatic|swim/.test(f))return PHOTOS.Swimming;
+ if(/campus building|university campus|college campus/.test(f))return org?orgPhoto(org):PHOTOS.campus;
+ if(/lecture/.test(f))return PHOTOS.lecture;
+ if(/graduation|degree/.test(f))return PHOTOS.graduation;
+ if(/elite squad|training/.test(f))return org?photoFor(org.sports[0],g.label):PHOTOS.training;
+ if(/campus|students|classroom|library/.test(f))return PHOTOS.students2;
+ return facilityPhoto(g.label,org);}
+const COACH_PHOTOS={co1:"photo-1507003211169-0a1dd7228f2d",co2:"photo-1494790108377-be9c29b29330",co3:"photo-1500648767791-00dcc994a43e",co4:"photo-1438761681033-6461ffad8d80",f1:"photo-1573496359142-b8d87734a5a2",f2:"photo-1472099645785-5658abf4ff4e",f3:"photo-1544005313-94ddf0286df2"};
+const coachPhoto=c=>U(COACH_PHOTOS[c.id]||"photo-1560250097-0b93528c311a");
+function branchPhoto(b){const org=typeof orgById==="function"?orgById(b.org):null;if(org&&org.type==="institution")return /city/i.test(b.name)?PHOTOS.campus2:PHOTOS.campus;return facilityPhoto(b.facilities||b.sports,org);}
 const ICON_PATHS={pin:'M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
 star:'M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z',
 users:'M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M2.5 20c.8-3.4 3-5 5.5-5s4.7 1.6 5.5 5 M16 4.6a3.5 3.5 0 0 1 0 6.3 M17.5 15.2c2 .6 3.4 2.1 4 4.8',
@@ -186,7 +231,21 @@ gallery:[
  {org:"apex",label:"Video Analysis Room",emoji:"",grad:"grad-navy",kind:"Photo"},
  {org:"geethanjali",label:"Cricket Oval",emoji:"",grad:"grad-green",kind:"Photo"},
  {org:"geethanjali",label:"Sports Science Lab",emoji:"",grad:"grad-institution",kind:"Photo"},
- {org:"geethanjali",label:"Indoor Sports Complex",emoji:"",grad:"grad-teal",kind:"Video"}
+ {org:"geethanjali",label:"Indoor Sports Complex",emoji:"",grad:"grad-teal",kind:"Video"},
+ {org:"geethanjali",label:"Campus Students & Library",emoji:"",grad:"grad-institution",kind:"Photo"},
+ {org:"geethanjali",label:"Degree Graduation Day",emoji:"",grad:"grad-navy",kind:"Photo"},
+ {org:"strike",label:"Football Turf Training",emoji:"",grad:"grad-green",kind:"Photo"},
+ {org:"strike",label:"Strength Studio",emoji:"",grad:"grad-navy",kind:"Photo"},
+ {org:"strike",label:"Classroom & Analysis Room",emoji:"",grad:"grad-teal",kind:"Video"},
+ {org:"sprint",label:"400m Synthetic Track",emoji:"",grad:"grad-purple",kind:"Photo"},
+ {org:"sprint",label:"Olympic Pool Training",emoji:"",grad:"grad-teal",kind:"Photo"},
+ {org:"sprint",label:"Recovery Zone & Physio",emoji:"",grad:"grad-green",kind:"Photo"},
+ {org:"cityuni",label:"University Campus Building",emoji:"",grad:"grad-institution",kind:"Photo"},
+ {org:"cityuni",label:"Basketball Arena",emoji:"",grad:"grad-academy",kind:"Photo"},
+ {org:"cityuni",label:"Lecture & Coaching Certification",emoji:"",grad:"grad-navy",kind:"Video"},
+ {org:"newstar",label:"Cricket Turf Nets",emoji:"",grad:"grad-green",kind:"Photo"},
+ {org:"valley",label:"College Campus & Football Ground",emoji:"",grad:"grad-green",kind:"Photo"},
+ {org:"valley",label:"Kabaddi Mat Hall",emoji:"",grad:"grad-academy",kind:"Photo"}
 ],
 analytics:{apex:{profileViews:1240,programViews:3860,sessionViews:1520},geethanjali:{profileViews:980,programViews:2740,sessionViews:860}}
 };
@@ -303,7 +362,7 @@ function orgCard(o){
   const progs=orgPrograms(o.id).filter(p=>["Published","Applications Open","Full"].includes(p.status)).length;
   const sess=orgSessions(o.id).filter(s=>s.status==="Published").length;
   return `<article class="card listing-card card-hover">
-    <div class="listing-banner"><img class="listing-img" src="${orgPhoto(o)}" alt="${esc(o.name)}" loading="lazy">
+    <div class="listing-banner"><img class="listing-img" src="${orgPhoto(o)}" alt="${esc(orgAlt(o))}" loading="lazy">
       <div class="listing-badges">${statusBadge("Verified")} <span class="badge badge-gold">${o.type==="academy"?"Academy":"Institution"}</span></div>
       <span class="listing-sport">${SPORT_EMOJI[o.sports[0]]||""} ${esc(o.sports[0])}</span></div>
     <div class="listing-body"><h3>${esc(o.name)}</h3>
@@ -317,7 +376,7 @@ function orgCard(o){
 function programCard(p){
   const o=orgById(p.org);const left=p.seats-p.filled;
   return `<article class="card listing-card card-hover">
-    <div class="listing-banner"><img class="listing-img" src="${photoFor(p.sport,p.id)}" alt="${esc(p.title)}" loading="lazy">
+    <div class="listing-banner"><img class="listing-img" src="${programPhoto(p)}" alt="${esc(p.title)} at ${esc(o.name)}" loading="lazy">
       <div class="listing-badges">${statusBadge(p.status)} <span class="badge">${esc(p.category)}</span></div>
       <span class="listing-sport">${SPORT_EMOJI[p.sport]||""} ${esc(p.sport)}</span></div>
     <div class="listing-body"><p class="eyebrow">${esc(o.name)}</p><h3>${esc(p.title)}</h3>
@@ -331,7 +390,7 @@ function sessionCard(s){
   const o=orgById(s.org);const regs=sessionRegs(s.id).filter(r=>r.status==="Confirmed").length;
   const left=Math.max(0,s.capacity-regs);
   return `<article class="card listing-card card-hover">
-    <div class="listing-banner"><img class="listing-img" src="${photoFor(s.sport,s.id)}" alt="${esc(s.title)}" loading="lazy">
+    <div class="listing-banner"><img class="listing-img" src="${sessionPhoto(s)}" alt="${esc(s.title)} at ${esc(o.name)}" loading="lazy">
       <div class="listing-badges"><span class="badge badge-gold">${esc(s.type)}</span> ${s.fee===0?'<span class="badge badge-green">Free</span>':'<span class="badge badge-orange">Paid</span>'}</div>
       <span class="listing-sport">${icon("cal")} ${esc(s.date)}</span></div>
     <div class="listing-body"><p class="eyebrow">${esc(o.name)}</p><h3>${esc(s.title)}</h3>

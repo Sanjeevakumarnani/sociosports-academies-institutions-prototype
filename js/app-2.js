@@ -26,7 +26,7 @@ function viewInfo(slug){
   const p=pages[slug]||pages.about;
   return `<section class="hero page-hero" style="background-image:linear-gradient(100deg,rgba(6,22,48,.96),rgba(10,31,68,.82) 55%,rgba(154,52,18,.36)),url(${PHOTOS.stadium})"><div class="wrap"><p class="eyebrow">SocioSports</p><h1>${esc(p[1])}</h1><p class="lead">${esc(p[2])}</p>
     <div class="hero-actions"><a class="btn btn-primary" href="#/discover">Learn — Programs &amp; Trials</a><a class="btn btn-glass" href="#/">← Back to Home</a></div></div></section>
-  <section class="section"><div class="wrap"><div class="grid grid-3">${p[3].map((c,i)=>`<div class="card card-hover photo-card"><div class="photo-head"><img src="${[PHOTOS.stadium,PHOTOS.training,PHOTOS.students,PHOTOS.team,PHOTOS.campus,PHOTOS.gym][i%6]}" alt="" loading="lazy"></div><div class="photo-body"><h3>${esc(c[0])}</h3><p class="muted">${esc(c[1])}</p><a class="btn btn-primary btn-sm" href="${c[2]}">Open →</a></div></div>`).join("")}</div>
+  <section class="section"><div class="wrap"><div class="grid grid-3">${p[3].map((c,i)=>`<div class="card card-hover photo-card"><div class="photo-head"><img src="${[PHOTOS.stadium,PHOTOS.training,PHOTOS.students,PHOTOS.team,PHOTOS.campus,PHOTOS.gym][i%6]}" alt="${esc(c[0])}" loading="lazy"></div><div class="photo-body"><h3>${esc(c[0])}</h3><p class="muted">${esc(c[1])}</p><a class="btn btn-primary btn-sm" href="${c[2]}">Open →</a></div></div>`).join("")}</div>
   <div class="notice notice-blue">Prototype page with mock data. Academies &amp; Institutions module is fully demonstrable from Learn, registration, dashboards and Super Admin.</div></div></section>`;
 }
 function viewExploreSports(){
@@ -69,7 +69,7 @@ function viewLanding(type){
     </div></div></section>
   <section class="section" id="features"><div class="wrap">
     <p class="eyebrow">Features</p><h2>Everything in One Dashboard</h2>
-    <div class="grid grid-4">${features.map((f,i)=>`<div class="card card-hover photo-card"><div class="photo-head"><img src="${[PHOTOS.stadium,PHOTOS.training,PHOTOS.team,PHOTOS.trophy][i%4]}" alt="" loading="lazy"></div><div class="photo-body"><h3>${f[1]}</h3><p class="muted">${f[2]}</p><a class="btn btn-primary btn-sm" href="#/dashboard/${type}/${f[3]}">Demo Preview →</a></div></div>`).join("")}</div>
+    <div class="grid grid-4">${features.map((f,i)=>`<div class="card card-hover photo-card"><div class="photo-head"><img src="${(isAcad?[PHOTOS.Badminton,PHOTOS.Football,PHOTOS.coach,PHOTOS.analytics]:[PHOTOS.campus,PHOTOS.lecture,PHOTOS.workshop,PHOTOS.graduation])[i%4]}" alt="${esc(f[1])}" loading="lazy"></div><div class="photo-body"><h3>${f[1]}</h3><p class="muted">${f[2]}</p><a class="btn btn-primary btn-sm" href="#/dashboard/${type}/${f[3]}">Demo Preview →</a></div></div>`).join("")}</div>
     <p class="muted small">Demo Preview opens the prototype dashboard directly for demonstration. In production this requires organisation login.</p>
   </div></section>
   <section class="section section-white"><div class="wrap">
@@ -212,11 +212,11 @@ function viewOrg(id,tab="overview"){
     <h3 style="margin-top:18px">Upcoming Sample Sessions (${sess.length})</h3><div class="grid grid-2">${sess.map(sessionCard).join("")||emptyState("","No upcoming sessions","Sample sessions will appear here when published.")}</div>`;
   else if(tab==="programs")body=`<div class="grid grid-2">${progs.map(programCard).join("")||emptyState("","No published programs","Programs will appear here when published.")}</div>`;
   else if(tab==="sessions")body=`<div class="grid grid-2">${sess.map(sessionCard).join("")||emptyState("","No upcoming sessions","Sample sessions will appear here when published.")}</div>`;
-  else if(tab==="people")body=coaches.length?`<div class="grid grid-3">${coaches.map(c=>`<div class="card coach-card"><div class="coach-photo"><img src="${photoFor(c.sport)}" alt="${esc(c.sport)}" loading="lazy"></div><span class="avatar coach-avatar">${esc(c.name.split(" ").map(w=>w[0]).slice(0,2).join(""))}</span><h3 style="margin-top:12px">${esc(c.name)}</h3><p class="muted">${esc(c.role)}<br>${esc(c.sport)} · ${esc(c.exp)}<br>${icon("pin")} ${esc(c.branch)}</p></div>`).join("")}</div>`
+  else if(tab==="people")body=coaches.length?`<div class="grid grid-3">${coaches.map(c=>`<div class="card coach-card"><div class="coach-photo"><img src="${coachPhoto(c)}" alt="Portrait of ${esc(c.name)}, ${esc(c.role)}" loading="lazy"></div><span class="avatar coach-avatar">${esc(c.name.split(" ").map(w=>w[0]).slice(0,2).join(""))}</span><h3 style="margin-top:12px">${esc(c.name)}</h3><p class="muted">${esc(c.role)}<br>${esc(c.sport)} · ${esc(c.exp)}<br>${icon("pin")} ${esc(c.branch)}</p></div>`).join("")}</div>`
     :emptyState("","No "+people.toLowerCase()+" listed yet","Profiles will appear here when added by the organisation.");
-  else if(tab==="facilities")body=`<div class="grid grid-3">${o.facilities.map((f,i)=>`<div class="card photo-card"><div class="photo-head"><img src="${[PHOTOS.stadium,PHOTOS.gym,PHOTOS.training,PHOTOS.campus][i%4]}" alt="${esc(f)}" loading="lazy"></div><div class="photo-body"><h3>${esc(f)}</h3><p class="muted">${esc(o.name)} facility.</p></div></div>`).join("")}</div>
+  else if(tab==="facilities")body=`<div class="grid grid-3">${o.facilities.map((f,i)=>`<div class="card photo-card"><div class="photo-head"><img src="${facilityPhoto(f,o)}" alt="${esc(f)} at ${esc(o.name)}" loading="lazy"></div><div class="photo-body"><h3>${esc(f)}</h3><p class="muted">${esc(o.name)} facility.</p></div></div>`).join("")}</div>
     <h3 style="margin-top:18px">Gallery (${gallery.length} item${gallery.length===1?"":"s"})</h3>
-    <div class="gallery-grid">${gallery.map((g,i)=>`<div class="gallery-tile"><img src="${[PHOTOS.Badminton,PHOTOS.gym,PHOTOS.training,PHOTOS.stadium,PHOTOS.Cricket,PHOTOS.students,PHOTOS.Basketball][i%7]}" alt="${esc(g.label)}" loading="lazy"><div class="gallery-cap"><span>${esc(g.label)}</span><span class="badge">${g.kind}</span></div></div>`).join("")||emptyState("","No gallery items","Photos and videos will appear here.")}</div>`;
+    <div class="gallery-grid">${gallery.map((g,i)=>`<div class="gallery-tile"><img src="${galleryPhoto(g)}" alt="${esc(g.label)} at ${esc(o.name)}" loading="lazy"><div class="gallery-cap"><span>${esc(g.label)}</span><span class="badge">${g.kind}</span></div></div>`).join("")||emptyState("","No gallery items","Photos and videos will appear here.")}</div>`;
   else if(tab==="reviews")body=`<div class="card"><h3><span class="stars">${icon("star")} ${stars(o.rating)}</span> · ${revs.length} published review${revs.length===1?"":"s"}</h3>
     <p class="muted small">Only athletes who attended a session or participated in a program can review.</p>
     ${revs.map(r=>{const a=athleteById(r.athlete);return `<div class="notif-item"><span class="avatar">${esc(a.name[0])}</span><div><strong>${esc(a.name)}</strong> <span class="badge">${esc(a.usid)}</span><div class="stars-lg">${"".repeat(r.rating)}<span class="stars-off">${"".repeat(5-r.rating)}</span></div><p>${esc(r.text)}</p>${r.response?`<p class="muted small"><strong>Organisation response:</strong> ${esc(r.response)}</p>`:""}<button class="btn btn-outline btn-xs" data-action="report-review" data-id="${r.id}">Report Review</button></div></div>`;}).join("")||emptyState("","No reviews yet","Eligible athlete reviews will appear here.")}
@@ -245,7 +245,7 @@ function viewProgram(id){
   const o=orgById(p.org);const related=publicSessions().filter(s=>s.org===o.id);
   const left=p.seats-p.filled;
   return `<section class="section" style="padding-top:22px"><div class="wrap">
-    <div class="banner photo-banner detail-banner" style="background-image:linear-gradient(100deg,rgba(6,22,48,.95),rgba(10,31,68,.78) 55%,rgba(154,52,18,.36)),url(${photoFor(p.sport)})"><p class="eyebrow">${esc(o.name)} · ${esc(p.category)}</p><h1>${esc(p.title)}</h1>
+    <div class="banner photo-banner detail-banner" style="background-image:linear-gradient(100deg,rgba(6,22,48,.95),rgba(10,31,68,.78) 55%,rgba(154,52,18,.36)),url(${programPhoto(p)})"><p class="eyebrow">${esc(o.name)} · ${esc(p.category)}</p><h1>${esc(p.title)}</h1>
     <p>${esc(p.sport)} · ${icon("pin")} ${esc(p.branch)}, ${esc(o.city)} · ${statusBadge(p.status)}</p></div>
     <div class="detail-layout" style="margin-top:16px"><div class="card">
       <h3>Program Description</h3><p>${esc(p.desc)}</p>
@@ -273,7 +273,7 @@ function viewSession(id){
   const confirmed=regs.filter(r=>r.status==="Confirmed").length;const left=Math.max(0,s.capacity-confirmed);
   const mine=regs.find(r=>r.athlete===ME&&r.status!=="Cancelled");
   return `<section class="section" style="padding-top:22px"><div class="wrap">
-    <div class="banner photo-banner detail-banner" style="background-image:linear-gradient(100deg,rgba(6,22,48,.95),rgba(10,31,68,.78) 55%,rgba(154,52,18,.36)),url(${photoFor(s.sport)})"><p class="eyebrow">${esc(o.name)} · ${esc(s.type)}</p><h1>${esc(s.title)}</h1>
+    <div class="banner photo-banner detail-banner" style="background-image:linear-gradient(100deg,rgba(6,22,48,.95),rgba(10,31,68,.78) 55%,rgba(154,52,18,.36)),url(${sessionPhoto(s)})"><p class="eyebrow">${esc(o.name)} · ${esc(s.type)}</p><h1>${esc(s.title)}</h1>
     <p>${esc(s.sport)} · ${icon("cal")} ${esc(s.date)} · ${icon("clock")} ${esc(s.start)}–${esc(s.end)}</p></div>
     <div class="detail-layout" style="margin-top:16px"><div class="card">
       <h3>Session Description</h3><p>${esc(s.desc)}</p>

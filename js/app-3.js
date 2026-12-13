@@ -15,7 +15,7 @@ function viewWizard(type,step){
       ["Location",[d.address,d.city,d.state,d.pin].filter(Boolean).join(", ")||"—"],["Sports",d.sports||"—"],["Facilities",d.facilities||"—"],
       ["Registration",d.regDetails||"—"],["Categories",(d.categories||[]).join(", ")||"—"],["First program",d.firstProgram||"—"],
       ["Sample session",(d.sessionType||"—")+" · "+(d.sessionFee||"Free")]];
-    body=`<div class="banner photo-banner" style="background-image:linear-gradient(110deg,rgba(6,22,48,.94),rgba(154,52,18,.48)),url(${isAcad?PHOTOS.Badminton:PHOTOS.campus})"><p class="eyebrow">Public Preview</p>
+    body=`<div class="banner photo-banner" style="background-image:linear-gradient(110deg,rgba(6,22,48,.94),rgba(154,52,18,.48)),url(${isAcad?PHOTOS.Badminton:PHOTOS.campus2})"><p class="eyebrow">Public Preview</p>
       <h2>${esc(d.name||"Your "+unit)}</h2><p>${icon("pin")} ${esc(d.city||"City")}, ${esc(d.state||"State")} · ${esc(d.sports||"Sports")}</p></div>
       <dl class="kv" style="margin-top:14px">${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
       <form id="wizardForm" novalidate>
@@ -28,7 +28,7 @@ function viewWizard(type,step){
         </div></form>`;
   }
   return `<section class="section auth-section"><div class="wrap"><div class="card auth-card wizard-auth">
-    <div class="auth-photo" style="background-image:linear-gradient(180deg,rgba(6,22,48,.25),rgba(6,22,48,.94)),url(${isAcad?PHOTOS.coach:PHOTOS.campus})">
+    <div class="auth-photo" style="background-image:linear-gradient(180deg,rgba(6,22,48,.25),rgba(6,22,48,.94)),url(${isAcad?PHOTOS.coach:PHOTOS.campus2})">
       <div><p class="eyebrow">List Your Organisation</p><h2>${isAcad?"Grow Your Academy":"Empower Your Institution"}</h2>
       <p>Register, get verified by Super Admin, then publish ${isAcad?"training programs and trials":"certificate &amp; degree programs"} to athletes in Learn.</p>
       <div class="auth-steps">${WIZARD_STEPS.map((s,i)=>`<span class="${step===i+1?"on":w.done.includes(i+1)?"done":""}">${i+1}. ${s}</span>`).join("")}</div></div></div>
@@ -42,7 +42,7 @@ function viewWizard(type,step){
 function viewSubmitted(type){
   const isAcad=type==="academy";const d=state.wizard[type].data;
   return `<section class="section auth-section"><div class="wrap"><div class="card wizard-card center submitted-card">
-    <div class="submitted-photo" style="background-image:linear-gradient(180deg,rgba(6,22,48,.15),rgba(6,22,48,.88)),url(${isAcad?PHOTOS.Badminton:PHOTOS.campus})"><span class="success-icon">${icon("check")}</span></div>
+    <div class="submitted-photo" style="background-image:linear-gradient(180deg,rgba(6,22,48,.15),rgba(6,22,48,.88)),url(${isAcad?PHOTOS.Badminton:PHOTOS.campus2})"><span class="success-icon">${icon("check")}</span></div>
     <p class="eyebrow">Submitted for Verification</p>
     <h1 style="font-size:1.7rem">${esc(d.name||(isAcad?"Your Academy":"Your Institution"))}</h1>
     <p class="muted">Your ${isAcad?"academy":"institution"} profile has been submitted for verification in this prototype.
@@ -69,7 +69,7 @@ function viewAdmin(){
     </div>
     <h3>Awaiting Review (${queue.length})</h3>
     ${queue.length?`<div class="table-wrap"><table><thead><tr><th>Organisation</th><th>Type</th><th>Location</th><th>Sports</th><th>Status</th><th>Actions</th></tr></thead><tbody>
-      ${queue.map(o=>`<tr><td><span class="cell-flex">${thumb(orgPhoto(o),o.name)}<span><strong>${esc(o.name)}</strong> ${o.isNew?'<span class="badge badge-orange">NEW</span>':""}<br><span class="muted small">${esc(o.email)} · ${esc(o.mobile)}</span></span></span></td>
+      ${queue.map(o=>`<tr><td><span class="cell-flex">${thumb(orgPhoto(o),orgAlt(o))}<span><strong>${esc(o.name)}</strong> ${o.isNew?'<span class="badge badge-orange">NEW</span>':""}<br><span class="muted small">${esc(o.email)} · ${esc(o.mobile)}</span></span></span></td>
         <td>${o.type==="academy"?"Academy":"Institution"}</td><td>${esc(o.area)}, ${esc(o.city)}</td><td>${esc(o.sports.join(", "))}</td><td>${statusBadge(o.status)}</td>
         <td><div class="row-actions">
           <button class="btn btn-ghost btn-xs" data-action="admin-review" data-id="${o.id}">Review Documents</button>
@@ -79,7 +79,7 @@ function viewAdmin(){
       :emptyState("","Queue clear","No organisations are awaiting verification.")}
     <h3 style="margin-top:32px">All Organisations (${all.length})</h3>
     <div class="table-wrap"><table><thead><tr><th>Organisation</th><th>Type</th><th>Plan</th><th>Status</th><th>Published</th><th>Actions</th></tr></thead><tbody>
-      ${all.map(o=>`<tr><td><span class="cell-flex">${thumb(orgPhoto(o),o.name)}<span><strong>${esc(o.name)}</strong> ${o.isNew?'<span class="badge badge-orange">NEW</span>':""}<br><span class="muted small">${esc(o.city)}, ${esc(o.state)}</span></span></span></td>
+      ${all.map(o=>`<tr><td><span class="cell-flex">${thumb(orgPhoto(o),orgAlt(o))}<span><strong>${esc(o.name)}</strong> ${o.isNew?'<span class="badge badge-orange">NEW</span>':""}<br><span class="muted small">${esc(o.city)}, ${esc(o.state)}</span></span></span></td>
         <td>${o.type==="academy"?"Academy":"Institution"}</td><td><span class="badge badge-gold">${esc(o.plan)}</span></td>
         <td>${statusBadge(o.status)}</td><td>${o.published?'<span class="badge badge-green">Published</span>':'<span class="badge badge-grey">Not published</span>'}</td>
         <td><div class="row-actions">
@@ -112,7 +112,7 @@ const DASH_ICONS={overview:"layout",profile:"building",branches:"pin",coaches:"u
 function dashShell(type,section,title,content){
   const org=orgById(DASH_ORG[type]);const t=dashTerms(type);
   return `<section><div class="wrap"><div class="dash-layout">
-    <aside class="sidebar"><div class="sidebar-org"><img src="${orgPhoto(org)}" alt="${esc(org.name)}"><div><strong>${esc(org.name)}</strong><span>${t.orgLabel} Dashboard</span></div></div><h3><span class="badge badge-gold">${esc(org.plan)} Plan</span> ${statusBadge(org.status)}</h3>
+    <aside class="sidebar"><div class="sidebar-org"><img src="${orgPhoto(org)}" alt="${esc(orgAlt(org))}"><div><strong>${esc(org.name)}</strong><span>${t.orgLabel} Dashboard</span></div></div><h3><span class="badge badge-gold">${esc(org.plan)} Plan</span> ${statusBadge(org.status)}</h3>
       ${dashSections(type).map(s=>`<a class="${section===s[0]?"active":""}" href="#/dashboard/${type}/${s[0]}">${icon(DASH_ICONS[s[0]]||"star","ic-side")}<span>${s[1]}</span></a>`).join("")}
       <a href="#/org/${org.id}">${icon("search","ic-side")}<span>Public Profile Preview</span></a>
       <a href="#/discover">${icon("trophy","ic-side")}<span>Athlete Learn View</span></a>
@@ -212,7 +212,7 @@ function dashBranches(type,org,t){
   <div class="toolbar"><span class="left">${tableSearch("branchTable","Search "+t.units.toLowerCase()+"…")}</span>
     <span class="right"><button class="btn btn-primary btn-sm" data-action="add-branch" data-type="${type}">+ Add New ${t.unit}</button></span></div>
   ${rows.length?`<div class="table-wrap"><table id="branchTable"><thead><tr><th>${t.unit}</th><th>Address</th><th>Contact</th><th>Sports / Programs</th><th>Facilities</th><th>Staff</th><th>Schedule</th><th>Status</th><th>Actions</th></tr></thead><tbody>
-    ${rows.map(b=>`<tr><td><span class="cell-flex">${thumb(PHOTOS.stadium,b.name)}<strong>${esc(b.name)}</strong></span></td><td>${esc(b.address)}</td><td>${esc(b.contact)}</td><td>${esc(b.sports)}</td><td>${esc(b.facilities)}</td><td>${b.staff}</td><td>${esc(b.schedule)}</td><td>${statusBadge(b.status)}</td>
+    ${rows.map(b=>`<tr><td><span class="cell-flex">${thumb(branchPhoto(b),b.name)}<strong>${esc(b.name)}</strong></span></td><td>${esc(b.address)}</td><td>${esc(b.contact)}</td><td>${esc(b.sports)}</td><td>${esc(b.facilities)}</td><td>${b.staff}</td><td>${esc(b.schedule)}</td><td>${statusBadge(b.status)}</td>
     <td><div class="row-actions"><button class="btn btn-ghost btn-xs" data-action="edit-branch" data-type="${type}" data-id="${b.id}">Edit</button>
     <button class="btn btn-danger btn-xs" data-action="delete-branch" data-type="${type}" data-id="${b.id}">Delete</button></div></td></tr>`).join("")}
     </tbody></table></div>`:emptyState("","No "+t.units.toLowerCase()+" yet","Add your first "+t.unit.toLowerCase()+" to get started.",`<button class="btn btn-primary btn-sm" data-action="add-branch" data-type="${type}">+ Add ${t.unit}</button>`)}`;
@@ -224,7 +224,7 @@ function dashCoaches(type,org,t){
     <span class="right">${tableSearch("coachTable","Search "+t.people.toLowerCase()+"…")}
     <button class="btn btn-primary btn-sm" data-action="add-coach" data-type="${type}">+ Add ${t.person}</button></span></div>
   ${rows.length?`<div class="table-wrap"><table id="coachTable"><thead><tr><th>Name</th><th>Sport</th><th>Role</th><th>Experience</th><th>${t.unit}</th><th>Contact</th><th>Actions</th></tr></thead><tbody>
-    ${rows.map(c=>`<tr><td><span class="avatar" style="width:34px;height:34px;font-size:.8rem">${esc(c.name[0])}</span> <strong>${esc(c.name)}</strong></td>
+    ${rows.map(c=>`<tr><td>${thumb(coachPhoto(c),c.name)} <strong>${esc(c.name)}</strong></td>
     <td>${esc(c.sport)}</td><td>${esc(c.role)}</td><td>${esc(c.exp)}</td><td>${esc(c.branch)}</td><td>${esc(c.contact)}</td>
     <td><div class="row-actions"><button class="btn btn-ghost btn-xs" data-action="edit-coach" data-type="${type}" data-id="${c.id}">Edit</button>
     <button class="btn btn-danger btn-xs" data-action="delete-coach" data-type="${type}" data-id="${c.id}">Delete</button></div></td></tr>`).join("")}
@@ -238,11 +238,11 @@ function dashFacilities(type,org,t){
     </div><p class="muted small">Click a sport to add/remove it from the public profile.</p></div>
   <div class="toolbar"><h3 style="margin:0">Facilities (${org.facilities.length})</h3>
     <button class="btn btn-primary btn-sm" data-action="add-facility" data-type="${type}">+ Add Facility</button></div>
-  <div class="grid grid-3">${org.facilities.map((f,i)=>`<div class="card photo-card"><div class="photo-head"><img src="${[PHOTOS.stadium,PHOTOS.gym,PHOTOS.training,PHOTOS.campus,PHOTOS.track,PHOTOS.team][i%6]}" alt="${esc(f)}" loading="lazy"></div><div class="photo-body"><h3>${esc(f)}</h3>
+  <div class="grid grid-3">${org.facilities.map((f,i)=>`<div class="card photo-card"><div class="photo-head"><img src="${facilityPhoto(f,org)}" alt="${esc(f)} at ${esc(org.name)}" loading="lazy"></div><div class="photo-body"><h3>${esc(f)}</h3>
     <p class="muted">${esc(org.name)}</p><button class="btn btn-danger btn-xs" data-action="delete-facility" data-type="${type}" data-index="${i}">Remove</button></div></div>`).join("")}</div>
   <div class="toolbar"><h3 style="margin:0">Gallery (${gallery.filter(g=>g.kind==="Photo").length} Photos · ${gallery.filter(g=>g.kind==="Video").length} Videos)</h3>
     <button class="btn btn-primary btn-sm" data-action="add-media" data-type="${type}">+ Add Photo / Video</button></div>
-  <div class="gallery-grid">${gallery.map((g,i)=>`<div class="gallery-tile"><img src="${[PHOTOS.Badminton,PHOTOS.gym,PHOTOS.training,PHOTOS.stadium,PHOTOS.Cricket,PHOTOS.students,PHOTOS.Basketball][i%7]}" alt="${esc(g.label)}" loading="lazy"><div class="gallery-cap"><span>${esc(g.label)}</span><span class="badge">${g.kind}</span></div></div>`).join("")||emptyState("","No gallery items","Add photos and videos of your facilities.")}</div>`;
+  <div class="gallery-grid">${gallery.map((g,i)=>`<div class="gallery-tile"><img src="${galleryPhoto(g)}" alt="${esc(g.label)} at ${esc(org.name)}" loading="lazy"><div class="gallery-cap"><span>${esc(g.label)}</span><span class="badge">${g.kind}</span></div></div>`).join("")||emptyState("","No gallery items","Add photos and videos of your facilities.")}</div>`;
 }
 
 function dashPrograms(type,org,t){
@@ -254,7 +254,7 @@ function dashPrograms(type,org,t){
     <span class="right"><button class="btn btn-primary btn-sm" data-action="add-program" data-type="${type}">+ Create ${type==="academy"?"Training Program":"Certificate/Degree Program"}</button></span></div>
   <p class="muted"><strong id="programCount">${rows.length}</strong> program(s) for ${esc(org.name)}</p>
   ${rows.length?`<div class="table-wrap"><table id="programTable"><thead><tr><th>Program</th><th>Category</th><th>Sport</th><th>Fee</th><th>Seats</th><th>Deadline</th><th>Status</th><th>Actions</th></tr></thead><tbody>
-    ${rows.map(p=>`<tr data-category="${esc(p.category)}" data-status="${esc(p.status)}"><td><span class="cell-flex">${thumb(photoFor(p.sport,p.id),p.title)}<span><strong>${esc(p.title)}</strong><br><span class="muted small">${esc(p.branch)} · ${esc(p.age)}</span></span></span></td>
+    ${rows.map(p=>`<tr data-category="${esc(p.category)}" data-status="${esc(p.status)}"><td><span class="cell-flex">${thumb(programPhoto(p),p.title)}<span><strong>${esc(p.title)}</strong><br><span class="muted small">${esc(p.branch)} · ${esc(p.age)}</span></span></span></td>
     <td>${esc(p.category)}</td><td>${esc(p.sport)}</td><td>${inr(p.fee)}<br><span class="muted small">${esc(p.feeNote)}</span></td>
     <td>${p.filled}/${p.seats} filled</td><td>${esc(p.deadline)}</td><td>${statusBadge(p.status)}</td>
     <td><div class="row-actions"><a class="btn btn-ghost btn-xs" href="#/program/${p.id}">View</a>
@@ -270,7 +270,7 @@ function dashBatches(type,org,t){
     <span class="right">${tableSearch("batchTable","Search batches…")}
     <button class="btn btn-primary btn-sm" data-action="add-batch" data-type="${type}">+ Create Batch</button></span></div>
   ${rows.length?`<div class="table-wrap"><table id="batchTable"><thead><tr><th>Batch</th><th>Program</th><th>Dates</th><th>Days & Timing</th><th>${t.person}</th><th>Capacity</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead><tbody>
-    ${rows.map(b=>`<tr><td><span class="cell-flex">${thumb(PHOTOS.training,b.name)}<strong>${esc(b.name)}</strong></span></td><td>${esc(b.program)}</td><td>${esc(b.start)} – ${esc(b.end)}</td>
+    ${rows.map(b=>`<tr><td><span class="cell-flex">${thumb(programPhoto(programById((DB.programs.find(x=>x.title===b.program)||{}).id)||{org:b.org,sport:"Athletics",category:"",title:b.program}),b.name)}<strong>${esc(b.name)}</strong></span></td><td>${esc(b.program)}</td><td>${esc(b.start)} – ${esc(b.end)}</td>
     <td>${esc(b.days)}<br>${esc(b.timing)}</td><td>${esc(b.coach)}</td><td>${b.capacity}</td><td>${esc(b.location)}</td><td>${statusBadge(b.status)}</td>
     <td><div class="row-actions"><button class="btn btn-ghost btn-xs" data-action="edit-batch" data-type="${type}" data-id="${b.id}">Edit</button>
     <button class="btn btn-danger btn-xs" data-action="delete-batch" data-type="${type}" data-id="${b.id}">Delete</button></div></td></tr>`).join("")}
@@ -283,7 +283,7 @@ function dashSessions(type,org,t){
     <span class="right">${tableSearch("sessionTable","Search sessions…")}
     <button class="btn btn-primary btn-sm" data-action="add-session" data-type="${type}">+ Create Sample Session</button></span></div>
   ${rows.length?`<div class="table-wrap"><table id="sessionTable"><thead><tr><th>Session</th><th>Type</th><th>Date & Time</th><th>${t.unit}</th><th>Capacity</th><th>Fee</th><th>Status</th><th>Actions</th></tr></thead><tbody>
-    ${rows.map(s=>{const c=sessionRegs(s.id).filter(r=>r.status==="Confirmed").length;return `<tr><td><span class="cell-flex">${thumb(photoFor(s.sport,s.id),s.title)}<span><strong>${esc(s.title)}</strong><br><span class="muted small">${esc(s.sport)} · ${esc(s.coach)}</span></span></span></td>
+    ${rows.map(s=>{const c=sessionRegs(s.id).filter(r=>r.status==="Confirmed").length;return `<tr><td><span class="cell-flex">${thumb(sessionPhoto(s),s.title)}<span><strong>${esc(s.title)}</strong><br><span class="muted small">${esc(s.sport)} · ${esc(s.coach)}</span></span></span></td>
     <td>${esc(s.type)}</td><td>${esc(s.date)}<br>${esc(s.start)}–${esc(s.end)}</td><td>${esc(s.branch)}</td><td>${c}/${s.capacity} confirmed</td><td>${inr(s.fee)}</td><td>${statusBadge(s.status)}</td>
     <td><div class="row-actions"><a class="btn btn-ghost btn-xs" href="#/session/${s.id}">Public View</a>
       <button class="btn btn-outline btn-xs" data-action="edit-session" data-type="${type}" data-id="${s.id}">Edit</button>
@@ -438,7 +438,7 @@ function dashAnalytics(type,org,t){
       <strong>Session → Admission:</strong> ${pct(admitted,regs.length)} (${admitted}/${regs.length})</p></div>
     <div class="card"><h3>Multi-${t.unit} Report</h3>
       <div class="table-wrap" style="box-shadow:none"><table style="min-width:420px"><thead><tr><th>${t.unit}</th><th>Staff</th><th>Sports</th><th>Status</th></tr></thead><tbody>
-      ${branches.map(b=>`<tr><td><span class="cell-flex">${thumb(PHOTOS.stadium,b.name)}<strong>${esc(b.name)}</strong></span></td><td>${b.staff}</td><td>${esc(b.sports)}</td><td>${statusBadge(b.status)}</td></tr>`).join("")}
+      ${branches.map(b=>`<tr><td><span class="cell-flex">${thumb(branchPhoto(b),b.name)}<strong>${esc(b.name)}</strong></span></td><td>${b.staff}</td><td>${esc(b.sports)}</td><td>${statusBadge(b.status)}</td></tr>`).join("")}
       <tr><td><strong>Total</strong></td><td><strong>${branches.reduce((x,b)=>x+b.staff,0)}</strong></td><td colspan="2">${branches.length} ${t.units.toLowerCase()}</td></tr>
       </tbody></table></div></div>
   </div>`;

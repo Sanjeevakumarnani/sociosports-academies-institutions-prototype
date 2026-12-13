@@ -28,9 +28,9 @@ function dashEvents(type,org,t){
   return `<div class="toolbar"><h3 style="margin:0">Upcoming Events &amp; Trials (${rows.length+sess.length})</h3>
     <button class="btn btn-primary btn-sm" data-action="add-event" data-type="${type}">+ Create Event / Trial</button></div>
   <div class="table-wrap"><table><thead><tr><th>Event / Trial</th><th>Type</th><th>Date</th><th>Venue</th><th>Status</th><th>Actions</th></tr></thead><tbody>
-    ${rows.map(e=>`<tr><td><span class="cell-flex">${thumb(PHOTOS.stadium,e.title)}<strong>${esc(e.title)}</strong></span></td><td>${esc(e.type)}</td><td>${esc(e.date)}</td><td>${esc(e.venue)}</td><td>${statusBadge(e.status)}</td>
+    ${rows.map(e=>`<tr><td><span class="cell-flex">${thumb(facilityPhoto(e.type+" "+e.venue,orgById(e.org)),e.title)}<strong>${esc(e.title)}</strong></span></td><td>${esc(e.type)}</td><td>${esc(e.date)}</td><td>${esc(e.venue)}</td><td>${statusBadge(e.status)}</td>
       <td><button class="btn btn-danger btn-xs" data-action="cancel-event" data-type="${type}" data-id="${e.id}">Cancel</button></td></tr>`).join("")}
-    ${sess.map(s=>`<tr><td><span class="cell-flex">${thumb(photoFor(s.sport,s.id),s.title)}<strong>${esc(s.title)}</strong></span></td><td>${esc(s.type)}</td><td>${esc(s.date)}</td><td>${esc(s.branch)}</td><td>${statusBadge("Registration Open")}</td>
+    ${sess.map(s=>`<tr><td><span class="cell-flex">${thumb(sessionPhoto(s),s.title)}<strong>${esc(s.title)}</strong></span></td><td>${esc(s.type)}</td><td>${esc(s.date)}</td><td>${esc(s.branch)}</td><td>${statusBadge("Registration Open")}</td>
       <td><a class="btn btn-ghost btn-xs" href="#/session/${s.id}">Public View</a></td></tr>`).join("")}
   </tbody></table></div>`;
 }
